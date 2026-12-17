@@ -148,8 +148,8 @@ export function ProjectPage({p}: {p: Project}) {
               </p>
             ))}
           </section>
-          <figure className="cover" data-photo>
-            <img src={p.cover.src} alt={p.cover.alt} width={p.cover.w} height={p.cover.h} fetchPriority="high" decoding="async" style={{objectPosition: p.cover.pos}} />
+          <figure className="cover">
+            <img src={p.cover.src} alt={p.cover.alt} width={p.cover.w} height={p.cover.h} fetchPriority="high" decoding="async" style={{objectPosition: p.cover.pos, viewTransitionName: 'projectfoto'}} />
           </figure>
           <section className="intro" style={{marginTop: 'var(--space-2xl)'}}>
             {p.intro.map((t) => (

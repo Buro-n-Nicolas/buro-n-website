@@ -35,6 +35,21 @@ function Page({route}: {route: Route}) {
   }
 }
 
+function useMorph() {
+  // De aangeklikte projectfoto groeit uit tot de grote foto op de projectpagina.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a[href*="/projecten/"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      document.querySelectorAll<HTMLElement>('[style*="view-transition-name"]').forEach((el) => (el.style.viewTransitionName = ''));
+      const img = a.querySelector('img');
+      if (img) img.style.viewTransitionName = 'projectfoto';
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+}
+
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll('[data-reveal]');
@@ -83,6 +98,7 @@ function useReveal() {
 
 export function App({route}: {route: Route}) {
   useReveal();
+  useMorph();
   return (
     <InternationalizationProvider locale="nl-NL">
       <Theme theme={themes[defaultThemeSlug]} mode={themeModes[defaultThemeSlug] ?? 'dark'}>
