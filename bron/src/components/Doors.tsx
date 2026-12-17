@@ -1,6 +1,13 @@
 import {useEffect, useRef} from 'react';
 import {PROJECTS, SITE} from '../content';
 
+// Wat de EPB-deur toont: de drie soorten werken met hun belangrijkste eis.
+const OPTS = [
+  {k: 'Nieuwbouw', v: 'Maximaal E30 en S28'},
+  {k: 'Ingrijpende energetische renovatie (IER)', v: 'Maximaal E60'},
+  {k: 'Renovatie', v: 'U-waarden voor nieuwe en nageïsoleerde delen'},
+];
+
 // Twee deuren: de grens schuift mee met de muis en opent het beeld van de deur waar je naartoe gaat.
 // Bij het eerste bezoek tonen beide beelden zich één keer.
 
@@ -8,7 +15,6 @@ import {PROJECTS, SITE} from '../content';
 export function Doors() {
   const box = useRef<HTMLElement>(null);
   const p1 = PROJECTS[0];
-  const plan = p1.slides[0];
 
   useEffect(() => {
     const el = box.current;
@@ -130,8 +136,15 @@ export function Doors() {
           <span className="door__line">Startverklaring, ventilatie en EPB-aangifte door erkend verslaggever nr. {SITE.ep}.</span>
           <a className="door__go" href="/epb/">Naar EPB</a>
         </section>
-        <span className="door__img door__img--plan" aria-hidden="true">
-          <img src={plan.after} alt="" width={plan.w} height={plan.h} decoding="async" />
+        <span className="door__img door__img--opts">
+          <dl className="door__opts">
+            {OPTS.map((o) => (
+              <span key={o.k}>
+                <dt>{o.k}</dt>
+                <dd>{o.v}</dd>
+              </span>
+            ))}
+          </dl>
         </span>
       </section>
     </nav>
