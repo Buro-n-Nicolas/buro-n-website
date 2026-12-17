@@ -29,8 +29,8 @@ export function Home() {
             <p className="lead">Verbouwingen, een dakuitbouw en een regularisatie: telkens met het plan van voor en na.</p>
           </header>
           <ul className="index">
-            {PROJECTS.map((p, i) => (
-              <li key={p.slug} data-reveal style={{['--i' as string]: i}}>
+            {PROJECTS.map((p) => (
+              <li key={p.slug}>
                 <a href={p.route}>
                   <section className="t">
                     <h3>{p.title}</h3>

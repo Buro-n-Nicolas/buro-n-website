@@ -9,7 +9,7 @@ function PageHead({title, lead, crumb}: {title: string; lead?: string; crumb?: {
   return (
     <section className="pagehead">
       <section className="container grid">
-        <header className="head" style={{gridColumn: '1 / span 9'}}>
+        <header className="head">
           {crumb && (
             <a className="link crumb" href={crumb.href}>
               {crumb.label}
@@ -34,11 +34,11 @@ export function Architectuur() {
         <section className="container grid">
           <h2 id="p-title" style={{gridColumn: '1 / -1'}}>Projecten</h2>
           <ul className="cards">
-            {PROJECTS.map((p, i) => (
-              <li key={p.slug} data-reveal style={{['--i' as string]: i}}>
+            {PROJECTS.map((p) => (
+              <li key={p.slug}>
                 <a href={p.route}>
                   <figure data-photo>
-                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} loading={i === 0 ? undefined : 'lazy'} decoding="async" style={{objectPosition: p.cover.pos}} />
+                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
                   </figure>
                   <h3>{p.title}</h3>
                   <p className="muted">
@@ -137,7 +137,7 @@ export function ProjectPage({p}: {p: Project}) {
     <>
       <section className="pagehead">
         <section className="container grid">
-          <header className="head" style={{gridColumn: '1 / span 9'}}>
+          <header className="head">
             <a className="link crumb" href="/architectuur/">Alle projecten</a>
             <h1>{p.title}</h1>
           </header>
@@ -210,7 +210,7 @@ export function Epb() {
       />
       <section className="section--s" aria-label="De drie kerneisen">
         <section className="container grid">
-          <p className="lead" style={{gridColumn: '1 / span 8'}}>
+          <p className="lead" style={{gridColumn: '1 / -1', maxWidth: '60ch'}}>
             Welke eisen gelden, hangt af van drie dingen: de bestemming van het gebouw (woning of bedrijf), de aard van de werken en het jaar waarin u de vergunning aanvraagt.
           </p>
           <section className="epbfigs">

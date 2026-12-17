@@ -214,8 +214,8 @@ html:not(.js) .cloud__bar button { display: none; }
 @media (max-width: 60rem) { .close h2, .close__act { grid-column: 1 / -1; } .close__act { margin-top: var(--space-lg); } }
 
 /* Footer (mast) */
-.footer { margin-top: var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-3xl) var(--space-xl); }
-.footer__mast { display: block; height: auto; width: min(100%, 720px); color: var(--color-ink); }
+.footer { margin-top: var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-2xl) var(--space-xl); }
+.footer__mast { display: block; height: auto; width: 9rem; color: var(--color-ink); }
 .footer__mast .logo__n { fill: var(--color-brand); }
 .footer__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin-top: var(--space-2xl); }
 .footer__col { grid-column: span 3; display: grid; gap: var(--space-2xs); align-content: start; font-size: var(--text-sm); color: var(--color-ink-2); }
@@ -228,9 +228,12 @@ html:not(.js) .cloud__bar button { display: none; }
 @media (max-width: 40rem) { .footer__col { grid-column: 1 / -1; } }
 
 /* Page head (Banner hero on inner pages) */
-.pagehead { padding-block: var(--space-3xl) 0; }
-.pagehead h1 { font-size: var(--text-display); max-width: 16ch; }
-.pagehead .lead { margin-top: var(--space-lg); }
+.pagehead { padding-block: var(--space-2xl) 0; }
+.pagehead .head { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: end; }
+.pagehead .crumb { grid-column: 1 / -1; margin-bottom: 0; justify-self: start; }
+.pagehead h1 { grid-column: 1 / span 7; font-size: var(--text-display-s); line-height: 1.06; max-width: 20ch; text-wrap: balance; }
+.pagehead .lead { grid-column: 8 / span 5; margin: 0; max-width: 46ch; }
+@media (max-width: 60rem) { .pagehead h1, .pagehead .lead { grid-column: 1 / -1; } }
 .crumb { display: inline-flex; margin-bottom: var(--space-lg); font-size: var(--text-sm); }
 
 /* Project page */
@@ -354,8 +357,6 @@ details:not([open]) > :not(summary) { display: none; }
 
 /* Foto's komen zacht in beeld: eerst geladen, dan een vervaging naar scherp met een lichte zoom */
 [data-photo] { overflow: hidden; }
-.js [data-photo] img { opacity: 0; transform: scale(1.06); transition: opacity 900ms var(--ease-out), transform 1400ms var(--ease-out); }
-.js [data-photo].is-shown img { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js [data-photo] img { opacity: 1; transform: none; transition: none; } }
 
 /* De projectfoto groeit mee naar de projectpagina */
