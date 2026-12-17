@@ -1,5 +1,6 @@
-import {PROJECTS, SERVICES, SITE} from '../content';
+import {PROJECTS, SERVICES} from '../content';
 import {Compare} from '../components/Compare';
+import {Doors} from '../components/Doors';
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
 
@@ -14,28 +15,7 @@ export function Home() {
               Architect en erkend EPB-verslaggever in Oostrozebeke, voor nieuwbouw en renovatie. Waar kunnen we u mee helpen?
             </p>
           </header>
-          <nav className="doors" aria-label="Kies uw weg">
-            <a className="door door--arch" href="/architectuur/">
-              <span className="door__text">
-                <span className="door__title">Ik bouw of verbouw</span>
-                <span className="door__line">Ontwerp en begeleiding van nieuwbouw en renovatie, voor woningen en bedrijven.</span>
-                <span className="door__go">Naar architectuur</span>
-              </span>
-              <span className="door__img" aria-hidden="true">
-                <img src={PROJECTS[0].cover.src} alt="" width={PROJECTS[0].cover.w} height={PROJECTS[0].cover.h} fetchPriority="high" decoding="async" />
-              </span>
-            </a>
-            <a className="door door--epb" href="/epb/">
-              <span className="door__text">
-                <span className="door__title">Ik heb een EPB-verslaggever nodig</span>
-                <span className="door__line">Startverklaring, ventilatie en EPB-aangifte door erkend verslaggever nr. {SITE.ep}.</span>
-                <span className="door__go">Naar EPB</span>
-              </span>
-              <span className="door__img door__img--plan" aria-hidden="true">
-                <img src={PROJECTS[0].slides[0].after} alt="" width={PROJECTS[0].slides[0].w} height={PROJECTS[0].slides[0].h} decoding="async" />
-              </span>
-            </a>
-          </nav>
+          <Doors />
           <p className="doors__foot">
             Weet u al wat u nodig hebt? <a className="link" href="#offerte">Vraag meteen een offerte aan</a>
           </p>
