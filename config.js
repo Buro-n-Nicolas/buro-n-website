@@ -2,7 +2,7 @@
    Laat een waarde leeg ('') zolang ze niet bestaat: de site toont dan een terugvaloptie (mail of telefoon). */
 window.BURO_N_CONFIG = {
   // Formulierdienst voor offerte- en afspraakaanvragen, bv. 'https://formspree.io/f/abcdwxyz'
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/xvkrbgvd',
 
   // Google Agenda afsprakenpagina (optioneel). Ingevuld = die agenda vervangt de eigen aanvraagkalender, na toestemming voor externe diensten.
 
