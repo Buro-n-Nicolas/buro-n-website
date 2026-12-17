@@ -6,7 +6,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
-const DOMAIN = 'https://buro-n.be';
+const DOMAIN = 'https://www.buro-n.be';
 const {render, metaFor, ROUTES} = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
@@ -61,5 +61,5 @@ for (const route of ROUTES) {
 }
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /klantenzone/\nDisallow: /bron/\n\nSitemap: ${DOMAIN}/sitemap.xml\n`);
-fs.writeFileSync(path.join(dist, 'CNAME'), 'buro-n.be\n');
+fs.writeFileSync(path.join(dist, 'CNAME'), 'www.buro-n.be');
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');

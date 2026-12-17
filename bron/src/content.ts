@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: 'Buro-N',
-  domain: 'https://buro-n.be',
+  domain: 'https://www.buro-n.be',
   email: 'nicolas@buro-n.be',
   phone: '0471 24 92 47',
   phoneHref: 'tel:+32471249247',

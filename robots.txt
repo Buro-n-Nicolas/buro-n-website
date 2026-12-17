@@ -3,4 +3,4 @@ Allow: /
 Disallow: /klantenzone/
 Disallow: /bron/
 
-Sitemap: https://buro-n.be/sitemap.xml
+Sitemap: https://www.buro-n.be/sitemap.xml
