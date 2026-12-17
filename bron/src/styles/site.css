@@ -1,5 +1,5 @@
 /* Hallmark · shape: Index-led studio · genre: modern-minimal · theme: Coral (by request) · job: hire, offerte in the nav, the hero and the close · draw: manual
- * hero: Stage on the desk · nav: edge-aligned bar, wordmark left, four links and one action right (decided, not reflex) · footer: mast · imagery: the user's renders and site photos, the plans on cotton sheets, a point cloud built from the plan · signature: project 1's floor plan raised as a point cloud on a cotton sheet, the new walls pressed in coral · coral: desk/board
+ * hero: Stage on the desk · nav: edge-aligned bar, wordmark left, four links and one action right (decided, not reflex) · footer: mast · imagery: the user's renders and site photos, the plans on cotton sheets · signature: the work on the desk, a print of the Aalter house, its floor plan on a cotton sheet and an EPB index card with Opgeleverd pressed in coral · coral: desk/board
  * axes: light/grotesk-sans/warm-coral · posture: restrained · brand: Buro-N (spec 2026-12-17, from the user's logo file; the blue lives in the logo only) · copy: verbatim (the owner asked to keep every text; home condensed to the budget) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · waive 37 · General Sans staat eerst in de lettertypes en Hanken Grotesk vervangt het tot de bestanden van Fontshare op de site staan · tijdelijke vervanging tot Nicolas de lettertypes van General Sans aanlevert */
 /* Hallmark · waive 44c · inner pages open on a Banner head (title and lead) with the first section above the fold · only the home page carries the Stage hero with the point cloud */
@@ -351,3 +351,36 @@ details:not([open]) > :not(summary) { display: none; }
 .band--board .statement-meta b { color: var(--color-board-type); }
 .hero__visual.stock { overflow: hidden; }
 @media (max-width: 40rem) { .callout--b { display: none; } .callout--a { top: var(--space-sm); left: var(--space-sm); } }
+
+/* The desk set in the hero */
+.deskset { position: relative; }
+.piece { position: absolute; display: block; color: var(--color-print); text-decoration: none; border-radius: var(--radius-stock); transform: rotate(var(--r, 0deg)); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.piece:hover { transform: rotate(var(--r, 0deg)) translateY(-2px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+.piece:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.piece img { display: block; width: 100%; height: auto; border-radius: var(--radius-input); }
+.piece__cap { display: block; padding: var(--space-sm) var(--space-2xs) var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.piece--print { --r: -2.5deg; top: 2%; left: 0; width: 66%; padding: var(--space-sm) var(--space-sm) var(--space-xs); z-index: 2; }
+.piece--print img { aspect-ratio: 16 / 9.5; object-fit: cover; filter: saturate(0.8) contrast(0.98) sepia(0.06); }
+.piece--plan { --r: 2deg; right: 0; top: 30%; width: 50%; padding: var(--space-sm) var(--space-sm) var(--space-xs); z-index: 1; }
+.piece--plan img { background: var(--color-sheet); }
+.piece--card { --r: -1deg; left: 9%; bottom: 2%; width: 44%; padding: var(--space-md) var(--space-lg) var(--space-lg); z-index: 3; display: grid; gap: var(--space-2xs); background-image: linear-gradient(var(--color-cotton), var(--color-cotton)), var(--tex-cotton); }
+.piece--card::before { content: ''; position: absolute; left: var(--space-lg); right: var(--space-lg); top: 46px; height: 1px; background: var(--color-accent); opacity: 0.5; }
+.card__title { font-weight: 600; font-size: var(--text-md); }
+.card__name { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
+.card__rows { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-md); row-gap: var(--space-2xs); margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.card__rows b { color: var(--color-print); font-weight: 500; }
+.card__rows .fig { font-family: var(--font-outlier); font-weight: 400; }
+.pressed { position: absolute; right: var(--space-lg); top: var(--space-sm); font-weight: 600; font-size: var(--text-xl); letter-spacing: -0.01em; color: var(--color-paid); transform: rotate(-6deg); text-shadow: 0.5px 0.75px 0 var(--color-cotton), -0.5px -0.5px 0 oklch(var(--shade) / 0.25); opacity: 0.92; }
+.js .deskset .piece { opacity: 0; transform: translateY(18px) rotate(calc(var(--r, 0deg) * 2)); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 280ms + 150ms); }
+.js .deskset.is-set .piece { opacity: 1; transform: rotate(var(--r, 0deg)); }
+.js .deskset.is-set .piece:hover { transform: rotate(var(--r, 0deg)) translateY(-2px); transition-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) { .js .deskset .piece { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; } }
+@media (max-width: 60rem) { .deskset { height: 520px; } }
+@media (max-width: 40rem) {
+  .deskset { height: 460px; }
+  .piece--print { width: 82%; }
+  .piece--plan { width: 62%; top: 34%; }
+  .piece--card { width: 70%; left: 4%; padding: var(--space-sm) var(--space-md) var(--space-md); }
+  .piece--card::before { left: var(--space-md); right: var(--space-md); top: 38px; }
+  .pressed { font-size: var(--text-lg); right: var(--space-md); top: var(--space-xs); }
+}

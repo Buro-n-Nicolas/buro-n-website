@@ -1,5 +1,5 @@
 import {PROJECTS, SERVICES, SITE} from '../content';
-import {PointCloud} from '../components/PointCloud';
+import {Desk} from '../components/Desk';
 import {Compare} from '../components/Compare';
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
@@ -22,7 +22,7 @@ export function Home() {
               <p>West-Vlaanderen<b>Vanuit {SITE.place}</b></p>
             </section>
           </section>
-          <PointCloud src="/cloud-project-1.bin" label="Grondplan van de verbouwing in Aalter als draaiende puntenwolk, de nieuwe muren in blauw" />
+          <Desk />
         </section>
       </section>
 
