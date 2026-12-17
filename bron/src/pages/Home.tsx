@@ -1,6 +1,6 @@
 import {PROJECTS, SERVICES} from '../content';
-import {Compare} from '../components/Compare';
 import {LayerPlan} from '../components/LayerPlan';
+import {ProjectStory} from '../components/ProjectStory';
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
 
@@ -48,15 +48,7 @@ export function Home() {
         </section>
       </section>
 
-      <section className="section" aria-labelledby="plan-title">
-        <section className="container grid">
-          <header className="head" data-reveal>
-            <h2 id="plan-title">Schuif van bestaand naar nieuw</h2>
-            <p className="lead">Het grondplan van de woning in Aalter, voor en na de verbouwing.</p>
-          </header>
-          <Compare slide={PROJECTS[0].slides[0]} />
-        </section>
-      </section>
+      <ProjectStory />
 
       <section className="section--l" aria-labelledby="diensten-title">
         <section className="container grid">

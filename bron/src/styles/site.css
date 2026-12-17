@@ -454,3 +454,44 @@ details:not([open]) > :not(summary) { display: none; }
   .lplan__sheet { padding: var(--space-md); }
 }
 @media (prefers-reduced-motion: reduce) { .lp, .path { transition: none; } .js .lplan[data-layer='vent'] .lp-flow { animation: none; } }
+
+/* Eén project bij het scrollen: plan, gevel, gerealiseerd */
+.story { padding-block: var(--section-gap) 0; }
+.story__pin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; }
+.story__head { display: grid; gap: var(--space-md); align-content: center; }
+.story__kick { font-size: var(--text-sm); color: var(--color-accent-2); }
+.story__steps { list-style: none; margin: var(--space-sm) 0; padding: 0; display: grid; border-top: var(--rule-hair) solid var(--color-rule-2); }
+.story__step { display: grid; gap: var(--space-3xs); padding: var(--space-md) 0 var(--space-md) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); border-left: 3px solid transparent; transition: border-color var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); }
+.story__k { font-size: var(--text-sm); color: var(--color-muted); }
+.story__step strong { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.15; }
+.story__t { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 40ch; }
+.story__stage { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+.story__frame { margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius-stock); overflow: hidden; box-shadow: var(--edge-stock), var(--cast-stock); }
+.story__frame img { width: 100%; height: 100%; display: block; }
+.story__frame--sheet { background-color: var(--color-sheet); background-image: var(--tex-cotton); }
+.story__frame--sheet img { object-fit: contain; padding: var(--space-lg); mix-blend-mode: multiply; }
+.story__frame--photo img { object-fit: cover; object-position: 50% 30%; filter: saturate(0.8) contrast(0.98) sepia(0.06); }
+.story__bar { display: none; }
+
+/* Met JS: het beeld blijft staan terwijl de stappen wisselen */
+.story.is-live { height: 320svh; }
+.story.is-live .story__pin { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); padding-block: var(--space-xl); }
+.story.is-live .story__stage { display: block; height: 100%; max-height: 720px; align-self: center; }
+.story.is-live .story__frame { position: absolute; inset: 0; aspect-ratio: auto; transition: none; }
+.story.is-live .story__frame--photo { transform: scale(calc(1.06 - var(--p, 0) * 0.06)); }
+.story.is-live .story__bar { display: block; position: absolute; left: var(--space-lg); right: var(--space-lg); bottom: var(--space-md); height: 3px; border-radius: 2px; background: var(--color-rule); overflow: hidden; z-index: 2; }
+.story.is-live .story__bar::after { content: ''; position: absolute; inset: 0; background: var(--color-accent-2); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.story.is-live .story__step { opacity: 0.45; }
+.story.is-live[data-step='0'] .story__step:nth-child(1), .story.is-live[data-step='1'] .story__step:nth-child(2), .story.is-live[data-step='2'] .story__step:nth-child(3) { opacity: 1; border-left-color: var(--color-accent-2); }
+
+@media (max-width: 60rem) {
+  .story__pin { grid-template-columns: minmax(0, 1fr); }
+  .story__stage { grid-template-columns: minmax(0, 1fr); }
+  .story.is-live .story__pin { grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: var(--space-md); padding-block: var(--space-md); }
+  .story.is-live .story__stage { order: -1; max-height: none; }
+  .story.is-live .story__head { gap: var(--space-xs); }
+  .story.is-live .story__head h2, .story.is-live .story__kick, .story.is-live .story__head > .link { display: none; }
+  .story.is-live .story__steps { margin: 0; }
+  .story.is-live .story__step { display: none; padding: var(--space-sm) 0 var(--space-sm) var(--space-md); }
+  .story.is-live[data-step='0'] .story__step:nth-child(1), .story.is-live[data-step='1'] .story__step:nth-child(2), .story.is-live[data-step='2'] .story__step:nth-child(3) { display: grid; }
+}
