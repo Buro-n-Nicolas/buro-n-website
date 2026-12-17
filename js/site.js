@@ -2,8 +2,14 @@
 (function () {
   'use strict';
   var CFG = window.BURO_N_CONFIG || {};
+  // alleen https-links uit de instellingen gebruiken
+  ['formEndpoint', 'bookingsUrl', 'uploadUrl', 'klantenzoneUrl'].forEach(function (k) {
+    if (CFG[k] && !/^https:\/\/[^\s"'<>]+$/.test(CFG[k])) CFG[k] = '';
+  });
 
   function send(subject, data) {
+    if (data._gotcha) return Promise.resolve(true); // spam-robot: niets versturen
+    delete data._gotcha;
     if (!CFG.formEndpoint) {
       var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
       window.location.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -41,7 +47,7 @@
       bk.hidden = !useBookings;
       if (useBookings && vals.extOn && !bk.querySelector('iframe')) {
         var f = document.createElement('iframe');
-        f.src = CFG.bookingsUrl; f.title = 'Afspraak maken bij Buro-N'; f.loading = 'lazy';
+        f.src = CFG.bookingsUrl; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = 'Afspraak maken bij Buro-N'; f.loading = 'lazy';
         f.style.cssText = 'width:100%;height:760px;border:0';
         bk.appendChild(f);
       }
