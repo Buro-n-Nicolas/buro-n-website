@@ -394,3 +394,13 @@ details:not([open]) > :not(summary) { display: none; }
 /* De projectfoto groeit mee naar de projectpagina */
 ::view-transition-group(projectfoto) { animation-duration: 650ms; animation-timing-function: var(--ease-out); }
 ::view-transition-old(projectfoto), ::view-transition-new(projectfoto) { height: 100%; object-fit: cover; }
+
+/* Projectrij die oplicht: de rij onder de muis komt naar voren, de andere worden zachter */
+@media (hover: hover) and (pointer: fine) {
+  .index li { transition: opacity var(--dur-long) var(--ease-out); }
+  .index:has(li:hover) li:not(:hover), .index:has(li:focus-within) li:not(:focus-within) { opacity: 0.42; }
+  .index figure { transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+  .index li:hover figure, .index li:focus-within figure { transform: translate(-12px, -4px); box-shadow: var(--cast-stock-lift); }
+  .index a:hover { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .index li, .index figure { transition: none; } .index li:hover figure, .index li:focus-within figure { transform: none; } }
