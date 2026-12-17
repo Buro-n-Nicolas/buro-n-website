@@ -36,7 +36,7 @@ for (const route of ROUTES) {
     `<meta name="description" content="${esc(m.description)}" />`,
     `<meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
     '<meta name="referrer" content="strict-origin-when-cross-origin" />',
-    '<meta name="theme-color" content="#121a22" />',
+    '<meta name="theme-color" content="#f7f4f1" />',
     m.noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`,
     '<meta property="og:type" content="website" />',
     '<meta property="og:locale" content="nl_BE" />',

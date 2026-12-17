@@ -16,7 +16,7 @@ export function Home() {
               <a className="btn" href="#offerte">Offerte aanvragen</a>
               <a className="btn btn--line" href="#projecten">Bekijk de projecten</a>
             </p>
-            <section className="facts ticks" aria-label="Kort">
+            <section className="facts" aria-label="Kort">
               <p>Erkend EPB-verslaggever<b>Nr. {SITE.ep}</b></p>
               <p>Woningen en bedrijven<b>Nieuwbouw, renovatie</b></p>
               <p>West-Vlaanderen<b>Vanuit {SITE.place}</b></p>
@@ -73,7 +73,7 @@ export function Home() {
               <li key={s.title} data-reveal style={{['--i' as string]: i}}>
                 <h3>{s.title}</h3>
                 <p>
-                  {s.text.split('. ')[0].replace(/\.$/, '')}.
+                  {s.text.split(/\.\s(?=[A-Z])/)[0].replace(/\.$/, '')}.
                   <br />
                   <a className="link" href={s.href}>{s.link}</a>
                 </p>
@@ -83,7 +83,7 @@ export function Home() {
         </section>
       </section>
 
-      <section className="band" aria-label="Het bureau">
+      <section className="band band--board" aria-label="Het bureau">
         <section className="container grid">
           <p className="statement" data-reveal>
             Buro-N is het bureau van Nicolas Guilbert. Ontwerp en energieprestatie komen hier samen aan één tafel.

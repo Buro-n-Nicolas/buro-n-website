@@ -23,9 +23,9 @@ void main() {
   float band = 1.0 - smoothstep(0.0, 0.08, abs(aPos.x - uSweep));
   if (aFlag > 1.5) { col = uFloor; }
   if (aFlag > 0.5 && aFlag < 1.5) { col = uNew; }
-  col = mix(col, vec3(0.97, 0.98, 1.0), band * 0.55);
+  col = mix(col, vec3(0.1, 0.09, 0.08), band * 0.35);
   vColor = col;
-  vAlpha = clamp(1.15 - (depth - 2.0) * 0.9, 0.3, 1.0);
+  vAlpha = clamp(1.05 - (depth - 2.0) * 0.8, 0.35, 0.95);
   gl_PointSize = (aFlag > 1.5 ? 1.4 : 1.9) * (2.4 / depth) * DPRV;
 }`;
 
@@ -34,10 +34,10 @@ precision mediump float; varying vec3 vColor; varying float vAlpha;
 void main() { vec2 d = gl_PointCoord - 0.5; if (dot(d, d) > 0.25) discard; gl_FragColor = vec4(vColor, vAlpha); }`;
 
 // OKLCH-tokens als lineaire RGB voor de shader (bij de tokens in tokens.css).
-const LO = [0.153, 0.196, 0.276];
-const HI = [0.86, 0.9, 0.95];
-const NEW = [0.29, 0.45, 0.98];
-const FLOOR = [0.22, 0.27, 0.34];
+const LO = [0.62, 0.58, 0.55];
+const HI = [0.16, 0.14, 0.13];
+const NEW = [0.74, 0.25, 0.18];
+const FLOOR = [0.72, 0.69, 0.66];
 
 export function PointCloud({src, label}: {src: string; label: string}) {
   const host = useRef<HTMLElement>(null);
@@ -177,7 +177,7 @@ export function PointCloud({src, label}: {src: string; label: string}) {
   }, [src]);
 
   return (
-    <figure ref={host} className="hero__visual ticks" data-loop>
+    <figure ref={host} className="hero__visual stock" data-loop>
       <section className="cloud">
         <canvas ref={canvas} role="img" aria-label={label} />
         {!ready && (
@@ -190,7 +190,7 @@ export function PointCloud({src, label}: {src: string; label: string}) {
       </p>
       <p className="callout callout--b callout--new" aria-hidden="true">
         <span>Nieuw tegenover bestaand</span>
-        <b>Muren in blauw</b>
+        <b>Nieuwe muren in koraal</b>
       </p>
       <figcaption className="cloud__bar">
         <span>Opgetrokken uit het plan zelf, één draai per twee minuten</span>

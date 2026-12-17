@@ -1,41 +1,41 @@
 import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
-// Buro-N: Hallmark Vantage (steel) met het Buro-N-blauw als enige signaal.
-// Eén donkere modus; elke waarde staat dubbel [licht, donker] zodat de site altijd donker is.
+// Buro-N: Hallmark Coral, warm papier en drukinkt; het blauw leeft in het logo.
+// Eén lichte modus; elke waarde staat dubbel [licht, donker] zodat de site altijd licht is.
 const t = (v: string): [string, string] => [v, v];
 
-export const colorModes = ['dark'];
+export const colorModes = ['light'];
 
 export const buronTheme = defineTheme({
   name: 'buron',
   extends: neutralTheme,
   typography: {
-    body: {family: 'Geologica Variable', fallbacks: 'ui-sans-serif, system-ui, sans-serif'},
-    heading: {family: 'Geologica Variable', fallbacks: 'ui-sans-serif, system-ui, sans-serif'},
+    body: {family: 'Hanken Grotesk Variable', fallbacks: 'ui-sans-serif, system-ui, sans-serif'},
+    heading: {family: 'Hanken Grotesk Variable', fallbacks: 'ui-sans-serif, system-ui, sans-serif'},
   },
-  radius: {base: 4, multiplier: 1},
+  radius: {base: 6, multiplier: 1},
   tokens: {
-    '--color-background-body': t('oklch(13.5% 0.012 235)'),
-    '--color-background-surface': t('oklch(17% 0.014 235)'),
-    '--color-background-card': t('oklch(17% 0.014 235)'),
-    '--color-background-muted': t('oklch(21% 0.016 235)'),
-    '--color-background-popover': t('oklch(19% 0.015 235)'),
-    '--color-text-primary': t('oklch(95% 0.006 230)'),
-    '--color-text-secondary': t('oklch(82% 0.012 230)'),
-    '--color-text-disabled': t('oklch(55% 0.014 230)'),
-    '--color-icon-primary': t('oklch(95% 0.006 230)'),
-    '--color-icon-secondary': t('oklch(76% 0.014 230)'),
-    '--color-border': t('oklch(27% 0.014 235)'),
-    '--color-border-control': t('oklch(66% 0.016 230)'),
-    '--color-border-emphasized': t('oklch(40% 0.016 235)'),
-    '--color-accent': t('oklch(68% 0.16 260)'),
-    '--color-accent-muted': t('oklch(30% 0.07 260)'),
-    '--color-on-accent': t('oklch(17% 0.04 260)'),
-    '--color-text-accent': t('oklch(76% 0.13 260)'),
-    '--color-icon-accent': t('oklch(76% 0.13 260)'),
-    '--color-track': t('oklch(34% 0.016 235)'),
-    '--color-tint-hover': t('oklch(95% 0.006 230 / 0.06)'),
-    '--color-overlay': t('oklch(8% 0.01 235 / 0.7)'),
+    '--color-background-body': t('oklch(97% 0.006 55)'),
+    '--color-background-surface': t('oklch(98.8% 0.0045 80)'),
+    '--color-background-card': t('oklch(98.8% 0.0045 80)'),
+    '--color-background-muted': t('oklch(94.5% 0.007 55)'),
+    '--color-background-popover': t('oklch(98.8% 0.0045 80)'),
+    '--color-text-primary': t('oklch(21% 0.012 38)'),
+    '--color-text-secondary': t('oklch(29% 0.013 40)'),
+    '--color-text-disabled': t('oklch(60% 0.012 45)'),
+    '--color-icon-primary': t('oklch(21% 0.012 38)'),
+    '--color-icon-secondary': t('oklch(47% 0.013 45)'),
+    '--color-border': t('oklch(87% 0.009 55)'),
+    '--color-border-control': t('oklch(47% 0.013 45)'),
+    '--color-border-emphasized': t('oklch(81% 0.011 55)'),
+    '--color-accent': t('oklch(22% 0.011 40)'),
+    '--color-accent-muted': t('oklch(91.5% 0.009 55)'),
+    '--color-on-accent': t('oklch(96.5% 0.006 70)'),
+    '--color-text-accent': t('oklch(54% 0.165 29)'),
+    '--color-icon-accent': t('oklch(54% 0.165 29)'),
+    '--color-track': t('oklch(81% 0.011 55)'),
+    '--color-tint-hover': t('oklch(21% 0.012 38 / 0.05)'),
+    '--color-overlay': t('oklch(21% 0.012 38 / 0.35)'),
   },
 });
