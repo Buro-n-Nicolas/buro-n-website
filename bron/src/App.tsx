@@ -53,7 +53,31 @@ function useReveal() {
       {rootMargin: '0px 0px -8% 0px'},
     );
     els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    // Foto's: pas tonen als ze geladen zijn én in beeld komen, dan zacht laten verschijnen.
+    const photos = document.querySelectorAll<HTMLElement>('[data-photo]');
+    const show = (f: HTMLElement) => {
+      const img = f.querySelector('img');
+      if (!img || img.complete) f.classList.add('is-shown');
+      else {
+        img.addEventListener('load', () => f.classList.add('is-shown'), {once: true});
+        img.addEventListener('error', () => f.classList.add('is-shown'), {once: true});
+      }
+    };
+    const io2 = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) {
+            show(e.target as HTMLElement);
+            io2.unobserve(e.target);
+          }
+        }),
+      {rootMargin: '0px 0px -6% 0px'},
+    );
+    photos.forEach((f) => io2.observe(f));
+    return () => {
+      io.disconnect();
+      io2.disconnect();
+    };
   }, []);
 }
 

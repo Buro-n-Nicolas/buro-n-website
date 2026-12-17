@@ -42,7 +42,7 @@ export function Home() {
                   </section>
                   <span className="meta">{p.place}</span>
                   <span className="meta meta--num">{p.year}</span>
-                  <figure>
+                  <figure data-photo>
                     <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} loading="lazy" decoding="async" style={{objectPosition: p.cover.pos}} />
                   </figure>
                 </a>

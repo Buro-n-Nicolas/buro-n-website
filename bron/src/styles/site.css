@@ -384,3 +384,9 @@ details:not([open]) > :not(summary) { display: none; }
   .piece--card::before { left: var(--space-md); right: var(--space-md); top: 38px; }
   .pressed { font-size: var(--text-lg); right: var(--space-md); top: var(--space-xs); }
 }
+
+/* Foto's komen zacht in beeld: eerst geladen, dan een vervaging naar scherp met een lichte zoom */
+[data-photo] { overflow: hidden; }
+.js [data-photo] img { opacity: 0; transform: scale(1.06); transition: opacity 900ms var(--ease-out), transform 1400ms var(--ease-out); }
+.js [data-photo].is-shown img { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-photo] img { opacity: 1; transform: none; transition: none; } }

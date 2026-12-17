@@ -36,7 +36,7 @@ export function Architectuur() {
             {PROJECTS.map((p, i) => (
               <li key={p.slug} data-reveal style={{['--i' as string]: i}}>
                 <a href={p.route}>
-                  <figure>
+                  <figure data-photo>
                     <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} loading={i === 0 ? undefined : 'lazy'} decoding="async" style={{objectPosition: p.cover.pos}} />
                   </figure>
                   <h3>{p.title}</h3>
@@ -148,7 +148,7 @@ export function ProjectPage({p}: {p: Project}) {
               </p>
             ))}
           </section>
-          <figure className="cover">
+          <figure className="cover" data-photo>
             <img src={p.cover.src} alt={p.cover.alt} width={p.cover.w} height={p.cover.h} fetchPriority="high" decoding="async" style={{objectPosition: p.cover.pos}} />
           </figure>
           <section className="intro" style={{marginTop: 'var(--space-2xl)'}}>
@@ -183,7 +183,7 @@ export function ProjectPage({p}: {p: Project}) {
           {photos.length > 0 && (
             <section className={photos.length === 1 ? 'duo duo--one' : 'duo'}>
               {photos.map((ph) => (
-                <figure key={ph.src}>
+                <figure key={ph.src} data-photo>
                   <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" />
                 </figure>
               ))}
