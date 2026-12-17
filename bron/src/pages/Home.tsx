@@ -1,5 +1,4 @@
 import {PROJECTS, SERVICES, SITE} from '../content';
-import {Desk} from '../components/Desk';
 import {Compare} from '../components/Compare';
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
@@ -7,22 +6,39 @@ import {Offerte} from '../components/Offerte';
 export function Home() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <section className="container hero__grid">
-          <section className="hero__text">
+      <section className="hero hero--doors" aria-labelledby="hero-title">
+        <section className="container">
+          <header className="doors__head">
             <h1 id="hero-title">Van eerste schets tot EPB-attest.</h1>
-            <p className="lead">Architect en erkend EPB-verslaggever in Oostrozebeke, voor nieuwbouw en renovatie.</p>
-            <p className="hero__actions">
-              <a className="btn" href="#offerte">Offerte aanvragen</a>
-              <a className="btn btn--line" href="#projecten">Bekijk de projecten</a>
+            <p className="lead">
+              Architect en erkend EPB-verslaggever in Oostrozebeke, voor nieuwbouw en renovatie. Waar kunnen we u mee helpen?
             </p>
-            <section className="facts" aria-label="Kort">
-              <p>Erkend EPB-verslaggever<b>Nr. {SITE.ep}</b></p>
-              <p>Woningen en bedrijven<b>Nieuwbouw, renovatie</b></p>
-              <p>West-Vlaanderen<b>Vanuit {SITE.place}</b></p>
-            </section>
-          </section>
-          <Desk />
+          </header>
+          <nav className="doors" aria-label="Kies uw weg">
+            <a className="door door--arch" href="/architectuur/">
+              <span className="door__text">
+                <span className="door__title">Ik bouw of verbouw</span>
+                <span className="door__line">Ontwerp en begeleiding van nieuwbouw en renovatie, voor woningen en bedrijven.</span>
+                <span className="door__go">Naar architectuur</span>
+              </span>
+              <span className="door__img" aria-hidden="true">
+                <img src={PROJECTS[0].cover.src} alt="" width={PROJECTS[0].cover.w} height={PROJECTS[0].cover.h} fetchPriority="high" decoding="async" />
+              </span>
+            </a>
+            <a className="door door--epb" href="/epb/">
+              <span className="door__text">
+                <span className="door__title">Ik heb een EPB-verslaggever nodig</span>
+                <span className="door__line">Startverklaring, ventilatie en EPB-aangifte door erkend verslaggever nr. {SITE.ep}.</span>
+                <span className="door__go">Naar EPB</span>
+              </span>
+              <span className="door__img door__img--plan" aria-hidden="true">
+                <img src={PROJECTS[0].slides[0].after} alt="" width={PROJECTS[0].slides[0].w} height={PROJECTS[0].slides[0].h} decoding="async" />
+              </span>
+            </a>
+          </nav>
+          <p className="doors__foot">
+            Weet u al wat u nodig hebt? <a className="link" href="#offerte">Vraag meteen een offerte aan</a>
+          </p>
         </section>
       </section>
 
