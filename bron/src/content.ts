@@ -10,7 +10,6 @@ export const SITE = {
   place: 'Oostrozebeke',
   postcode: '8780',
   owner: 'Nicolas Guilbert',
-  linkedin: 'https://www.linkedin.com/in/nicolas-guilbert',
 };
 
 export type Route =
@@ -287,7 +286,7 @@ export const FAQ = [
       {q: 'Werken jullie ook voor bedrijven?', a: 'Ja. We ontwerpen en renoveren woningen én bedrijfsgebouwen, en verzorgen voor beide de EPB-verslaggeving.'},
       {q: 'Kunnen jullie ook stabiliteit en veiligheid regelen?', a: 'Ja, op vraag. We werken met vaste partners voor de stabiliteitsstudie en de veiligheidscoördinatie. U houdt één aanspreekpunt.'},
       {q: 'Ik heb al een architect. Kunnen jullie enkel de EPB doen?', a: 'Zeker. We stemmen af met uw architect, zodat het architecturale concept overeind blijft en de EPB-eisen gehaald worden.'},
-      {q: 'In welke regio werken jullie?', a: 'Vanuit Oostrozebeke, in heel West-Vlaanderen.'},
+      {q: 'In welke regio werken jullie?', a: 'Vanuit Oostrozebeke, lokaal in West-Vlaanderen.'},
     ],
   },
 ];

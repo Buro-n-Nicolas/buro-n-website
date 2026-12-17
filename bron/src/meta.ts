@@ -14,7 +14,7 @@ const ORG = {
   email: SITE.email,
   telephone: '+32471249247',
   address: {'@type': 'PostalAddress', addressLocality: SITE.place, postalCode: SITE.postcode, addressRegion: 'West-Vlaanderen', addressCountry: 'BE'},
-  areaServed: ['Oostrozebeke', 'Tielt', 'Wielsbeke', 'Ingelmunster', 'Meulebeke', 'Kortrijk', 'Roeselare', 'Waregem', 'West-Vlaanderen'].map((n) => ({'@type': 'AdministrativeArea', name: n})),
+  areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'},
   founder: {'@type': 'Person', name: SITE.owner, jobTitle: 'Architect en EPB-verslaggever'},
   knowsAbout: ['Architectuur', 'Renovatie', 'Nieuwbouw', 'Dakuitbouw', 'EPB-verslaggeving', 'Ventilatieverslag', 'Omgevingsvergunning'],
 };
