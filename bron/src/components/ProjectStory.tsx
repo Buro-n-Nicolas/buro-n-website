@@ -1,14 +1,17 @@
 import {useEffect, useRef} from 'react';
 import {PROJECTS} from '../content';
 
-// Eén project vertelt zichzelf bij het scrollen: plan, gevel, gerealiseerd.
+// Eén project vertelt zichzelf bij het scrollen: bestaand plan, nieuw plan, sfeerbeelden.
 // Het beeld blijft staan, de stappen wisselen. Zonder JS of met minder beweging: drie beelden onder elkaar.
 
-const P = PROJECTS[1];
+const P = PROJECTS[0];
+const S = P.slides[0];
+const [OUT, KITCHEN] = [P.cover, P.photos[1]];
 const STEPS = [
-  {k: 'Plan', title: 'Een zolder wordt een verdieping', text: 'Slaapkamer, dressing en badkamer onder één nieuw dakvolume.', src: P.slides[1].after, alt: P.slides[1].afterAlt, w: P.slides[1].w, h: P.slides[1].h, kind: 'sheet'},
-  {k: 'Gevel', title: 'Het volume krijgt een gezicht', text: 'Donkere gevelbekleding en een grote glaspartij boven de bestaande kroonlijst.', src: P.slides[0].after, alt: P.slides[0].afterAlt, w: P.slides[0].w, h: P.slides[0].h, kind: 'sheet'},
-  {k: 'Gerealiseerd', title: 'Zoals getekend, zo gebouwd', text: `Opgeleverd in ${P.year}, met EPB en ventilatie van Buro-N.`, src: P.photos[0].src, alt: P.photos[0].alt, w: P.photos[0].w, h: P.photos[0].h, kind: 'photo'},
+  {k: 'Bestaand', title: 'Het vertrekpunt', text: 'De bestaande woning, met energielabel C.', src: S.before, alt: S.beforeAlt, w: S.w, h: S.h, kind: 'sheet'},
+  {k: 'Ontwerp', title: 'Een open leefhuis', text: 'Keuken, eethoek en zithoek rond de tuin en het zwembad (variant 2).', src: S.after, alt: S.afterAlt, w: S.w, h: S.h, kind: 'sheet'},
+  {k: 'Sfeerbeeld buiten', title: 'Leven rond de tuin', text: 'De achtergevel opent zich naar het terras en het zwembad.', src: OUT.src, alt: OUT.alt, w: OUT.w, h: OUT.h, kind: 'photo'},
+  {k: 'Sfeerbeeld binnen', title: 'Koken met zicht op buiten', text: 'Keuken met eiland en eethoek. Ventilatie met systeem D.', src: KITCHEN.src, alt: KITCHEN.alt, w: KITCHEN.w, h: KITCHEN.h, kind: 'photo'},
 ] as const;
 
 export function ProjectStory() {
@@ -52,9 +55,9 @@ export function ProjectStory() {
       <section className="story__pin container">
         <header className="story__head">
           <p className="story__kick">
-            {P.title}, {P.place}
+            {P.title}, {P.place} · {P.status.toLowerCase()}
           </p>
-          <h2 id="story-title">Van plan tot gebouwd</h2>
+          <h2 id="story-title">Van bestaand tot nieuw</h2>
           <ol className="story__steps">
             {STEPS.map((s, i) => (
               <li key={s.k} className="story__step" style={{['--i' as string]: i}}>
