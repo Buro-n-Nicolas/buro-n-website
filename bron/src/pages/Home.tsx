@@ -1,6 +1,6 @@
 import {PROJECTS, SERVICES} from '../content';
-import {LayerPlan} from '../components/LayerPlan';
-import {ProjectStory} from '../components/ProjectStory';
+import {Compare} from '../components/Compare';
+import {Doors} from '../components/Doors';
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
 
@@ -15,7 +15,7 @@ export function Home() {
               Architect en erkend EPB-verslaggever in Oostrozebeke, voor nieuwbouw en renovatie. Waar kunnen we u mee helpen?
             </p>
           </header>
-          <LayerPlan />
+          <Doors />
           <p className="doors__foot">
             Weet u al wat u nodig hebt? <a className="link" href="#offerte">Vraag meteen een offerte aan</a>
           </p>
@@ -48,7 +48,15 @@ export function Home() {
         </section>
       </section>
 
-      <ProjectStory />
+      <section className="section" aria-labelledby="plan-title">
+        <section className="container grid">
+          <header className="head" data-reveal>
+            <h2 id="plan-title">Schuif van bestaand naar nieuw</h2>
+            <p className="lead">Het grondplan van de woning in Aalter, voor en na de verbouwing.</p>
+          </header>
+          <Compare slide={PROJECTS[0].slides[0]} />
+        </section>
+      </section>
 
       <section className="section--l" aria-labelledby="diensten-title">
         <section className="container grid">
