@@ -7,25 +7,32 @@ import {useEffect, useRef, useState} from 'react';
 const VS = `
 attribute vec3 aPos; attribute float aFlag;
 uniform float uAngle; uniform float uTilt; uniform float uAspect; uniform float uSweep; uniform float uScale;
+uniform float uBuild; uniform float uBuildNew; uniform float uFloorIn;
 varying vec3 vColor; varying float vAlpha;
 uniform vec3 uLo; uniform vec3 uHi; uniform vec3 uNew; uniform vec3 uFloor;
 void main() {
+  float delay = (aPos.x + aPos.y * 0.6 + 0.8) * 0.32;
+  float g = aFlag > 0.5 && aFlag < 1.5 ? uBuildNew : uBuild;
+  float e = clamp((g - delay) / 0.45, 0.0, 1.0);
+  e = 1.0 - pow(1.0 - e, 3.0);
+  float zz = aFlag > 1.5 ? 0.0 : aPos.z * e;
   float c = cos(uAngle), s = sin(uAngle);
-  vec3 p = vec3(aPos.x * c - aPos.y * s, aPos.x * s + aPos.y * c, aPos.z);
+  vec3 p = vec3(aPos.x * c - aPos.y * s, aPos.x * s + aPos.y * c, zz);
   float ct = cos(uTilt), st = sin(uTilt);
   float sy = p.y * ct + p.z * st;
   float d = p.y * st - p.z * ct;
   float depth = 2.2 + d;
   vec2 xy = vec2(p.x, sy) / depth * uScale;
   gl_Position = vec4(xy.x / uAspect, xy.y - 0.12, 0.0, 1.0);
-  float h = clamp(aPos.z / 0.14, 0.0, 1.0);
+  float h = clamp(zz / 0.14, 0.0, 1.0);
   vec3 col = mix(uLo, uHi, h);
-  float band = 1.0 - smoothstep(0.0, 0.08, abs(aPos.x - uSweep));
+  float band = (1.0 - smoothstep(0.0, 0.08, abs(aPos.x - uSweep))) * step(0.999, uBuildNew);
   if (aFlag > 1.5) { col = uFloor; }
   if (aFlag > 0.5 && aFlag < 1.5) { col = uNew; }
   col = mix(col, vec3(0.1, 0.09, 0.08), band * 0.35);
   vColor = col;
   vAlpha = clamp(1.05 - (depth - 2.0) * 0.8, 0.35, 0.95);
+  if (aFlag > 1.5) { vAlpha *= uFloorIn; } else { vAlpha *= smoothstep(0.0, 0.25, e); }
   gl_PointSize = (aFlag > 1.5 ? 1.4 : 1.9) * (2.4 / depth) * DPRV;
 }`;
 
@@ -84,6 +91,8 @@ export function PointCloud({src, label}: {src: string; label: string}) {
     let tiltPointer = 0;
     let last = performance.now();
     let alive = true;
+    let buildStart = -1;
+    const BUILD_MS = 6000;
 
     const resize = () => {
       const r = cv.getBoundingClientRect();
@@ -93,6 +102,15 @@ export function PointCloud({src, label}: {src: string; label: string}) {
       gl.uniform1f(u('uAspect'), cv.width / cv.height);
       gl.uniform1f(u('uScale'), 4.4 * Math.min(1, cv.width / cv.height / 1.5));
     };
+
+    const setBuild = (ms: number) => {
+      const k = Math.min(1, Math.max(0, ms / BUILD_MS));
+      gl.uniform1f(u('uFloorIn'), Math.min(1, k / 0.12));
+      gl.uniform1f(u('uBuild'), Math.min(1.6, (k / 0.6) * 1.6));
+      gl.uniform1f(u('uBuildNew'), k < 0.55 ? 0 : Math.min(1.6, ((k - 0.55) / 0.45) * 1.6));
+      if (k >= 1) { gl.uniform1f(u('uBuild'), 2.0); gl.uniform1f(u('uBuildNew'), 2.0); }
+    };
+    setBuild(reduce ? BUILD_MS : 0);
 
     const draw = (t: number) => {
       gl.uniform1f(u('uAngle'), angle);
@@ -109,6 +127,8 @@ export function PointCloud({src, label}: {src: string; label: string}) {
       const dt = Math.min(64, t - last);
       last = t;
       const run = seen && !hover && !heldRef.current;
+      if (!reduce && seen && buildStart < 0) buildStart = t;
+      if (buildStart >= 0) setBuild(t - buildStart);
       if (run) angle += (dt / 120000) * Math.PI * 2;
       draw(run ? t : 2500);
       raf = requestAnimationFrame(loop);
