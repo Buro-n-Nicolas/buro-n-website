@@ -350,3 +350,4 @@ details:not([open]) > :not(summary) { display: none; }
 .band--board .statement-meta > p { color: var(--color-board-muted); border-top-color: var(--color-board-rule); }
 .band--board .statement-meta b { color: var(--color-board-type); }
 .hero__visual.stock { overflow: hidden; }
+@media (max-width: 40rem) { .callout--b { display: none; } .callout--a { top: var(--space-sm); left: var(--space-sm); } }

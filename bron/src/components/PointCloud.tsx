@@ -91,7 +91,7 @@ export function PointCloud({src, label}: {src: string; label: string}) {
       cv.height = Math.max(1, Math.round(r.height * dpr));
       gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform1f(u('uAspect'), cv.width / cv.height);
-      gl.uniform1f(u('uScale'), 4.4);
+      gl.uniform1f(u('uScale'), 4.4 * Math.min(1, cv.width / cv.height / 1.5));
     };
 
     const draw = (t: number) => {
