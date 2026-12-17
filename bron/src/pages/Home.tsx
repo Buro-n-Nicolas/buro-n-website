@@ -1,6 +1,6 @@
 import {PROJECTS, SERVICES} from '../content';
 import {Compare} from '../components/Compare';
-import {Doors} from '../components/Doors';
+import {LayerPlan} from '../components/LayerPlan';
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
 
@@ -15,7 +15,7 @@ export function Home() {
               Architect en erkend EPB-verslaggever in Oostrozebeke, voor nieuwbouw en renovatie. Waar kunnen we u mee helpen?
             </p>
           </header>
-          <Doors />
+          <LayerPlan />
           <p className="doors__foot">
             Weet u al wat u nodig hebt? <a className="link" href="#offerte">Vraag meteen een offerte aan</a>
           </p>
