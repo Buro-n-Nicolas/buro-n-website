@@ -53,7 +53,7 @@ export function Cookies() {
     const c = readConsent();
     setExt(c === 'all');
     // Zonder externe dienst plaatst de site niets buiten de cookiekeuze zelf: dan geen balk.
-    if (c === null && getConfig().bookingsUrl) setBar(true);
+    // De agenda opent nu in een nieuw venster: er laadt niets externs in de pagina, dus geen balk nodig.
     const open = () => {
       setExt(readConsent() === 'all');
       setDialog(true);

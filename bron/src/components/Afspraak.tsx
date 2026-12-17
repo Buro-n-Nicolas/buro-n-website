@@ -2,7 +2,6 @@ import {useEffect, useMemo, useState} from 'react';
 import {Calendar} from '@astryxdesign/core/Calendar';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {getConfig, send} from './config';
-import {useConsent, openCookieSettings} from './Cookies';
 
 // Beschikbaarheid: weekdagen 17:00 of 18:30, zaterdag overdag. Zondagen en Belgische feestdagen niet.
 const WEEKDAY = ['17:00', '18:30'];
@@ -28,7 +27,6 @@ function holidays(y: number) {
 const LONG = new Intl.DateTimeFormat('nl-BE', {weekday: 'long', day: 'numeric', month: 'long'});
 
 export function Afspraak() {
-  const consent = useConsent();
   const [bookings, setBookings] = useState('');
   const [today, setToday] = useState<Date | null>(null);
   const [day, setDay] = useState<ISO | null>(null);
@@ -52,13 +50,6 @@ export function Afspraak() {
     return [(d: Date) => d.getDay() !== 0, (d: Date) => !hol(d)];
   }, []);
 
-  if (bookings && consent === 'all') {
-    return (
-      <section className="appt">
-        <iframe src={bookings} title="Afspraak maken bij Buro-N" loading="lazy" style={{gridColumn: '1 / -1', width: '100%', height: 760, border: 0, borderRadius: 'var(--radius-card)', background: 'var(--color-sheet)'}} referrerPolicy="strict-origin-when-cross-origin" />
-      </section>
-    );
-  }
 
   const min = today ? iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)) : undefined;
   const max = today ? iso(new Date(today.getFullYear(), today.getMonth() + 3, today.getDate())) : undefined;
@@ -144,15 +135,6 @@ export function Afspraak() {
           {state === 'mail' && 'Uw mailprogramma opent met de aanvraag. Verstuur die mail om de afspraak aan te vragen.'}
           {state === 'error' && 'Versturen lukte niet. Mail of bel ons gerust.'}
         </p>
-        {bookings && consent !== 'all' && (
-          <p className="muted">
-            Liever meteen in de agenda van Google kiezen?{' '}
-            <button type="button" className="link" style={{background: 'none', border: 0, padding: 0, font: 'inherit', cursor: 'pointer'}} onClick={openCookieSettings}>
-              Sta externe diensten toe
-            </button>{' '}
-            of <a className="link" href={bookings} target="_blank" rel="noopener">open de agenda bij Google</a>.
-          </p>
-        )}
       </form>
     </section>
   );

@@ -433,7 +433,7 @@ export function Privacy() {
             <section>
               <h2>Cookies</h2>
               <p>
-                Deze website plaatst enkel noodzakelijke gegevens in uw browser: uw cookiekeuze, zes maanden lang. Externe diensten, zoals een afsprakenpagina van Google, laden we pas als u daar toestemming voor geeft. We gebruiken geen statistiek-, advertentie- of trackingcookies. Lettertypes worden vanaf onze eigen server geladen, niet via Google.
+                Deze website plaatst enkel noodzakelijke gegevens in uw browser: uw cookiekeuze, zes maanden lang. Er worden geen externe diensten in de pagina geladen; de agenda van Google opent pas in een nieuw venster als u daarop klikt. We gebruiken geen statistiek-, advertentie- of trackingcookies. Lettertypes worden vanaf onze eigen server geladen, niet via Google.
               </p>
               <p>
                 <button type="button" className="btn btn--line btn--sm" onClick={openCookieSettings}>
