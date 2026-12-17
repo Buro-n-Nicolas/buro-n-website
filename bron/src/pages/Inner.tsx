@@ -1,0 +1,481 @@
+import {Fragment} from 'react';
+import {EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
+import {Close} from '../components/Chrome';
+import {Compare} from '../components/Compare';
+import {openCookieSettings} from '../components/Cookies';
+
+function PageHead({title, lead, crumb}: {title: string; lead?: string; crumb?: {href: string; label: string}}) {
+  return (
+    <section className="pagehead">
+      <section className="container grid">
+        <header className="head" style={{gridColumn: '1 / span 9'}}>
+          {crumb && (
+            <a className="link crumb" href={crumb.href}>
+              {crumb.label}
+            </a>
+          )}
+          <h1>{title}</h1>
+          {lead && <p className="lead">{lead}</p>}
+        </header>
+      </section>
+    </section>
+  );
+}
+
+export function Architectuur() {
+  return (
+    <>
+      <PageHead
+        title="Renovatie en nieuwbouw, ontworpen met het oog op energie en budget."
+        lead="Nieuwbouw en renovatie van woningen en bedrijfsgebouwen. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost. Stabiliteit en veiligheid regelen we op vraag via vaste partners, zodat u één aanspreekpunt houdt."
+      />
+      <section className="section--s" aria-labelledby="p-title">
+        <section className="container grid">
+          <h2 id="p-title" style={{gridColumn: '1 / -1'}}>Projecten</h2>
+          <ul className="cards">
+            {PROJECTS.map((p, i) => (
+              <li key={p.slug} data-reveal style={{['--i' as string]: i}}>
+                <a href={p.route}>
+                  <figure>
+                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} loading={i === 0 ? undefined : 'lazy'} decoding="async" style={{objectPosition: p.cover.pos}} />
+                  </figure>
+                  <h3>{p.title}</h3>
+                  <p className="muted">
+                    {p.place}, {p.year}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="w-title">
+        <section className="container grid">
+          <header className="rows-head">
+            <h2 id="w-title">Zeven stappen tot de oplevering</h2>
+            <p className="lead">Ontwerp en energieprestatie lopen van bij de start samen.</p>
+            <a className="link" href="/architectuur/werkwijze/">Lees de volledige werkwijze</a>
+          </header>
+          <ol className="rows" style={{listStyle: 'none'}}>
+            {STEPS.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text.split('. ')[0]}.</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="v-title">
+        <section className="container grid">
+          <h2 id="v-title" style={{gridColumn: '1 / -1'}}>Waar we op letten</h2>
+          <ul className="tips">
+            {VALUES.map((v) => (
+              <li key={v.title}>
+                <h3>{v.title}</h3>
+                <p>{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <Close />
+    </>
+  );
+}
+
+export function Werkwijze() {
+  return (
+    <>
+      <PageHead
+        crumb={{href: '/architectuur/', label: 'Architectuur'}}
+        title="Van eerste gesprek tot oplevering, in zeven stappen."
+        lead="Ontwerp en energieprestatie lopen bij Buro-N van bij de start samen. Zo blijft uw concept overeind en uw budget ook."
+      />
+      <section className="section--s">
+        <section className="container grid">
+          <ol className="steps">
+            {STEPS.map((s, i) => (
+              <li key={s.title} data-reveal style={{['--i' as string]: i}}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="x-title">
+        <section className="container grid">
+          <h2 id="x-title" style={{gridColumn: '1 / -1'}}>Hoe we samenwerken</h2>
+          <ul className="tips">
+            {WERKWIJZE_EXTRA.map((v) => (
+              <li key={v.title}>
+                <h3>{v.title}</h3>
+                <p>{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <Close />
+    </>
+  );
+}
+
+export function ProjectPage({p}: {p: Project}) {
+  const idx = PROJECTS.indexOf(p);
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const facts = [
+    {label: 'Locatie', value: p.place},
+    {label: 'Type', value: p.type},
+    {label: 'Jaar', value: p.year},
+    {label: 'Rol Buro-N', value: p.role},
+  ];
+  const photos = p.photos.filter((x) => x.src !== p.cover.src).slice(0, 2);
+  return (
+    <>
+      <section className="pagehead">
+        <section className="container grid">
+          <header className="head" style={{gridColumn: '1 / span 9'}}>
+            <a className="link crumb" href="/architectuur/">Alle projecten</a>
+            <h1>{p.title}</h1>
+          </header>
+          <section className="pfacts">
+            {facts.map((f) => (
+              <p key={f.label}>
+                {f.label}
+                <b>{f.value}</b>
+              </p>
+            ))}
+          </section>
+          <figure className="cover">
+            <img src={p.cover.src} alt={p.cover.alt} width={p.cover.w} height={p.cover.h} fetchPriority="high" decoding="async" style={{objectPosition: p.cover.pos}} />
+          </figure>
+          <section className="intro" style={{marginTop: 'var(--space-2xl)'}}>
+            {p.intro.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </section>
+          {p.facts.length > 0 && (
+            <section className="figs" aria-label="Kenmerken" style={{marginTop: 'var(--space-2xl)'}}>
+              {p.facts.map((f) => (
+                <p key={f.label}>
+                  {f.label}
+                  <b>{f.value}</b>
+                </p>
+              ))}
+            </section>
+          )}
+        </section>
+      </section>
+      {p.slides.map((s, i) => (
+        <section className="section" key={s.title} aria-labelledby={`s-${i}`}>
+          <section className="container grid">
+            <header className="head" data-reveal>
+              <h2 id={`s-${i}`}>{s.title}</h2>
+            </header>
+            <Compare slide={s} lazy={i > 0} />
+          </section>
+        </section>
+      ))}
+      <section className="section" aria-label="Beelden en volgend project">
+        <section className="container grid">
+          {photos.length > 0 && (
+            <section className={photos.length === 1 ? 'duo duo--one' : 'duo'}>
+              {photos.map((ph) => (
+                <figure key={ph.src}>
+                  <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </section>
+          )}
+          <a className="next" href={next.route} style={{marginTop: 'var(--space-2xl)'}}>
+            <span>Volgend project</span>
+            <strong>{next.title}</strong>
+          </a>
+        </section>
+      </section>
+      <Close title="Een gelijkaardig project in gedachten?" />
+    </>
+  );
+}
+
+export function Epb() {
+  return (
+    <>
+      <PageHead
+        title="Wat de EPB-regels betekenen voor uw bouw of verbouwing."
+        lead="EPB staat voor Energieprestatie en Binnenklimaat. Wie in Vlaanderen bouwt of verbouwt met een omgevingsvergunning of melding, moet voldoen aan eisen voor isolatie, energieverbruik, ventilatie en hernieuwbare energie."
+      />
+      <section className="section--s" aria-label="De drie kerneisen">
+        <section className="container grid">
+          <p className="lead" style={{gridColumn: '1 / span 8'}}>
+            Welke eisen gelden, hangt af van drie dingen: de bestemming van het gebouw (woning of bedrijf), de aard van de werken en het jaar waarin u de vergunning aanvraagt.
+          </p>
+          <section className="epbfigs">
+            {EPB_FIGURES.map((f) => (
+              <article key={f.label}>
+                <b>
+                  {f.value}
+                  {f.unit && <small>&nbsp;{f.unit}</small>}
+                </b>
+                <h3>{f.label}</h3>
+                <p>{f.text}</p>
+              </article>
+            ))}
+          </section>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="t-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="t-title">Welke eisen gelden voor uw woning?</h2>
+            <p className="lead">Voor wooneenheden met een vergunningsaanvraag vanaf 2025. Voor bedrijfsgebouwen gelden andere eisen; die bekijken we per project.</p>
+          </header>
+          {[EPB_TABLE.rows.slice(0, 3), EPB_TABLE.rows.slice(3)].map((rows, k) => {
+            const table = (
+              <section className="tablewrap" tabIndex={0} aria-label={k === 0 ? 'Kerneisen per type werk' : 'Overige eisen per type werk'}>
+                <table>
+                  <thead>
+                    <tr>
+                      {EPB_TABLE.head.map((h) => (
+                        <th key={h} scope="col">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r[0]}>
+                        <th scope="row">{r[0]}</th>
+                        {r.slice(1).map((c, i) => (
+                          <td key={i}>{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            );
+            return k === 0 ? (
+              <Fragment key={k}>{table}</Fragment>
+            ) : (
+              <details key={k} className="more" style={{gridColumn: '1 / -1'}}>
+                <summary>Ventilatie, oververhitting, hernieuwbare energie en verwarming</summary>
+                {table}
+              </details>
+            );
+          })}
+          <p className="tablenote">{EPB_TABLE.note}</p>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="z-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="z-title">Zo verloopt het</h2>
+          </header>
+          <ol className="steps steps--four">
+            {EPB_STEPS.map((s, i) => (
+              <li key={s.title} data-reveal style={{['--i' as string]: i}}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="muted" style={{gridColumn: '1 / span 8', marginTop: 'var(--space-xl)'}}>
+            Wordt de startverklaring of de aangifte niet (tijdig) ingediend, of haalt het gebouw de eisen niet, dan kan de overheid een boete opleggen.
+          </p>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="b-title">
+        <section className="container grid">
+          <header className="head--split">
+            <h2 id="b-title">Zo haalt u een beter resultaat</h2>
+            <p className="lead">Beter scoren dan de eis loont: een lagere energiefactuur, meer comfort en een hogere waarde van uw woning.</p>
+          </header>
+          <ul className="tips">
+            {EPB_TIPS.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <Close title="Betrek uw verslaggever vroeg. Bijsturen op plan kost niets." />
+    </>
+  );
+}
+
+export function Faq() {
+  return (
+    <>
+      <PageHead title="Antwoorden op wat bouwheren ons het vaakst vragen." />
+      <section className="section--s">
+        <section className="container grid">
+          <header className="rows-head">
+            <p className="lead">Staat uw vraag er niet bij? Stuur ons uw plannen, we antwoorden persoonlijk.</p>
+            <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </header>
+          <section className="faq">
+            {FAQ.map((g) => (
+              <section key={g.group} aria-labelledby={`g-${g.group}`}>
+                <h2 id={`g-${g.group}`}>{g.group}</h2>
+                <section>
+                  {g.items.map((it) => (
+                    <details key={it.q}>
+                      <summary>{it.q}</summary>
+                      <p>{it.a}</p>
+                    </details>
+                  ))}
+                </section>
+              </section>
+            ))}
+          </section>
+        </section>
+      </section>
+      <Close />
+    </>
+  );
+}
+
+export function Klantenzone({url}: {url: string}) {
+  const steps = [
+    {title: 'Uitnodiging per mail', text: 'Bij de start van uw project ontvangt u een mail van Google met een link naar uw persoonlijke projectmap in Google Drive.'},
+    {title: 'Aanmelden', text: 'U opent de link en meldt u aan met uw Google-account, of met een eenmalige code die u per mail ontvangt.'},
+    {title: 'Plannen bekijken en delen', text: "U ziet enkel uw eigen map: plannen, verslagen en EPB-documenten. Waar nodig kan u zelf foto’s of documenten opladen."},
+  ];
+  return (
+    <>
+      <PageHead
+        title="Uw projectdossier, veilig en altijd bij de hand."
+        lead="Elke klant krijgt een eigen, afgeschermde projectmap. De bestanden staan in een beveiligde omgeving van Google Workspace, niet op deze website."
+      />
+      <section className="section--s">
+        <section className="container grid">
+          <p style={{gridColumn: '1 / -1'}}>
+            <a className="btn" href={url || `mailto:${SITE.email}?subject=Toegang%20klantenzone`} target={url ? '_blank' : undefined} rel={url ? 'noopener' : undefined}>
+              {url ? 'Naar uw projectmap' : 'Toegang aanvragen'}
+            </a>
+          </p>
+          <ol className="steps steps--four" style={{gridTemplateColumns: 'repeat(3, minmax(0, 1fr))'}}>
+            {steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
+      <section className="section">
+        <section className="container grid">
+          <section className="tips zone" style={{gridTemplateColumns: 'repeat(2, minmax(0, 1fr))'}}>
+            <article>
+              <h2>Veiligheid</h2>
+              <p>Alleen wie een persoonlijke uitnodiging kreeg, ziet de map. Na oplevering wordt de toegang afgesloten; uw documenten ontvangt u dan als volledig dossier.</p>
+            </article>
+            <article>
+              <h2>Geen uitnodiging ontvangen?</h2>
+              <p>
+                Kijk ook bij uw ongewenste mail: de uitnodiging komt van Google namens Buro-N. Nog niets gevonden? Mail naar{' '}
+                <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a> of bel <a className="link" href={SITE.phoneHref}>{SITE.phone}</a>.
+              </p>
+            </article>
+          </section>
+        </section>
+      </section>
+    </>
+  );
+}
+
+export function Privacy() {
+  const Fill = ({children}: {children: string}) => <span className="fill">{children}</span>;
+  return (
+    <>
+      <PageHead title="Privacy- en cookieverklaring" lead="Hoe Buro-N omgaat met uw persoonsgegevens en welke cookies deze website gebruikt." />
+      <section className="section--s">
+        <section className="container grid">
+          <article className="doc">
+            <section>
+              <h2>Wie beheert uw gegevens?</h2>
+              <p>
+                Buro-N, Nicolas Guilbert, architect en erkend EPB-verslaggever ({SITE.ep}), <Fill>straat en nummer</Fill>, {SITE.postcode} {SITE.place}. Vragen over privacy:{' '}
+                <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+              </p>
+            </section>
+            <section>
+              <h2>Welke gegevens en waarom?</h2>
+              <ul>
+                <li>Offerteaanvraag: naam, e-mail, telefoon en gemeente van het project, en de plannen die u bezorgt, om een prijsvoorstel te maken.</li>
+                <li>Afspraak: naam, e-mail en gekozen moment, om het gesprek in te plannen.</li>
+                <li>Klantenzone en projectopvolging: uw e-mailadres en de documenten van uw project, om het dossier met u te delen.</li>
+                <li>EPB-verslaggeving: de gegevens die de wet vraagt voor de EPB-aangifte, die we indienen bij de Vlaamse overheid.</li>
+              </ul>
+              <p>We gebruiken deze gegevens om een overeenkomst voor te bereiden of uit te voeren, en om aan wettelijke verplichtingen te voldoen. We verkopen ze nooit en gebruiken ze niet voor reclame.</p>
+            </section>
+            <section>
+              <h2>Wie verwerkt gegevens voor ons?</h2>
+              <ul>
+                <li>Google (Google Workspace): e-mail, agenda en klantenzone.</li>
+                <li>De formulierdienst die het offerte- en afspraakformulier doorstuurt.</li>
+                <li>GitHub Pages (GitHub, Inc.): het online zetten van deze website.</li>
+                <li>Partners voor stabiliteit en veiligheid, enkel als u daarvoor kiest en enkel wat zij nodig hebben.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>Hoe lang bewaren we gegevens?</h2>
+              <p>
+                Offerteaanvragen zonder opdracht: <Fill>termijn</Fill>. Projectdossiers: <Fill>termijn na de oplevering</Fill>, gelet op de aansprakelijkheid van de architect. EPB-dossiers: zolang de wet dat voorschrijft.
+              </p>
+            </section>
+            <section>
+              <h2>Uw rechten</h2>
+              <p>
+                U kan uw gegevens inkijken, laten verbeteren of wissen, de verwerking laten beperken, bezwaar maken of uw gegevens opvragen in een bruikbaar formaat. Mail daarvoor naar{' '}
+                <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>. Bent u niet tevreden, dan kan u klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel (
+                <a className="link" href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">gegevensbeschermingsautoriteit.be</a>).
+              </p>
+            </section>
+            <section>
+              <h2>Cookies</h2>
+              <p>
+                Deze website plaatst enkel noodzakelijke gegevens in uw browser: uw cookiekeuze, zes maanden lang. Externe diensten, zoals een afsprakenpagina van Google, laden we pas als u daar toestemming voor geeft. We gebruiken geen statistiek-, advertentie- of trackingcookies. Lettertypes worden vanaf onze eigen server geladen, niet via Google.
+              </p>
+              <p>
+                <button type="button" className="btn btn--line btn--sm" onClick={openCookieSettings}>
+                  Cookies wijzigen
+                </button>
+              </p>
+            </section>
+          </article>
+        </section>
+      </section>
+    </>
+  );
+}
+
+export function NotFound() {
+  return (
+    <>
+      <PageHead title="Deze pagina bestaat niet (meer)." lead="Misschien zocht u een van deze." />
+      <section className="section--s">
+        <section className="container">
+          <p className="hero__actions">
+            {[
+              ['/', 'Home'],
+              ['/architectuur/', 'Architectuur'],
+              ['/epb/', 'EPB'],
+              ['/faq/', 'Vragen'],
+            ].map(([h, t]) => (
+              <Fragment key={h}>
+                <a className="btn btn--line" href={h}>{t}</a>
+              </Fragment>
+            ))}
+            <a className="btn" href="/#offerte">Offerte aanvragen</a>
+          </p>
+        </section>
+      </section>
+    </>
+  );
+}

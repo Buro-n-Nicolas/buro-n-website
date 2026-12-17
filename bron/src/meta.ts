@@ -1,0 +1,99 @@
+import {EPB_TABLE, FAQ, PROJECTS, SITE, type Route} from './content';
+
+export type Meta = {title: string; description: string; image: string; noindex?: boolean; jsonld: object[]};
+
+const ORG = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE.domain}/#bureau`,
+  name: 'Buro-N',
+  description: 'Architect en erkend EPB-verslaggever voor renovatie en nieuwbouw van woningen en bedrijfsgebouwen.',
+  url: `${SITE.domain}/`,
+  logo: `${SITE.domain}/img/logo-buro-n.svg`,
+  image: `${SITE.domain}/img/project-2-foto-1.jpg`,
+  email: SITE.email,
+  telephone: '+32471249247',
+  address: {'@type': 'PostalAddress', addressLocality: SITE.place, postalCode: SITE.postcode, addressRegion: 'West-Vlaanderen', addressCountry: 'BE'},
+  areaServed: ['Oostrozebeke', 'Tielt', 'Wielsbeke', 'Ingelmunster', 'Meulebeke', 'Kortrijk', 'Roeselare', 'Waregem', 'West-Vlaanderen'].map((n) => ({'@type': 'AdministrativeArea', name: n})),
+  founder: {'@type': 'Person', name: SITE.owner, jobTitle: 'Architect en EPB-verslaggever'},
+  knowsAbout: ['Architectuur', 'Renovatie', 'Nieuwbouw', 'Dakuitbouw', 'EPB-verslaggeving', 'Ventilatieverslag', 'Omgevingsvergunning'],
+};
+
+const crumbs = (items: [string, string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({'@type': 'ListItem', position: i + 1, name, item: `${SITE.domain}${path}`})),
+});
+
+export const ROUTES: Route[] = [
+  '/',
+  '/architectuur/',
+  '/architectuur/werkwijze/',
+  ...PROJECTS.map((p) => p.route),
+  '/epb/',
+  '/faq/',
+  '/klantenzone/',
+  '/privacy/',
+  '/404',
+];
+
+export function metaFor(route: Route): Meta {
+  const p = PROJECTS.find((x) => x.route === route);
+  if (p) {
+    return {
+      title: `${p.title} in ${p.place} | Buro-N architect`,
+      description: `${p.title} in ${p.place}. ${p.intro[0]}`.slice(0, 158),
+      image: p.cover.src,
+      jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], [p.title, p.route]])],
+    };
+  }
+  switch (route) {
+    case '/':
+      return {
+        title: 'Buro-N | Architect en EPB-verslaggever in Oostrozebeke',
+        description: `Architect en erkend EPB-verslaggever (${SITE.ep}) in Oostrozebeke. Renovatie en nieuwbouw van woningen en bedrijfsgebouwen in West-Vlaanderen. Vraag vrijblijvend een offerte aan.`,
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [ORG],
+      };
+    case '/architectuur/':
+      return {
+        title: 'Architect renovatie en nieuwbouw | Buro-N, Oostrozebeke',
+        description: 'Buro-N ontwerpt renovaties, verbouwingen, dakuitbouwen en nieuwbouw in West-Vlaanderen, met EPB vanaf de eerste schets. Bekijk de projecten.',
+        image: '/img/project-1-hero.jpg',
+        jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/']])],
+      };
+    case '/architectuur/werkwijze/':
+      return {
+        title: 'Werkwijze architect: van schets tot oplevering | Buro-N',
+        description: 'Zo verloopt een bouw- of verbouwproject met Buro-N: kennismaking, ontwerp, omgevingsvergunning, uitvoeringsdossier, werfopvolging en EPB-aangifte.',
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Werkwijze', '/architectuur/werkwijze/']])],
+      };
+    case '/epb/':
+      return {
+        title: 'EPB-verslaggever West-Vlaanderen | Buro-N, Oostrozebeke',
+        description: `Erkend EPB-verslaggever (${SITE.ep}) voor nieuwbouw en renovatie: startverklaring, EPB-aangifte en ventilatieverslag aan een vaste prijs per project.`,
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [crumbs([['Home', '/'], ['EPB', '/epb/']]), {'@context': 'https://schema.org', '@type': 'Article', headline: 'Wat de EPB-regels betekenen voor uw bouw of verbouwing', about: 'EPB-eisen in Vlaanderen', citation: EPB_TABLE.note}],
+      };
+    case '/faq/':
+      return {
+        title: 'Veelgestelde vragen over EPB en verbouwen | Buro-N',
+        description: 'Antwoorden op vragen over EPB-verslaggeving, ventilatie, omgevingsvergunning en de samenwerking met architect Buro-N.',
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: FAQ.flatMap((g) => g.items).map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}})),
+          },
+        ],
+      };
+    case '/klantenzone/':
+      return {title: 'Klantenzone | Buro-N', description: 'Beveiligde toegang tot uw projectdossier bij Buro-N.', image: '/img/project-2-foto-1.jpg', noindex: true, jsonld: []};
+    case '/privacy/':
+      return {title: 'Privacy- en cookieverklaring | Buro-N', description: 'Hoe Buro-N omgaat met uw persoonsgegevens en welke cookies buro-n.be gebruikt.', image: '/img/project-2-foto-1.jpg', jsonld: []};
+    default:
+      return {title: 'Pagina niet gevonden | Buro-N', description: 'Deze pagina bestaat niet (meer).', image: '/img/project-2-foto-1.jpg', noindex: true, jsonld: []};
+  }
+}

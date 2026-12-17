@@ -1,0 +1,304 @@
+// Alle teksten en gegevens van buro-n.be op één plek.
+
+export const SITE = {
+  name: 'Buro-N',
+  domain: 'https://buro-n.be',
+  email: 'nicolas@buro-n.be',
+  phone: '0471 24 92 47',
+  phoneHref: 'tel:+32471249247',
+  ep: 'EP22873',
+  place: 'Oostrozebeke',
+  postcode: '8780',
+  owner: 'Nicolas Guilbert',
+  linkedin: 'https://www.linkedin.com/in/nicolas-guilbert',
+};
+
+export type Route =
+  | '/'
+  | '/architectuur/'
+  | '/architectuur/werkwijze/'
+  | '/architectuur/projecten/verbouwing-woonhuis/'
+  | '/architectuur/projecten/dakuitbouw-rijwoning/'
+  | '/architectuur/projecten/regularisatie-woning/'
+  | '/epb/'
+  | '/faq/'
+  | '/klantenzone/'
+  | '/privacy/'
+  | '/404';
+
+export const NAV: {label: string; href: string; match: string}[] = [
+  {label: 'Architectuur', href: '/architectuur/', match: '/architectuur/'},
+  {label: 'EPB', href: '/epb/', match: '/epb/'},
+  {label: 'Vragen', href: '/faq/', match: '/faq/'},
+  {label: 'Klantenzone', href: '/klantenzone/', match: '/klantenzone/'},
+];
+
+export type Slide = {
+  title: string;
+  before: string;
+  after: string;
+  beforeAlt: string;
+  afterAlt: string;
+  w: number;
+  h: number;
+  caption: string;
+};
+
+export type Photo = {src: string; alt: string; w: number; h: number; pos?: string};
+
+export type Project = {
+  slug: string;
+  route: Route;
+  title: string;
+  short: string;
+  place: string;
+  year: string;
+  type: string;
+  role: string;
+  status: string;
+  facts: {label: string; value: string}[];
+  intro: string[];
+  cover: Photo;
+  photos: Photo[];
+  slides: Slide[];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'verbouwing-woonhuis',
+    route: '/architectuur/projecten/verbouwing-woonhuis/',
+    title: 'Verbouwing woonhuis',
+    short: 'Een open leefhuis rond tuin en zwembad',
+    place: 'Aalter',
+    year: '2026',
+    type: 'Renovatie woning',
+    role: 'Architectuur, EPB, ventilatie',
+    status: 'In ontwerp',
+    facts: [
+      {label: 'Energielabel origineel', value: 'C'},
+      {label: 'Ventilatie', value: 'Systeem D'},
+      {label: 'Status', value: 'In ontwerp'},
+    ],
+    intro: [
+      'Een bestaande woning wordt een open leefhuis, met keuken, eethoek en zithoek rond de tuin en het zwembad.',
+      'Het grondplan is uitgewerkt in twee varianten, zodat de bouwheer de indeling van slaapkamers, berging en badkamer kon afwegen.',
+    ],
+    cover: {src: '/img/project-1-hero.jpg', alt: 'Achtergevel met zwembad, verbouwing woonhuis in Aalter', w: 1706, h: 922},
+    photos: [
+      {src: '/img/project-1-buitenbeeld.jpg', alt: 'Achtergevel bij zonsondergang met overdekt terras, zwembad en loungehoek', w: 1706, h: 922},
+      {src: '/img/project-1-keuken.jpg', alt: 'Sfeerbeeld keuken met eiland en eethoek', w: 1677, h: 938},
+      {src: '/img/project-1-woonkamer.jpg', alt: 'Sfeerbeeld woonkamer met haard en maatwerkkast', w: 1665, h: 945},
+    ],
+    slides: [
+      {
+        title: 'Van bestaand naar nieuw',
+        before: '/img/project-1-plan-bestaand.png',
+        after: '/img/project-1-plan-nieuw.png',
+        beforeAlt: 'Grondplan bestaande toestand, verbouwing woonhuis Aalter',
+        afterAlt: 'Grondplan nieuwe toestand variant 2, verbouwing woonhuis Aalter',
+        w: 2021,
+        h: 1698,
+        caption: 'Links de bestaande toestand, rechts de nieuwe toestand (variant 2).',
+      },
+    ],
+  },
+  {
+    slug: 'dakuitbouw-rijwoning',
+    route: '/architectuur/projecten/dakuitbouw-rijwoning/',
+    title: 'Dakuitbouw rijwoning',
+    short: 'Van zolder naar volwaardige verdieping',
+    place: 'Kortrijk',
+    year: '2023',
+    type: 'Renovatie, dakuitbouw',
+    role: 'Architectuur, EPB, ventilatie',
+    status: 'Opgeleverd',
+    facts: [
+      {label: 'EPB', value: 'Renovatie'},
+      {label: 'Ventilatie', value: 'Systeem C'},
+      {label: 'Status', value: 'Opgeleverd'},
+    ],
+    intro: [
+      'Een nieuw dakvolume aan de achterzijde maakt van de zolder een volwaardige verdieping met slaapkamer, dressing en badkamer.',
+    ],
+    cover: {src: '/img/project-2-foto-1.jpg', alt: 'Gerealiseerde dakuitbouw met donkere gevelbekleding en grote glaspartij, rijwoning Kortrijk', w: 1600, h: 1800, pos: '50% 25%'},
+    photos: [
+      {src: '/img/project-2-foto-1.jpg', alt: 'Gerealiseerde dakuitbouw met donkere gevelbekleding en grote glaspartij', w: 1600, h: 1800},
+      {src: '/img/project-2-foto-2.jpg', alt: 'Achtergevel na de verbouwing: dakuitbouw boven de bestaande kroonlijst', w: 1440, h: 1933},
+    ],
+    slides: [
+      {
+        title: 'Achtergevel',
+        before: '/img/project-2-gevel-bestaand.png',
+        after: '/img/project-2-gevel-nieuw.png',
+        beforeAlt: 'Achtergevel bestaande toestand, rijwoning Kortrijk',
+        afterAlt: 'Achtergevel nieuwe toestand met dakuitbouw, rijwoning Kortrijk',
+        w: 2292,
+        h: 1688,
+        caption: 'Links de bestaande achtergevel, rechts de nieuwe met dakuitbouw.',
+      },
+      {
+        title: 'Plan zolderverdieping',
+        before: '/img/project-2-plan-bestaand.png',
+        after: '/img/project-2-plan-nieuw.png',
+        beforeAlt: 'Grondplan zolder bestaande toestand',
+        afterAlt: 'Grondplan zolderverdieping nieuwe toestand met slaapkamer, dressing en badkamer',
+        w: 1417,
+        h: 1917,
+        caption: 'Links de bestaande zolder, rechts de nieuwe indeling met slaapkamer, dressing en badkamer.',
+      },
+    ],
+  },
+  {
+    slug: 'regularisatie-woning',
+    route: '/architectuur/projecten/regularisatie-woning/',
+    title: 'Regularisatie en nieuwe inrichting woning',
+    short: 'Garage wordt wasberging, keuken opent naar de eetruimte',
+    place: 'Oostrozebeke',
+    year: '2025',
+    type: 'Regularisatie, nieuwe interieurinrichting',
+    role: 'Architectuur, EPB, ventilatie',
+    status: 'Regularisatie',
+    facts: [],
+    intro: [
+      'Een bestaande woning wordt geregulariseerd en krijgt een nieuwe indeling: de garage wordt wasberging, de keuken opent naar de eetruimte.',
+    ],
+    cover: {src: '/img/project-3-uitbreiding.jpg', alt: 'Sfeerbeeld uitbreiding met grote glaspartij en eetruimte, woning Oostrozebeke', w: 1774, h: 887},
+    photos: [
+      {src: '/img/project-3-interieur.jpg', alt: 'Sfeerbeeld open keuken en eettafel in warm zonlicht', w: 1784, h: 882},
+      {src: '/img/project-3-uitbreiding.jpg', alt: 'Sfeerbeeld uitbreiding met grote glaspartij en eetruimte', w: 1774, h: 887},
+    ],
+    slides: [
+      {
+        title: 'Van bestaand naar nieuw',
+        before: '/img/project-3-plan-bestaand.png',
+        after: '/img/project-3-plan-nieuw.png',
+        beforeAlt: 'Grondplan bestaande toestand met garage, woning Oostrozebeke',
+        afterAlt: 'Grondplan nieuwe toestand met wasberging en open keuken, woning Oostrozebeke',
+        w: 1417,
+        h: 2021,
+        caption: 'Links de bestaande toestand, rechts de nieuwe toestand.',
+      },
+    ],
+  },
+];
+
+export const SERVICES = [
+  {
+    title: 'Architectuur',
+    text: 'Nieuwbouw en renovatie van woningen en bedrijfsgebouwen. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost.',
+    href: '/architectuur/',
+    link: 'Bekijk de architectuur',
+  },
+  {
+    title: 'EPB-verslaggeving',
+    text: 'Van startverklaring tot EPB-aangifte, door een erkend verslaggever (nr. EP22873).',
+    href: '/epb/',
+    link: 'Alles over EPB',
+  },
+  {
+    title: 'Ventilatieverslaggeving',
+    text: 'Ventilatievoorontwerp, controle op de werf en ventilatieprestatieverslag.',
+    href: '/epb/',
+    link: 'Hoe het verloopt',
+  },
+  {
+    title: 'Stabiliteit en veiligheid',
+    text: 'Op vraag schakelen we onze vaste partners in voor stabiliteitsstudie en veiligheidscoördinatie. Zo blijft alles bij één aanspreekpunt.',
+    href: '/architectuur/werkwijze/',
+    link: 'Onze werkwijze',
+  },
+];
+
+export const VALUES = [
+  {title: 'Duurzaam bouwen', text: 'EPB-eisen als hefboom richting de klimaatdoelen van 2050.'},
+  {title: 'Architecturaal verantwoord', text: 'Het concept blijft overeind, dankzij heldere afstemming.'},
+  {title: 'Economisch haalbaar', text: 'Comfort en kost in balans, voor een kostenoptimaal ontwerp.'},
+];
+
+export const STEPS = [
+  {title: 'Kennismaking', text: 'We bespreken uw wensen, het budget en de plek, bij u thuis of ter plaatse. U krijgt meteen een eerste inschatting van wat mogelijk is en hoe we samenwerken.'},
+  {title: 'Schetsontwerp', text: 'Eerste ideeën op papier: indeling, volume en lichtinval. We rekenen al een eerste keer na of het ontwerp de EPB-eisen haalt.'},
+  {title: 'Voorontwerp', text: 'Het ontwerp wordt concreet: materialen, technieken en een raming van de bouwkost. Samen kiezen we waar het budget het meeste oplevert.'},
+  {title: 'Omgevingsvergunning', text: 'We stellen het vergunningsdossier samen en dienen het in. De EPB-voorafberekening en het ventilatievoorontwerp maken we in dezelfde beweging.'},
+  {title: 'Uitvoeringsdossier en offertes', text: 'Detailplannen en lastenboek, zodat aannemers correct kunnen prijzen. We vergelijken de offertes samen met u. Stabiliteit en veiligheid regelen we op vraag via onze vaste partners.'},
+  {title: 'Werfopvolging', text: 'Regelmatige werfbezoeken en verslagen. We controleren of isolatie, luchtdichtheid en ventilatie uitgevoerd worden zoals berekend.'},
+  {title: 'Oplevering en EPB-aangifte', text: 'We begeleiden de oplevering en dienen de EPB-aangifte in. Bij nieuwbouw ontvangt u uw EPC Bouw.'},
+];
+
+export const WERKWIJZE_EXTRA = [
+  {title: 'Eerlijk honorarium', text: 'Kleine projecten rekenen we per uur, niet als percentage van de bouwkost. Grotere projecten krijgen een offerte op maat.'},
+  {title: 'EPB van bij de eerste schets', text: 'Als architect én verslaggever bewaken we de energieprestatie van bij de eerste schets.'},
+  {title: 'Woningen en bedrijven', text: 'Nieuwbouw en renovatie, voor particulieren en ondernemers.'},
+];
+
+export const EPB_FIGURES = [
+  {value: 'E30', label: 'E-peil', text: 'Het totale energieverbruik van het gebouw. Hoe lager, hoe zuiniger. Maximum voor een nieuwbouwwoning.'},
+  {value: 'S28', label: 'S-peil', text: 'De kwaliteit van de gebouwschil: isolatie, compactheid, ramen en luchtdichtheid.'},
+  {value: '15', unit: 'kWh/m²·jaar', label: 'Zonne-energie', text: 'Minimale eigen productie met zonnepanelen of een zonneboiler bij nieuwbouw.'},
+];
+
+export const EPB_TABLE = {
+  head: ['Eis', 'Nieuwbouw', 'Ingrijpende energetische renovatie', 'Renovatie'],
+  rows: [
+    ['E-peil', 'Maximaal E30', 'Maximaal E60', 'Geen eis'],
+    ['S-peil', 'Maximaal S28', 'Geen eis', 'Geen eis'],
+    ['Isolatie', 'Maximale U-waarden', 'Maximale U-waarden voor nieuwe en nageïsoleerde delen', 'Maximale U-waarden voor nieuwe en nageïsoleerde delen'],
+    ['Ventilatie', 'Minimale ventilatievoorzieningen', 'Minimale ventilatievoorzieningen', 'Bij nieuwe ruimtes en bij vervanging van ramen'],
+    ['Oververhitting', 'Risico beperken', 'Geen eis', 'Geen eis'],
+    ['Hernieuwbare energie', 'Min. 15 kWh/m²·jaar zonne-energie', 'Min. 20 kWh/m²·jaar', 'Geen eis'],
+    ['Verwarming', 'Geen aardgasaansluiting; installatierendement min. 130%, afgifte max. 45 °C', 'Installatierendement min. 130% (een ketel alleen volstaat niet)', 'Minimale eisen voor nieuwe of vervangen installaties'],
+  ],
+  note: 'Een renovatie is ingrijpend wanneer minstens 75% van de buitenschil (na)geïsoleerd wordt én de verwarmingsinstallatie volledig vervangen wordt. Bron: EPB-pedia, Vlaamse overheid. De eisen hangen af van het aanvraagjaar; wij checken ze altijd voor uw dossier.',
+};
+
+export const EPB_STEPS = [
+  {title: 'Verslaggever aanstellen', text: 'U stelt een EPB-verslaggever en een ventilatieverslaggever aan. Bij Buro-N is dat één persoon.'},
+  {title: 'Startverklaring', text: 'Vóór de werken: een voorafberekening en het ventilatievoorontwerp. Pas daarna mogen de werken starten.'},
+  {title: 'Opvolging tijdens de werken', text: "Facturen, foto’s en technische fiches van materialen en installaties verzamelen we onderweg."},
+  {title: 'EPB-aangifte', text: 'Na de werken berekenen we de werkelijke prestatie. Bij nieuwbouw krijgt u ook een EPC Bouw.'},
+];
+
+export const EPB_TIPS = [
+  {title: 'Compact ontwerpen', text: 'Een eenvoudige, compacte vorm verliest minder warmte. Dat is de goedkoopste winst en wordt al bij de schets beslist.'},
+  {title: 'Luchtdicht bouwen', text: 'Een luchtdichtheidstest (blowerdoortest) is nodig voor een voldoende laag S-peil en levert vaak meer op dan extra isolatie.'},
+  {title: 'Bouwknopen goed uitvoeren', text: 'Aansluitingen tussen muur, vloer, dak en ramen zorgvuldig detailleren voorkomt warmteverlies, condensatie en schimmel.'},
+  {title: 'Warmtepomp op lage temperatuur', text: 'Combineer een warmtepomp met vloerverwarming of grote radiatoren, zodat ze zo zuinig mogelijk werkt.'},
+  {title: 'Ventilatie met warmteterugwinning', text: 'Een balansventilatie (systeem D) recupereert warmte uit de afgevoerde lucht en verlaagt zo het E-peil.'},
+  {title: 'Zonnepanelen en zonwering', text: 'Zonnepanelen verlagen het E-peil; buitenzonwering en overstekken houden de woning koel in de zomer.'},
+];
+
+export const FAQ = [
+  {
+    group: 'EPB en ventilatie',
+    items: [
+      {q: 'Wanneer moet ik een EPB-verslaggever aanstellen?', a: 'In elk geval vóór de start van de werken: de verslaggever moet dan de startverklaring indienen. Best doet u het al tijdens het ontwerp. Zo kunnen we bijsturen op plan, wat goedkoper is dan op de werf.'},
+      {q: 'Ben ik EPB-plichtig?', a: 'Zodra uw werken vergunnings- of meldingsplichtig zijn, gelden er EPB-eisen. Welke precies, hangt af van de bestemming, de aard van de werken en het jaar van uw aanvraag. Twijfelt u? Stuur ons uw plannen, dan kijken we het na.'},
+      {q: 'Wat is het verschil tussen EPB en EPC?', a: 'EPB zijn de eisen waaraan uw bouw of verbouwing moet voldoen. Het EPC is een certificaat dat de energieprestatie toont. Bij nieuwbouw en ingrijpende energetische renovatie krijgt u na de EPB-aangifte een EPC Bouw.'},
+      {q: 'Mag mijn EPB-verslaggever ook de ventilatieverslaggever zijn?', a: 'Ja. Bij Buro-N doen we beide, zodat u één aanspreekpunt en één dossier hebt.'},
+      {q: 'Wat als het E-peil niet gehaald wordt?', a: 'Dan kan de overheid een boete opleggen: hoe groter de overschrijding, hoe hoger de boete. Daarom rekenen we vooraf en volgen we op tijdens de werken, zodat u tijdig kunt bijsturen.'},
+      {q: 'Wat moet ik bijhouden tijdens de werken?', a: "Facturen, technische fiches van isolatie, ramen en installaties, en foto’s van de isolatie vóór ze wordt afgewerkt. Wij geven u bij de start een duidelijke checklist."},
+      {q: 'Wanneer wordt de EPB-aangifte ingediend?', a: 'Na de ingebruikname of het einde van de werken, op basis van de werkelijk gebruikte materialen en installaties. Bezorg ons uw stavingsstukken zo snel mogelijk, dan is uw dossier snel afgerond.'},
+    ],
+  },
+  {
+    group: 'Architectuur en samenwerking',
+    items: [
+      {q: 'Hoe rekenen jullie af?', a: 'EPB- en ventilatieverslaggeving tegen een vaste prijs per project. Kleine architectuurprojecten rekenen we per uur, niet als percentage van de bouwkost. Voor grotere projecten maken we een offerte op maat.'},
+      {q: 'Werken jullie ook voor bedrijven?', a: 'Ja. We ontwerpen en renoveren woningen én bedrijfsgebouwen, en verzorgen voor beide de EPB-verslaggeving.'},
+      {q: 'Kunnen jullie ook stabiliteit en veiligheid regelen?', a: 'Ja, op vraag. We werken met vaste partners voor de stabiliteitsstudie en de veiligheidscoördinatie. U houdt één aanspreekpunt.'},
+      {q: 'Ik heb al een architect. Kunnen jullie enkel de EPB doen?', a: 'Zeker. We stemmen af met uw architect, zodat het architecturale concept overeind blijft en de EPB-eisen gehaald worden.'},
+      {q: 'In welke regio werken jullie?', a: 'Vanuit Oostrozebeke, in heel West-Vlaanderen.'},
+    ],
+  },
+];
+
+export const OFFERTE = {
+  services: ['Architectuur', 'EPB', 'Ventilatie', 'EPB en ventilatie', 'Stabiliteit en veiligheid'],
+  kinds: ['Nieuwbouw', 'Renovatie', 'Regularisatie'],
+  uses: ['Woning', 'Bedrijfsgebouw'],
+  facts: [
+    'EPB en ventilatie: vaste prijs per project',
+    'Architectuur: kleine projecten per uur, grotere op offerte',
+    'Vrijblijvend en zonder verplichtingen',
+  ],
+};

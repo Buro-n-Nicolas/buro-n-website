@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /klantenzone/
+Disallow: /bron/
 
 Sitemap: https://buro-n.be/sitemap.xml
