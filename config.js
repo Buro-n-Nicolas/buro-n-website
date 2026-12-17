@@ -6,7 +6,7 @@ window.BURO_N_CONFIG = {
 
   // Google Agenda afsprakenpagina (optioneel). Ingevuld = die agenda vervangt de eigen aanvraagkalender, na toestemming voor externe diensten.
 
-  bookingsUrl: '',
+  bookingsUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3T_0DHUJZrpwl5xoiL7LKilutoGAhn3b7eNnHt8ersZBVWYJPIGZRQ7l9nc4uB_l1hVykI9Bbo?gv=true',
 
   // Google Drive-link (bv. een Google Formulier met bestandsupload of een gedeelde map) waar klanten plannen opladen
   uploadUrl: '',

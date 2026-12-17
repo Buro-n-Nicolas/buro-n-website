@@ -55,7 +55,7 @@ export function Afspraak() {
   if (bookings && consent === 'all') {
     return (
       <section className="appt">
-        <iframe src={bookings} title="Afspraak maken bij Buro-N" loading="lazy" style={{gridColumn: '1 / -1', width: '100%', height: 760, border: 0, borderRadius: 'var(--radius-card)', background: 'var(--color-ink)'}} referrerPolicy="strict-origin-when-cross-origin" />
+        <iframe src={bookings} title="Afspraak maken bij Buro-N" loading="lazy" style={{gridColumn: '1 / -1', width: '100%', height: 760, border: 0, borderRadius: 'var(--radius-card)', background: 'var(--color-sheet)'}} referrerPolicy="strict-origin-when-cross-origin" />
       </section>
     );
   }
@@ -98,6 +98,14 @@ export function Afspraak() {
         <p className="muted" style={{marginTop: 'var(--space-md)'}}>
           Weekdagen ’s avonds om 17:00 of 18:30, zaterdag overdag. Zondagen en feestdagen zijn niet beschikbaar.
         </p>
+        {bookings && (
+          <p className="muted">
+            Liever meteen vastleggen?{' '}
+            <a className="link" href={bookings.replace('?gv=true', '')} target="_blank" rel="noopener noreferrer">
+              Kies een vrij moment in de agenda van Buro-N
+            </a>
+          </p>
+        )}
       </section>
       <form className="appt__side" onSubmit={submit} noValidate>
         <fieldset className="choice">
