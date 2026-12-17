@@ -3,6 +3,7 @@ import {EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS,
 import {Close} from '../components/Chrome';
 import {Compare} from '../components/Compare';
 import {openCookieSettings} from '../components/Cookies';
+import {EpbCheck} from '../components/EpbCheck';
 
 function PageHead({title, lead, crumb}: {title: string; lead?: string; crumb?: {href: string; label: string}}) {
   return (
@@ -232,39 +233,31 @@ export function Epb() {
             <h2 id="t-title">Welke eisen gelden voor uw woning?</h2>
             <p className="lead">Voor wooneenheden met een vergunningsaanvraag vanaf 2025. Voor bedrijfsgebouwen gelden andere eisen; die bekijken we per project.</p>
           </header>
-          {[EPB_TABLE.rows.slice(0, 3), EPB_TABLE.rows.slice(3)].map((rows, k) => {
-            const table = (
-              <section className="tablewrap" tabIndex={0} aria-label={k === 0 ? 'Kerneisen per type werk' : 'Overige eisen per type werk'}>
-                <table>
-                  <thead>
-                    <tr>
-                      {EPB_TABLE.head.map((h) => (
-                        <th key={h} scope="col">{h}</th>
+          <EpbCheck />
+          <details className="more" style={{gridColumn: '1 / -1'}}>
+            <summary>Toon de volledige tabel</summary>
+            <section className="tablewrap" tabIndex={0} aria-label="Alle EPB-eisen per type werk">
+              <table>
+                <thead>
+                  <tr>
+                    {EPB_TABLE.head.map((h) => (
+                      <th key={h} scope="col">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {EPB_TABLE.rows.map((r) => (
+                    <tr key={r[0]}>
+                      <th scope="row">{r[0]}</th>
+                      {r.slice(1).map((c, i) => (
+                        <td key={i}>{c}</td>
                       ))}
                     </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((r) => (
-                      <tr key={r[0]}>
-                        <th scope="row">{r[0]}</th>
-                        {r.slice(1).map((c, i) => (
-                          <td key={i}>{c}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </section>
-            );
-            return k === 0 ? (
-              <Fragment key={k}>{table}</Fragment>
-            ) : (
-              <details key={k} className="more" style={{gridColumn: '1 / -1'}}>
-                <summary>Ventilatie, oververhitting, hernieuwbare energie en verwarming</summary>
-                {table}
-              </details>
-            );
-          })}
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          </details>
           <p className="tablenote">{EPB_TABLE.note}</p>
         </section>
       </section>
