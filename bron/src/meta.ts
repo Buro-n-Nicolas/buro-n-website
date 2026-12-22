@@ -1,4 +1,4 @@
-import {ARCHITECTEN, EPB_TABLE, FAQ, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
+import {ARCHITECTEN, EPB_TABLE, FAQ, KLEIN, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
 
 export type Meta = {title: string; description: string; image: string; noindex?: boolean; jsonld: object[]};
 
@@ -29,6 +29,7 @@ export const ROUTES: Route[] = [
   '/',
   '/architectuur/',
   '/architectuur/werkwijze/',
+  '/architectuur/kleine-verbouwingen/',
   ...PROJECTS.map((p) => p.route),
   '/epb/',
   '/epb/voor-architecten/',
@@ -70,6 +71,17 @@ export function metaFor(route: Route): Meta {
         description: 'Zo verloopt een bouw- of verbouwproject met Buro-N: kennismaking, ontwerp, omgevingsvergunning, uitvoeringsdossier, werfopvolging en EPB-aangifte.',
         image: '/img/project-2-foto-1.jpg',
         jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Werkwijze', '/architectuur/werkwijze/']])],
+      };
+    case '/architectuur/kleine-verbouwingen/':
+      return {
+        title: 'Architect kleine verbouwing, dakuitbouw en regularisatie | Buro-N',
+        description: 'Architect voor kleine verbouwingen, dakuitbouw, aanbouw en regularisatie in de regio Tielt, Roeselare en Kortrijk. Per uur, niet per percentage. EPB inbegrepen.',
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [
+          crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Kleine verbouwingen', '/architectuur/kleine-verbouwingen/']]),
+          {'@context': 'https://schema.org', '@type': 'Service', serviceType: 'Architect voor kleine verbouwingen en regularisaties', provider: {'@id': `${SITE.domain}/#bureau`}, areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'}},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: KLEIN.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))},
+        ],
       };
     case '/epb/':
       return {

@@ -16,6 +16,7 @@ export type Route =
   | '/'
   | '/architectuur/'
   | '/architectuur/werkwijze/'
+  | '/architectuur/kleine-verbouwingen/'
   | '/architectuur/projecten/verbouwing-woonhuis/'
   | '/architectuur/projecten/dakuitbouw-rijwoning/'
   | '/architectuur/projecten/regularisatie-woning/'
@@ -874,3 +875,34 @@ export const WERKGEBIED: {name: string; km: number; province: string; postcodes:
     "parts": []
   }
 ];
+
+// Pagina kleine verbouwingen en regularisaties: het werk waar Buro-N het sterkst staat (per uur, geen percentage).
+export const KLEIN = {
+  kinds: [
+    {title: 'Regularisatie', text: 'Werken die ooit zonder vergunning uitgevoerd zijn, alsnog in orde brengen. Vaak nodig bij een verkoop of een nieuwe verbouwing.'},
+    {title: 'Dakuitbouw en zolder', text: 'Een zolder omvormen tot een volwaardige verdieping, met meer hoogte, licht en ruimte.'},
+    {title: 'Aanbouw of uitbreiding', text: 'Een extra leefruimte, keuken of slaapkamer aan de bestaande woning.'},
+    {title: 'Nieuwe indeling', text: 'Muren verplaatsen, ruimtes openmaken of samenvoegen, zodat de woning beter bij u past.'},
+    {title: 'Gevel en ramen', text: 'Nieuwe ramen, een andere gevel of isolatie aan de buitenkant, met oog voor de EPB-eisen.'},
+    {title: 'Melding of vergunning', text: 'We bekijken welke procedure uw werken vragen en stellen het dossier voor het Omgevingsloket samen.'},
+  ],
+  why: [
+    {title: 'Per uur, niet per percentage', text: 'U betaalt de tijd die uw project echt vraagt. Een percentage van de bouwkost past slecht bij kleine werken.'},
+    {title: 'Vooraf een inschatting', text: 'Na de kennismaking krijgt u een inschatting van het aantal uren, zodat u weet waar u aan toe bent.'},
+    {title: 'EPB in dezelfde beweging', text: 'Moet er ook een EPB- of ventilatieverslag komen, dan doen we dat zelf. Eén aanspreekpunt voor alles.'},
+  ],
+  steps: [
+    {title: 'Kennismaking ter plaatse', text: 'We bekijken de woning en bespreken wat u wil, en wat mag.'},
+    {title: 'Opmeting en bestaande toestand', text: 'We meten op en tekenen de woning zoals ze nu is. Bij een regularisatie is dat de basis van het dossier.'},
+    {title: 'Ontwerp', text: 'Een voorstel voor de nieuwe toestand, met plannen, doorsneden en gevels.'},
+    {title: 'Vergunning of melding', text: 'We stellen het dossier samen en dienen het in via het Omgevingsloket.'},
+    {title: 'Uitvoering', text: 'Op vraag volgen we de werf op. Stabiliteit en veiligheid regelen we via vaste partners.'},
+  ],
+  faq: [
+    {q: 'Wat is een regularisatie?', a: 'Een vergunning aanvragen voor werken die al uitgevoerd zijn zonder de nodige vergunning. De gemeente beoordeelt het dossier zoals een gewone aanvraag.'},
+    {q: 'Heb ik een architect nodig voor een kleine verbouwing?', a: 'Voor vergunningsplichtige werken is in Vlaanderen in de regel een architect verplicht. Er zijn uitzonderingen, bijvoorbeeld voor sommige werken met een melding. Dat bekijken we samen bij de kennismaking.'},
+    {q: 'Wat kost een architect per uur bij Buro-N?', a: 'We werken met een vast uurtarief. Na de kennismaking krijgt u een inschatting van het aantal uren voor uw project.'},
+    {q: 'Moet er bij mijn verbouwing een EPB-verslag komen?', a: 'Dat hangt af van de werken. We bekijken het meteen mee, en als het nodig is maken we het zelf op.'},
+    {q: 'Hoe lang duurt een vergunningsaanvraag?', a: 'Dat hangt af van de procedure en de gemeente. We dienen het dossier zo snel mogelijk in en houden u op de hoogte.'},
+  ],
+};

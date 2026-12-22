@@ -8,7 +8,7 @@ import {Nav, Footer} from './components/Chrome';
 import {Cookies} from './components/Cookies';
 import {getConfig} from './components/config';
 import {Home} from './pages/Home';
-import {Architectuur, Epb, Faq, VoorArchitecten, Werkgebied, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
+import {Architectuur, Epb, Faq, KleineVerbouwingen, VoorArchitecten, Werkgebied, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
 
 function Page({route}: {route: Route}) {
   const [kz, setKz] = useState('');
@@ -22,6 +22,8 @@ function Page({route}: {route: Route}) {
       return <Architectuur />;
     case '/architectuur/werkwijze/':
       return <Werkwijze />;
+    case '/architectuur/kleine-verbouwingen/':
+      return <KleineVerbouwingen />;
     case '/epb/':
       return <Epb />;
     case '/epb/voor-architecten/':

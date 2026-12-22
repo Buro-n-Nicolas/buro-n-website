@@ -1,5 +1,5 @@
 import {Fragment} from 'react';
-import {ARCHITECTEN, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
+import {ARCHITECTEN, KLEIN, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
 import {Compare} from '../components/Compare';
 import {openCookieSettings} from '../components/Cookies';
@@ -33,6 +33,9 @@ export function Architectuur() {
       <section className="section--s" aria-labelledby="p-title">
         <section className="container grid">
           <h2 id="p-title" style={{gridColumn: '1 / -1'}}>Projecten</h2>
+          <p className="muted" style={{gridColumn: '1 / -1', margin: 0}}>
+            Een dakuitbouw, aanbouw of regularisatie? <a className="link" href="/architectuur/kleine-verbouwingen/">Zo pakken we kleine verbouwingen aan</a>.
+          </p>
           <ul className="cards">
             {PROJECTS.map((p) => (
               <li key={p.slug}>
@@ -463,6 +466,104 @@ export function Werkgebied() {
         </section>
       </section>
       <Close title="Bouwt of verbouwt u in de buurt? We komen graag langs." />
+    </>
+  );
+}
+
+export function KleineVerbouwingen() {
+  const refs = [PROJECTS[1], PROJECTS[2]];
+  return (
+    <>
+      <PageHead
+        crumb={{href: '/architectuur/', label: 'Architectuur'}}
+        title="Kleine verbouwingen en regularisaties."
+        lead="Een dakuitbouw, een aanbouw, een nieuwe indeling of een regularisatie van wat ooit zonder vergunning gebouwd werd. Voor kleine projecten rekenen we per uur, niet als percentage van de bouwkost."
+      />
+      <section className="section" aria-labelledby="k-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="k-title">Waarvoor u bij ons terechtkunt</h2>
+          </header>
+          <ul className="tips">
+            {KLEIN.kinds.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="y-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="y-title">Waarom per uur</h2>
+          </header>
+          <ul className="tips">
+            {KLEIN.why.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="r-title">
+        <section className="container grid">
+          <h2 id="r-title" style={{gridColumn: '1 / -1'}}>Twee voorbeelden</h2>
+          <ul className="cards">
+            {refs.map((p) => (
+              <li key={p.slug}>
+                <a href={p.route}>
+                  <figure data-photo>
+                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
+                  </figure>
+                  <h3>{p.title}</h3>
+                  <p className="muted">
+                    {p.place}, {p.year}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="st-title">
+        <section className="container grid">
+          <header className="rows-head">
+            <h2 id="st-title">Zo verloopt het</h2>
+          </header>
+          <ol className="rows" style={{listStyle: 'none'}}>
+            {KLEIN.steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="kv-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="kv-title">Vragen over kleine verbouwingen</h2>
+          </header>
+          <section className="faq">
+            <section aria-label="Vragen over kleine verbouwingen">
+              <section>
+                {KLEIN.faq.map((it) => (
+                  <details key={it.q}>
+                    <summary>{it.q}</summary>
+                    <p>{it.a}</p>
+                  </details>
+                ))}
+              </section>
+            </section>
+          </section>
+        </section>
+      </section>
+      <Close title="Een klein project in gedachten? Vraag een inschatting." />
     </>
   );
 }
