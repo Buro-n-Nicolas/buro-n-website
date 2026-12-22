@@ -35,6 +35,7 @@ export const ROUTES: Route[] = [
   '/epb/',
   '/epb/voor-architecten/',
   '/werkgebied/',
+  '/afspraak/',
   '/faq/',
   '/klantenzone/',
   '/privacy/',
@@ -123,6 +124,13 @@ export function metaFor(route: Route): Meta {
             mainEntity: ARCHITECTEN.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}})),
           },
         ],
+      };
+    case '/afspraak/':
+      return {
+        title: 'Afspraak maken | Buro-N, architect en EPB-verslaggever',
+        description: 'Kies een moment voor een vrijblijvend gesprek bij u thuis of online, met Buro-N, architect en erkend EPB-verslaggever in Oostrozebeke.',
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [crumbs([['Home', '/'], ['Afspraak', '/afspraak/']])],
       };
     case '/werkgebied/':
       return {

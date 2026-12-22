@@ -8,7 +8,7 @@ import {Nav, Footer} from './components/Chrome';
 import {Cookies} from './components/Cookies';
 import {getConfig} from './components/config';
 import {Home} from './pages/Home';
-import {Architectuur, AdviesAankoop, Epb, Faq, KleineVerbouwingen, VoorArchitecten, Werkgebied, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
+import {Architectuur, AdviesAankoop, AfspraakPage, Epb, Faq, KleineVerbouwingen, VoorArchitecten, Werkgebied, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
 
 function Page({route}: {route: Route}) {
   const [kz, setKz] = useState('');
@@ -32,6 +32,8 @@ function Page({route}: {route: Route}) {
       return <VoorArchitecten />;
     case '/werkgebied/':
       return <Werkgebied />;
+    case '/afspraak/':
+      return <AfspraakPage />;
     case '/faq/':
       return <Faq />;
     case '/klantenzone/':

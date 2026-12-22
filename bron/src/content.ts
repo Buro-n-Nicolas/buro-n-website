@@ -25,6 +25,7 @@ export type Route =
   | '/epb/'
   | '/epb/voor-architecten/'
   | '/werkgebied/'
+  | '/afspraak/'
   | '/faq/'
   | '/klantenzone/'
   | '/privacy/'
@@ -312,8 +313,8 @@ export const OFFERTE = {
 export const ARCHITECTEN = {
   reasons: [
     {title: 'Uw ontwerp blijft van u', text: 'Wij rekenen en adviseren, u maakt de ontwerpkeuzes.'},
-    {title: 'Eén aanspreekpunt', text: 'EPB- en ventilatieverslaggever in één persoon, voor u en voor de bouwheer.'},
-    {title: 'Vaste prijs per project', text: 'U en de bouwheer weten vooraf wat het kost, ook als we tijdens het ontwerp een keer extra rekenen.'},
+    {title: 'Eén aanspreekpunt', text: 'EPB en ventilatie in één persoon.'},
+    {title: 'Vaste prijs per project', text: 'Vooraf gekend, ook als we tijdens het ontwerp extra rekenen.'},
   ],
   phases: [
     {
@@ -881,17 +882,17 @@ export const WERKGEBIED: {name: string; km: number; province: string; postcodes:
 // Pagina kleine verbouwingen en regularisaties: het werk waar Buro-N het sterkst staat (per uur, geen percentage).
 export const KLEIN = {
   kinds: [
-    {title: 'Regularisatie', text: 'Werken die ooit zonder vergunning uitgevoerd zijn, alsnog in orde brengen. Vaak nodig bij een verkoop of een nieuwe verbouwing.'},
-    {title: 'Dakuitbouw en zolder', text: 'Een zolder omvormen tot een volwaardige verdieping, met meer hoogte, licht en ruimte.'},
-    {title: 'Aanbouw of uitbreiding', text: 'Een extra leefruimte, keuken of slaapkamer aan de bestaande woning.'},
-    {title: 'Nieuwe indeling', text: 'Muren verplaatsen, ruimtes openmaken of samenvoegen, zodat de woning beter bij u past.'},
-    {title: 'Gevel en ramen', text: 'Nieuwe ramen, een andere gevel of isolatie aan de buitenkant, met oog voor de EPB-eisen.'},
-    {title: 'Melding of vergunning', text: 'We bekijken welke procedure uw werken vragen en stellen het dossier voor het Omgevingsloket samen.'},
+    {title: 'Regularisatie', text: 'Werken zonder vergunning alsnog in orde brengen. Vaak nodig bij een verkoop of een nieuwe verbouwing.'},
+    {title: 'Dakuitbouw en zolder', text: 'Van zolder naar volwaardige verdieping.'},
+    {title: 'Aanbouw of uitbreiding', text: 'Extra leefruimte, keuken of slaapkamer.'},
+    {title: 'Nieuwe indeling', text: 'Ruimtes openmaken, verplaatsen of samenvoegen.'},
+    {title: 'Gevel en ramen', text: 'Nieuwe ramen, gevel of buitenisolatie, met oog voor EPB.'},
+    {title: 'Melding of vergunning', text: 'We kiezen de juiste procedure en maken het dossier op.'},
   ],
   why: [
     {title: 'Per uur, niet per percentage', text: 'U betaalt de tijd die uw project echt vraagt. Een percentage van de bouwkost past slecht bij kleine werken.'},
-    {title: 'Vooraf een inschatting', text: 'Na de kennismaking krijgt u een inschatting van het aantal uren, zodat u weet waar u aan toe bent.'},
-    {title: 'EPB in dezelfde beweging', text: 'Moet er ook een EPB- of ventilatieverslag komen, dan doen we dat zelf. Eén aanspreekpunt voor alles.'},
+    {title: 'Vooraf een inschatting', text: 'U weet vooraf hoeveel uren het ongeveer vraagt.'},
+    {title: 'EPB in dezelfde beweging', text: 'Is er een EPB- of ventilatieverslag nodig, dan doen we dat zelf.'},
   ],
   steps: [
     {title: 'Kennismaking ter plaatse', text: 'We bekijken de woning en bespreken wat u wil, en wat mag.'},
@@ -913,12 +914,12 @@ export const KLEIN = {
 // Renovatieplicht volgens vlaanderen.be (versoepeling goedgekeurd 12/12/2025): label E of F -> binnen 6 jaar minstens label D.
 export const AANKOOP = {
   checks: [
-    {title: 'Mogelijkheden', text: 'Kan de indeling anders, kan er een aanbouw of dakuitbouw bij, is er ruimte voor een extra slaapkamer of een praktijk aan huis?'},
-    {title: 'Wat mag er', text: 'We bekijken de bestemming en de voorschriften die gelden voor het perceel, zodat u weet hoe ver u kan gaan met verbouwen.'},
-    {title: 'Vergunde toestand', text: 'Is alles wat er staat vergund, zoals een veranda, garage of tuinhuis? Onvergunde werken kunnen later voor problemen zorgen.'},
-    {title: 'Energie en renovatieplicht', text: 'We lezen het EPC mee en bekijken welke werken nodig zijn om het vereiste label te halen.'},
-    {title: 'Zichtbare aandachtspunten', text: 'Vocht, scheuren, dak, ramen en technieken: we wijzen u op wat we zien en wat verder onderzoek vraagt.'},
-    {title: 'Een eerste grootteorde', text: 'Een ruwe inschatting van wat de verbouwing ongeveer vraagt, zodat u uw bod en uw budget beter kan afwegen.'},
+    {title: 'Mogelijkheden', text: 'Andere indeling, aanbouw, dakuitbouw of extra slaapkamer?'},
+    {title: 'Wat mag er', text: 'Bestemming en voorschriften van het perceel.'},
+    {title: 'Vergunde toestand', text: 'Is alles vergund, ook de veranda of het tuinhuis? Onvergunde werken kunnen later voor problemen zorgen.'},
+    {title: 'Energie en renovatieplicht', text: 'Wat het EPC zegt en welke werken nodig zijn.'},
+    {title: 'Zichtbare aandachtspunten', text: 'Vocht, scheuren, dak, ramen en technieken.'},
+    {title: 'Een eerste grootteorde', text: 'Wat de verbouwing ongeveer vraagt, voor uw bod en budget.'},
   ],
   duty: 'Koopt u een woning of appartement met EPC-label E of F, dan moet u het binnen 6 jaar na de aankoop renoveren tot minstens label D. Dat bewijst u met een nieuw EPC.',
   steps: [

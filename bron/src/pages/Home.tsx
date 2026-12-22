@@ -1,8 +1,22 @@
-import {PROJECTS, SERVICES} from '../content';
-import {Compare} from '../components/Compare';
+import {PROJECTS, SITE} from '../content';
 import {Doors} from '../components/Doors';
-import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
+import {ServiceIcon} from '../components/Icons';
+import {KeyFacts} from '../components/KeyFacts';
+
+// Startpagina: weinig tekst. De uitleg staat op de deelpagina's.
+const FACTS = [
+  {k: SITE.ep, v: 'Erkend EPB-verslaggever'},
+  {k: 'Vaste prijs', v: 'Per EPB-dossier'},
+  {k: 'Per uur', v: 'Voor kleine verbouwingen'},
+  {k: '± 30 km', v: 'Rond Oostrozebeke'},
+];
+const DIENSTEN = [
+  {icon: 'arch', title: 'Architectuur', line: 'Nieuwbouw en renovatie', href: '/architectuur/'},
+  {icon: 'epb', title: 'EPB', line: 'Van startverklaring tot aangifte', href: '/epb/'},
+  {icon: 'vent', title: 'Ventilatie', line: 'Van voorontwerp tot meting', href: '/epb/'},
+  {icon: 'stab', title: 'Stabiliteit', line: 'Via vaste partners', href: '/architectuur/werkwijze/'},
+] as const;
 
 export function Home() {
   return (
@@ -11,22 +25,18 @@ export function Home() {
         <section className="container">
           <header className="doors__head">
             <h1 id="hero-title">Van eerste schets tot EPB-attest.</h1>
-            <p className="lead">
-              Wie bouwt of verbouwt, wil een huis waar het goed wonen is, zonder zorgen over de regels. Buro-N, architect en erkend EPB-verslaggever in Oostrozebeke, helpt u met allebei. Waar kunnen we u mee helpen?
-            </p>
+            <p className="lead">Architect en erkend EPB-verslaggever in Oostrozebeke. Waar kunnen we u mee helpen?</p>
           </header>
           <Doors />
-          <p className="doors__foot">
-            Weet u al wat u nodig hebt? <a className="link" href="#offerte">Vraag meteen een offerte aan</a>
-          </p>
         </section>
       </section>
 
+      <KeyFacts items={FACTS} />
+
       <section id="projecten" className="section" aria-labelledby="projecten-title">
         <section className="container grid">
-          <header className="head--split" data-reveal>
-            <h2 id="projecten-title">Drie woningen, bestaand en nieuw</h2>
-            <p className="lead">Drie woningen, elk met hun eigen verhaal: een verbouwing, een dakuitbouw en een regularisatie. Telkens ziet u het plan van voor en na.</p>
+          <header className="head">
+            <h2 id="projecten-title">Projecten</h2>
           </header>
           <ul className="index">
             {PROJECTS.map((p) => (
@@ -39,7 +49,7 @@ export function Home() {
                   <span className="meta">{p.place}</span>
                   <span className="meta meta--num">{p.year}</span>
                   <figure data-photo>
-                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} loading="lazy" decoding="async" style={{objectPosition: p.cover.pos}} />
+                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
                   </figure>
                 </a>
               </li>
@@ -48,64 +58,32 @@ export function Home() {
         </section>
       </section>
 
-      <section className="section" aria-labelledby="plan-title">
+      <section className="section" aria-labelledby="diensten-title">
         <section className="container grid">
-          <header className="head" data-reveal>
-            <h2 id="plan-title">Schuif van bestaand naar nieuw</h2>
-            <p className="lead">Het grondplan van de woning in Aalter, voor en na de verbouwing.</p>
-          </header>
-          <Compare slide={PROJECTS[0].slides[0]} />
-        </section>
-      </section>
-
-      <section className="section--l" aria-labelledby="diensten-title">
-        <section className="container grid">
-          <header className="rows-head">
+          <header className="head">
             <h2 id="diensten-title">Eén bureau, vier taken</h2>
-            <p className="lead">Ontwerp, EPB en ventilatie horen bij elkaar. Zo blijft uw ontwerp overeind, en uw budget ook.</p>
           </header>
-          <ul className="rows">
-            {SERVICES.map((s, i) => (
-              <li key={s.title} data-reveal style={{['--i' as string]: i}}>
-                <h3>{s.title}</h3>
-                <p>
-                  {s.text.split(/\.\s(?=[A-Z])/)[0].replace(/\.$/, '')}.
-                  <br />
-                  <a className="link" href={s.href}>{s.link}</a>
-                </p>
+          <ul className="services">
+            {DIENSTEN.map((d) => (
+              <li key={d.title}>
+                <a href={d.href}>
+                  <ServiceIcon name={d.icon} />
+                  <strong>{d.title}</strong>
+                  <span>{d.line}</span>
+                </a>
               </li>
             ))}
           </ul>
         </section>
       </section>
 
-      <section className="band band--board" aria-label="Het bureau">
-        <section className="container grid">
-          <p className="statement" data-reveal>
-            Buro-N is het bureau van Nicolas Guilbert. Ontwerp en energieprestatie komen hier samen aan één tafel.
-          </p>
-          <section className="statement-meta">
-            <p>Duurzaam bouwen<b>EPB als hefboom naar 2050</b></p>
-            <p>Architecturaal verantwoord<b>Het concept blijft overeind</b></p>
-            <p>Economisch haalbaar<b>Comfort en kost in balans</b></p>
-          </section>
-        </section>
-      </section>
-
-      <section id="afspraak" className="section" aria-labelledby="afspraak-title">
-        <section className="container grid">
-          <header className="head--split">
-            <h2 id="afspraak-title">Kennismaken bij u thuis</h2>
-            <p className="lead">Kies een moment, dan komen we langs voor een vrijblijvend gesprek. Ter plaatse of online kan ook.</p>
-          </header>
-          <Afspraak />
-        </section>
-      </section>
-
       <section id="offerte" className="section" aria-labelledby="offerte-title">
         <section className="container grid">
-          <header className="head" style={{marginBottom: 'var(--space-2xl)'}}>
+          <header className="head--split" style={{marginBottom: 'var(--space-2xl)'}}>
             <h2 id="offerte-title">Offerte aanvragen</h2>
+            <p className="lead">
+              Liever eerst kennismaken? <a className="link" href="/afspraak/">Kies een moment</a>.
+            </p>
           </header>
           <Offerte />
         </section>

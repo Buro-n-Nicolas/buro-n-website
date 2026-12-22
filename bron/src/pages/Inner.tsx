@@ -1,6 +1,8 @@
+import {Afspraak} from '../components/Afspraak';
 import {Fragment} from 'react';
 import {AANKOOP, ARCHITECTEN, KLEIN, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
+import {KeyFacts} from '../components/KeyFacts';
 import {Compare} from '../components/Compare';
 import {openCookieSettings} from '../components/Cookies';
 import {EpbCheck} from '../components/EpbCheck';
@@ -20,6 +22,21 @@ function PageHead({title, lead, crumb}: {title: string; lead?: string; crumb?: {
         </header>
       </section>
     </section>
+  );
+}
+
+// Eén zin zichtbaar, de rest klapt open. Google leest de volledige tekst mee.
+function More({text}: {text: string}) {
+  const m = text.match(/^(.+?[.?!])\s+(?=[A-Z])(.*)$/s);
+  if (!m) return <p>{text}</p>;
+  return (
+    <>
+      <p>{m[1]}</p>
+      <details className="more">
+        <summary>Meer</summary>
+        <p>{m[2]}</p>
+      </details>
+    </>
   );
 }
 
@@ -77,7 +94,7 @@ export function Architectuur() {
             {VALUES.map((v) => (
               <li key={v.title}>
                 <h3>{v.title}</h3>
-                <p>{v.text}</p>
+                <More text={v.text} />
               </li>
             ))}
           </ul>
@@ -102,7 +119,7 @@ export function Werkwijze() {
             {STEPS.map((s, i) => (
               <li key={s.title} data-reveal style={{['--i' as string]: i}}>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <More text={s.text} />
               </li>
             ))}
           </ol>
@@ -115,7 +132,7 @@ export function Werkwijze() {
             {WERKWIJZE_EXTRA.map((v) => (
               <li key={v.title}>
                 <h3>{v.title}</h3>
-                <p>{v.text}</p>
+                <More text={v.text} />
               </li>
             ))}
           </ul>
@@ -273,7 +290,7 @@ export function Epb() {
             {EPB_STEPS.map((s, i) => (
               <li key={s.title} data-reveal style={{['--i' as string]: i}}>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <More text={s.text} />
               </li>
             ))}
           </ol>
@@ -292,7 +309,7 @@ export function Epb() {
             {EPB_TIPS.map((t) => (
               <li key={t.title}>
                 <h3>{t.title}</h3>
-                <p>{t.text}</p>
+                <More text={t.text} />
               </li>
             ))}
           </ul>
@@ -316,8 +333,9 @@ export function VoorArchitecten() {
       <PageHead
         crumb={{href: '/epb/', label: 'EPB'}}
         title="EPB-verslaggever voor architecten."
-        lead="U ontwerpt, wij rekenen. Buro-N neemt de EPB- en ventilatieverslaggeving van uw projecten over, van de eerste schets tot de EPB-aangifte. Erkend verslaggever EP22873, vanuit Oostrozebeke."
+        lead="U ontwerpt, wij rekenen. Buro-N neemt de EPB- en ventilatieverslaggeving van uw projecten over, van de eerste schets tot de EPB-aangifte."
       />
+      <KeyFacts items={[{k: SITE.ep, v: 'Erkend EPB-verslaggever'}, {k: 'EPB + ventilatie', v: 'Eén aanspreekpunt'}, {k: 'Vaste prijs', v: 'Per project'}, {k: '5 fasen', v: 'Van plan tot aangifte'}]} />
       <section className="section" aria-labelledby="w-title">
         <section className="container grid">
           <header className="head">
@@ -327,7 +345,7 @@ export function VoorArchitecten() {
             {ARCHITECTEN.reasons.map((t) => (
               <li key={t.title}>
                 <h3>{t.title}</h3>
-                <p>{t.text}</p>
+                <More text={t.text} />
               </li>
             ))}
           </ul>
@@ -477,8 +495,9 @@ export function KleineVerbouwingen() {
       <PageHead
         crumb={{href: '/architectuur/', label: 'Architectuur'}}
         title="Kleine verbouwingen en regularisaties."
-        lead="Een dakuitbouw, een aanbouw, een nieuwe indeling of een regularisatie van wat ooit zonder vergunning gebouwd werd. Voor kleine projecten rekenen we per uur, niet als percentage van de bouwkost."
+        lead="Een dakuitbouw, een aanbouw, een nieuwe indeling of een regularisatie. Voor kleine projecten rekenen we per uur, niet als percentage van de bouwkost."
       />
+      <KeyFacts items={[{k: 'Per uur', v: 'Geen percentage van de bouwkost'}, {k: 'Inschatting', v: 'Vooraf, na de kennismaking'}, {k: 'EPB inbegrepen', v: 'Door dezelfde persoon'}, {k: 'Omgevingsloket', v: 'Dossier volledig opgemaakt'}]} />
       <section className="section" aria-labelledby="k-title">
         <section className="container grid">
           <header className="head">
@@ -488,7 +507,7 @@ export function KleineVerbouwingen() {
             {KLEIN.kinds.map((t) => (
               <li key={t.title}>
                 <h3>{t.title}</h3>
-                <p>{t.text}</p>
+                <More text={t.text} />
               </li>
             ))}
           </ul>
@@ -503,7 +522,7 @@ export function KleineVerbouwingen() {
             {KLEIN.why.map((t) => (
               <li key={t.title}>
                 <h3>{t.title}</h3>
-                <p>{t.text}</p>
+                <More text={t.text} />
               </li>
             ))}
           </ul>
@@ -538,7 +557,7 @@ export function KleineVerbouwingen() {
             {KLEIN.steps.map((s) => (
               <li key={s.title}>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <More text={s.text} />
               </li>
             ))}
           </ol>
@@ -574,8 +593,9 @@ export function AdviesAankoop() {
       <PageHead
         crumb={{href: '/architectuur/', label: 'Architectuur'}}
         title="Advies bij de aankoop van een woning."
-        lead="Twijfelt u over een huis of appartement? We gaan samen ter plaatse kijken, vóór u een bod doet of tekent. Zo weet u wat er kan, wat het ongeveer vraagt en waar u op moet letten."
+        lead="Twijfelt u over een huis of appartement? We gaan samen kijken, vóór u een bod doet of tekent."
       />
+      <KeyFacts items={[{k: 'Vóór uw bod', v: 'Samen ter plaatse'}, {k: 'Mogelijkheden', v: 'Wat kan en wat mag'}, {k: 'EPC-label', v: 'Renovatieplicht bij E of F'}, {k: 'Per uur', v: 'Inschatting vooraf'}]} />
       <section className="section" aria-labelledby="a-title">
         <section className="container grid">
           <header className="head">
@@ -585,7 +605,7 @@ export function AdviesAankoop() {
             {AANKOOP.checks.map((t) => (
               <li key={t.title}>
                 <h3>{t.title}</h3>
-                <p>{t.text}</p>
+                <More text={t.text} />
               </li>
             ))}
           </ul>
@@ -615,7 +635,7 @@ export function AdviesAankoop() {
             {AANKOOP.steps.map((s) => (
               <li key={s.title}>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <More text={s.text} />
               </li>
             ))}
           </ol>
@@ -641,6 +661,19 @@ export function AdviesAankoop() {
         </section>
       </section>
       <Close title="Een woning op het oog? Laat ons mee gaan kijken." />
+    </>
+  );
+}
+
+export function AfspraakPage() {
+  return (
+    <>
+      <PageHead title="Kennismaken bij u thuis." lead="Kies een moment, dan komen we langs voor een vrijblijvend gesprek. Ter plaatse of online kan ook." />
+      <section className="section--s" aria-label="Afspraak maken">
+        <section className="container grid">
+          <Afspraak />
+        </section>
+      </section>
     </>
   );
 }
@@ -700,7 +733,7 @@ export function Klantenzone({url}: {url: string}) {
             {steps.map((s) => (
               <li key={s.title}>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <More text={s.text} />
               </li>
             ))}
           </ol>
