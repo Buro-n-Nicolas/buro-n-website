@@ -1,5 +1,5 @@
 import {Fragment} from 'react';
-import {EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
+import {ARCHITECTEN, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
 import {Compare} from '../components/Compare';
 import {openCookieSettings} from '../components/Cookies';
@@ -295,7 +295,95 @@ export function Epb() {
           </ul>
         </section>
       </section>
+      <section className="section--s" aria-label="Voor architecten">
+        <section className="container grid">
+          <p className="lead" style={{gridColumn: '1 / -1'}}>
+            Bent u architect? <a className="link" href="/epb/voor-architecten/">Zo nemen we de EPB-verslaggeving van uw projecten over.</a>
+          </p>
+        </section>
+      </section>
       <Close title="Betrek uw verslaggever vroeg. Bijsturen op plan kost niets." />
+    </>
+  );
+}
+
+export function VoorArchitecten() {
+  return (
+    <>
+      <PageHead
+        crumb={{href: '/epb/', label: 'EPB'}}
+        title="EPB-verslaggever voor architecten."
+        lead="U ontwerpt, wij rekenen. Buro-N neemt de EPB- en ventilatieverslaggeving van uw projecten over, van de eerste schets tot de EPB-aangifte. Erkend verslaggever EP22873, vanuit Oostrozebeke."
+      />
+      <section className="section" aria-labelledby="d-title">
+        <section className="container grid">
+          <header className="head--split">
+            <h2 id="d-title">Wat we voor uw bureau doen</h2>
+            <p className="lead">Voor nieuwbouw, ingrijpende energetische renovatie en renovatie, van woningen en bedrijfsgebouwen.</p>
+          </header>
+          <ul className="tips">
+            {ARCHITECTEN.services.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="w-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="w-title">Waarom architecten met Buro-N werken</h2>
+          </header>
+          <ul className="tips">
+            {ARCHITECTEN.reasons.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="s-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="s-title">Zo werken we samen</h2>
+          </header>
+          <ol className="steps steps--four">
+            {ARCHITECTEN.steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="v-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="v-title">Vragen van architecten</h2>
+          </header>
+          <section className="faq">
+            <section aria-label="Vragen van architecten">
+              <section>
+                {ARCHITECTEN.faq.map((it) => (
+                  <details key={it.q}>
+                    <summary>{it.q}</summary>
+                    <p>{it.a}</p>
+                  </details>
+                ))}
+              </section>
+            </section>
+          </section>
+          <p className="muted" style={{gridColumn: '1 / -1', marginTop: 'var(--space-lg)'}}>
+            Meer over de eisen zelf leest u op de pagina <a className="link" href="/epb/">EPB uitgelegd</a>.
+          </p>
+        </section>
+      </section>
+      <Close title="Stuur de plannen van uw volgende project door." />
     </>
   );
 }

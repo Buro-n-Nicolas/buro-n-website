@@ -8,7 +8,7 @@ import {Nav, Footer} from './components/Chrome';
 import {Cookies} from './components/Cookies';
 import {getConfig} from './components/config';
 import {Home} from './pages/Home';
-import {Architectuur, Epb, Faq, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
+import {Architectuur, Epb, Faq, VoorArchitecten, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
 
 function Page({route}: {route: Route}) {
   const [kz, setKz] = useState('');
@@ -24,6 +24,8 @@ function Page({route}: {route: Route}) {
       return <Werkwijze />;
     case '/epb/':
       return <Epb />;
+    case '/epb/voor-architecten/':
+      return <VoorArchitecten />;
     case '/faq/':
       return <Faq />;
     case '/klantenzone/':

@@ -20,6 +20,7 @@ export type Route =
   | '/architectuur/projecten/dakuitbouw-rijwoning/'
   | '/architectuur/projecten/regularisatie-woning/'
   | '/epb/'
+  | '/epb/voor-architecten/'
   | '/faq/'
   | '/klantenzone/'
   | '/privacy/'
@@ -299,5 +300,34 @@ export const OFFERTE = {
     'EPB en ventilatie: vaste prijs per project',
     'Architectuur: kleine projecten per uur, grotere op offerte',
     'Vrijblijvend en zonder verplichtingen',
+  ],
+};
+
+// Pagina voor architecten: EPB- en ventilatieverslaggeving voor hun projecten.
+export const ARCHITECTEN = {
+  services: [
+    {title: 'EPB-check op het ontwerp', text: 'Een eerste berekening op schets- of vergunningsplan. U weet vóór de aanvraag of het ontwerp de eisen haalt, en waar het beter kan.'},
+    {title: 'Startverklaring en ventilatievoorontwerp', text: 'Tijdig opgemaakt en ingediend, vóór de start van de werken. U hoeft er niet achter te zitten.'},
+    {title: 'Opvolging tijdens de werken', text: 'Technische fiches, facturen en foto’s verzamelen we rechtstreeks bij de bouwheer en de aannemers.'},
+    {title: 'Luchtdichtheid en ventilatieprestatie', text: 'De blowerdoortest en het ventilatieprestatieverslag regelen we met een vaste partner.'},
+    {title: 'EPB-aangifte en EPC Bouw', text: 'Na de werken berekenen we de werkelijke prestatie en dienen we de aangifte in.'},
+  ],
+  reasons: [
+    {title: 'Zelf architect', text: 'We lezen uw plannen zoals u ze tekent en denken mee over bouwknopen, isolatie en technieken, zonder uw ontwerp over te nemen.'},
+    {title: 'Eén aanspreekpunt', text: 'EPB- en ventilatieverslaggever in één persoon, voor u en voor de bouwheer.'},
+    {title: 'Vaste prijs per project', text: 'U en de bouwheer weten vooraf wat het kost. Geen meerwerk voor een extra berekening tijdens het ontwerp.'},
+  ],
+  steps: [
+    {title: 'Plannen doorsturen', text: 'Stuur een schets of de vergunningsplannen. U krijgt een vaste prijs voor het project.'},
+    {title: 'Advies op plan', text: 'We berekenen het ontwerp en bespreken met u isolatiediktes, ramen, luchtdichtheid en technieken.'},
+    {title: 'Start van de werken', text: 'Startverklaring en ventilatievoorontwerp, ingediend vóór de werken beginnen.'},
+    {title: 'Oplevering', text: 'Luchtdichtheidstest, ventilatieprestatieverslag en EPB-aangifte.'},
+  ],
+  faq: [
+    {q: 'Wie stelt de EPB-verslaggever aan: de architect of de bouwheer?', a: 'Formeel stelt de bouwheer de EPB-verslaggever aan. In de praktijk raadt de architect vaak een verslaggever aan. Wij regelen de aanstelling dan samen met de bouwheer.'},
+    {q: 'Wanneer schakelt u Buro-N best in?', a: 'Het liefst tijdens het voorontwerp, zodat we op plan kunnen bijsturen. Uiterlijk vóór de start van de werken, want dan moet de startverklaring ingediend zijn.'},
+    {q: 'Werkt Buro-N ook voor bedrijfsgebouwen?', a: 'Ja. Voor bedrijfsgebouwen gelden andere EPB-eisen; die bekijken we per project.'},
+    {q: 'Wat kost EPB-verslaggeving voor een project?', a: 'Een vaste prijs per project, afhankelijk van het type werk en de omvang. Stuur de plannen door, dan krijgt u een offerte.'},
+    {q: 'Neemt Buro-N contact op met mijn klant?', a: 'Alleen in overleg met u. U blijft het aanspreekpunt voor het ontwerp; wij volgen de EPB- en ventilatiekant op.'},
   ],
 };

@@ -87,6 +87,7 @@ export function Footer() {
           <nav className="footer__col" aria-label="EPB">
             <h2>EPB en ventilatie</h2>
             <a href="/epb/">EPB uitgelegd</a>
+            <a href="/epb/voor-architecten/">Voor architecten</a>
             <a href="/faq/">Veelgestelde vragen</a>
             <a href="https://www.vlaanderen.be/epb-pedia" rel="noopener">EPB-pedia</a>
           </nav>

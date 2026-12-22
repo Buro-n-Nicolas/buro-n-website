@@ -1,4 +1,4 @@
-import {EPB_TABLE, FAQ, PROJECTS, SITE, type Route} from './content';
+import {ARCHITECTEN, EPB_TABLE, FAQ, PROJECTS, SITE, type Route} from './content';
 
 export type Meta = {title: string; description: string; image: string; noindex?: boolean; jsonld: object[]};
 
@@ -31,6 +31,7 @@ export const ROUTES: Route[] = [
   '/architectuur/werkwijze/',
   ...PROJECTS.map((p) => p.route),
   '/epb/',
+  '/epb/voor-architecten/',
   '/faq/',
   '/klantenzone/',
   '/privacy/',
@@ -75,6 +76,28 @@ export function metaFor(route: Route): Meta {
         description: `Erkend EPB-verslaggever (${SITE.ep}) voor nieuwbouw en renovatie: startverklaring, EPB-aangifte en ventilatieverslag aan een vaste prijs per project.`,
         image: '/img/project-2-foto-1.jpg',
         jsonld: [crumbs([['Home', '/'], ['EPB', '/epb/']]), {'@context': 'https://schema.org', '@type': 'Article', headline: 'Wat de EPB-regels betekenen voor uw bouw of verbouwing', about: 'EPB-eisen in Vlaanderen', citation: EPB_TABLE.note}],
+      };
+    case '/epb/voor-architecten/':
+      return {
+        title: 'EPB-verslaggever voor architecten | Buro-N, West-Vlaanderen',
+        description: `Architect? Buro-N (erkend EPB-verslaggever ${SITE.ep}) neemt de EPB- en ventilatieverslaggeving van uw projecten over: EPB-check op plan, startverklaring, aangifte. Vaste prijs.`,
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [
+          crumbs([['Home', '/'], ['EPB', '/epb/'], ['Voor architecten', '/epb/voor-architecten/']]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            serviceType: 'EPB-verslaggeving en ventilatieverslaggeving voor architecten',
+            provider: {'@type': 'ProfessionalService', name: 'Buro-N', url: SITE.domain},
+            areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'},
+            audience: {'@type': 'BusinessAudience', audienceType: 'Architecten'},
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: ARCHITECTEN.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}})),
+          },
+        ],
       };
     case '/faq/':
       return {
