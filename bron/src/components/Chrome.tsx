@@ -6,7 +6,6 @@ import {openCookieSettings} from './Cookies';
 
 // Het menu: vijf onderdelen, zichtbaar in de balk. Expertise klapt open met de soorten werk.
 const MAIN: {label: string; href: string; match: string}[] = [
-  {label: 'EPB en ventilatie', href: '/epb/', match: '/epb/'},
   {label: 'Werkwijze', href: '/werkwijze/', match: '/werkwijze/'},
   {label: 'Over Buro-N', href: '/over/', match: '/over/'},
   {label: 'Contact', href: '/contact/', match: '/contact/'},
@@ -33,7 +32,7 @@ export function Nav({route}: {route: Route}) {
       window.removeEventListener('click', onClick);
     };
   }, [open, xp]);
-  const inXp = route.startsWith('/expertise/') || route.startsWith('/projecten/');
+  const inXp = route.startsWith('/expertise/') || route.startsWith('/epb/');
   return (
     <header className="nav">
       <nav className="container" aria-label="Hoofdmenu">
@@ -42,6 +41,11 @@ export function Nav({route}: {route: Route}) {
             <Logo />
           </a>
           <ul className="nav__links">
+            <li>
+              <a className="nav__link" href="/projecten/" aria-current={route.startsWith('/projecten/') ? 'page' : undefined}>
+                Projecten
+              </a>
+            </li>
             <li className="nav__xp">
               <button type="button" className={inXp ? 'nav__link is-current' : 'nav__link'} aria-expanded={xp} aria-controls="xp-menu" onClick={() => setXp((v) => !v)}>
                 Expertise
@@ -77,6 +81,11 @@ export function Nav({route}: {route: Route}) {
           <section className="nav__group">
             <h2>Expertise</h2>
             <ul>
+              <li>
+                <a href="/projecten/" aria-current={route === '/projecten/' ? 'page' : undefined} onClick={() => setOpen(false)}>
+                  Projecten
+                </a>
+              </li>
               {EXPERTISE_LINKS.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} aria-current={route === l.href ? 'page' : undefined} onClick={() => setOpen(false)}>
@@ -126,6 +135,7 @@ export function Footer() {
           </address>
           <nav className="footer__col" aria-label="Expertise">
             <h2>Expertise</h2>
+            <a href="/projecten/">Projecten</a>
             {EXPERTISE_LINKS.map((l) => (
               <a key={l.href} href={l.href}>
                 {l.label}

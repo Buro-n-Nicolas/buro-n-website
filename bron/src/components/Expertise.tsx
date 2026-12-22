@@ -37,10 +37,10 @@ const ITEMS: Item[] = [
 
 // Ids die het menu gebruikt: /#nieuwbouw opent meteen dat onderdeel.
 export const EXPERTISE_LINKS = [
-  {label: 'Alle projecten', href: '/projecten/'},
   {label: 'Nieuwbouw', href: '/expertise/nieuwbouw/'},
   {label: 'Ingrijpende renovatie', href: '/expertise/ingrijpende-renovatie/'},
   {label: 'Renovatie en regularisatie', href: '/expertise/renovatie-en-regularisatie/'},
+  {label: 'EPB en ventilatie', href: '/epb/'},
 ];
 
 export function Expertise() {

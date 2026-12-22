@@ -111,7 +111,7 @@ main { display: block; }
 .cloud__fallback { position: absolute; inset: 10%; width: 80%; height: 80%; object-fit: contain; opacity: 0.5; }
 .callout { position: absolute; display: grid; gap: var(--space-3xs); padding: var(--space-xs) var(--space-sm); background: var(--color-veil); border-radius: var(--radius-input); font-size: var(--text-sm); color: var(--color-muted); pointer-events: none; }
 .callout b { color: var(--color-ink); font-weight: 500; }
-.callout--new b { color: var(--color-paid); }
+.callout--new b { color: var(--color-ink); }
 .callout::after { content: ''; position: absolute; width: 1px; background: var(--color-rule-2); }
 .callout--a { top: 8%; left: 4%; }
 .callout--b { bottom: 12%; right: 2%; }
@@ -644,3 +644,11 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 @media (max-width: 40rem) { .contactcard { grid-template-columns: minmax(0, 1fr); } }
 
 .pagehead + .keyfacts { margin-top: var(--space-2xl); }
+
+/* Elke afbeelding volledig zichtbaar: geen bijsnijden, de foto bepaalt zelf de verhouding */
+.index figure, .cover, .duo figure, .duo figure:nth-child(2), .duo--one figure, .cards figure, .xp__fig, .close__fig { aspect-ratio: auto; min-height: 0; height: auto; background: none; }
+.index figure, .cover, .duo figure, .cards figure, .xp__fig, .close__fig { overflow: visible; border-radius: 0; }
+.index figure img, .cover img, .duo img, .cards img, .xp__fig img, .close__fig img { width: auto; max-width: 100%; height: auto; max-height: 82svh; margin-inline: auto; object-fit: contain; border-radius: var(--radius-card); }
+.reel__fig { display: flex; align-items: center; justify-content: center; overflow: visible; background: none; border-radius: 0; }
+.reel__fig img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-stock); }
+@media (max-width: 60rem) { .reel__fig { aspect-ratio: auto; } }
