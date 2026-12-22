@@ -5,7 +5,7 @@ import {openCookieSettings} from './Cookies';
 
 // Het menu: gegroepeerd, achter één knop, op elk scherm.
 const MENU: {title: string; links: {label: string; href: string}[]}[] = [
-  {title: 'Architectuur', links: [{label: 'Architectuur en projecten', href: '/architectuur/'}, {label: 'Kleine verbouwingen', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}]},
+  {title: 'Architectuur', links: [{label: 'Architectuur en projecten', href: '/architectuur/'}, {label: 'Kleine verbouwingen', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}]},
   {title: 'EPB en ventilatie', links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}]},
   {title: 'Buro-N', links: [{label: 'Veelgestelde vragen', href: '/faq/'}, {label: 'Klantenzone', href: '/klantenzone/'}]},
 ];
@@ -84,6 +84,7 @@ export function Footer() {
             <h2>Architectuur</h2>
             <a href="/architectuur/">Projecten</a>
             <a href="/architectuur/kleine-verbouwingen/">Kleine verbouwingen</a>
+            <a href="/architectuur/advies-bij-aankoop/">Advies bij aankoop</a>
             <a href="/architectuur/werkwijze/">Werkwijze</a>
             <a href="/#offerte">Offerte aanvragen</a>
           </nav>

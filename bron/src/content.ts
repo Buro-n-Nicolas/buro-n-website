@@ -17,6 +17,7 @@ export type Route =
   | '/architectuur/'
   | '/architectuur/werkwijze/'
   | '/architectuur/kleine-verbouwingen/'
+  | '/architectuur/advies-bij-aankoop/'
   | '/architectuur/projecten/verbouwing-woonhuis/'
   | '/architectuur/projecten/dakuitbouw-rijwoning/'
   | '/architectuur/projecten/regularisatie-woning/'
@@ -295,7 +296,7 @@ export const FAQ = [
 ];
 
 export const OFFERTE = {
-  services: ['Architectuur', 'EPB', 'Ventilatie', 'EPB en ventilatie', 'Stabiliteit en veiligheid'],
+  services: ['Architectuur', 'EPB', 'Ventilatie', 'EPB en ventilatie', 'Stabiliteit en veiligheid', 'Advies bij aankoop'],
   kinds: ['Nieuwbouw', 'Renovatie', 'Regularisatie'],
   uses: ['Woning', 'Bedrijfsgebouw'],
   facts: [
@@ -904,5 +905,32 @@ export const KLEIN = {
     {q: 'Wat kost een architect per uur bij Buro-N?', a: 'We werken met een vast uurtarief. Na de kennismaking krijgt u een inschatting van het aantal uren voor uw project.'},
     {q: 'Moet er bij mijn verbouwing een EPB-verslag komen?', a: 'Dat hangt af van de werken. We bekijken het meteen mee, en als het nodig is maken we het zelf op.'},
     {q: 'Hoe lang duurt een vergunningsaanvraag?', a: 'Dat hangt af van de procedure en de gemeente. We dienen het dossier zo snel mogelijk in en houden u op de hoogte.'},
+  ],
+};
+
+// Pagina advies bij aankoop: samen een woning bekijken vóór een bod of compromis.
+// Renovatieplicht volgens vlaanderen.be (versoepeling goedgekeurd 12/12/2025): label E of F -> binnen 6 jaar minstens label D.
+export const AANKOOP = {
+  checks: [
+    {title: 'Mogelijkheden', text: 'Kan de indeling anders, kan er een aanbouw of dakuitbouw bij, is er ruimte voor een extra slaapkamer of een praktijk aan huis?'},
+    {title: 'Wat mag er', text: 'We bekijken de bestemming en de voorschriften die gelden voor het perceel, zodat u weet hoe ver u kan gaan met verbouwen.'},
+    {title: 'Vergunde toestand', text: 'Is alles wat er staat vergund, zoals een veranda, garage of tuinhuis? Onvergunde werken kunnen later voor problemen zorgen.'},
+    {title: 'Energie en renovatieplicht', text: 'We lezen het EPC mee en bekijken welke werken nodig zijn om het vereiste label te halen.'},
+    {title: 'Zichtbare aandachtspunten', text: 'Vocht, scheuren, dak, ramen en technieken: we wijzen u op wat we zien en wat verder onderzoek vraagt.'},
+    {title: 'Een eerste grootteorde', text: 'Een ruwe inschatting van wat de verbouwing ongeveer vraagt, zodat u uw bod en uw budget beter kan afwegen.'},
+  ],
+  duty: 'Koopt u een woning of appartement met EPC-label E of F, dan moet u het binnen 6 jaar na de aankoop renoveren tot minstens label D. Dat bewijst u met een nieuw EPC.',
+  steps: [
+    {title: 'Stuur het zoekertje door', text: 'Een link naar het pand en wat u ermee wil doen volstaat.'},
+    {title: 'Bezoek ter plaatse', text: 'We gaan samen kijken, op het moment dat u met de makelaar of verkoper afspreekt.'},
+    {title: 'Advies', text: 'Ter plaatse bespreken we de mogelijkheden en aandachtspunten. Op vraag zetten we ze daarna kort op papier.'},
+    {title: 'Na de aankoop', text: 'Beslist u te kopen, dan kunnen we verder met ontwerp, vergunning en EPB.'},
+  ],
+  faq: [
+    {q: 'Wanneer schakel ik best een architect in bij een aankoop?', a: 'Vóór u een bod doet of een compromis tekent. Dan kan wat we zien nog meewegen in uw beslissing en in uw prijs.'},
+    {q: 'Is dit hetzelfde als een bouwtechnische keuring?', a: 'Nee. We kijken als architect naar de mogelijkheden en wijzen op wat we zien. Een volledige technische keuring of expertise is een aparte opdracht.'},
+    {q: 'Wat als de woning een EPC-label E of F heeft?', a: 'Dan geldt de renovatieplicht: binnen 6 jaar na de aankoop moet de woning minstens label D halen. We bekijken met u welke werken daarvoor nodig zijn.'},
+    {q: 'Wat kost een advies bij aankoop?', a: 'We rekenen per uur. U krijgt vooraf een inschatting van de tijd voor het bezoek en het advies.'},
+    {q: 'Kan het snel?', a: 'Bij een aankoop telt de tijd vaak. Laat het ons zo vroeg mogelijk weten, dan zoeken we samen een moment.'},
   ],
 };

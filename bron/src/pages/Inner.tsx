@@ -1,5 +1,5 @@
 import {Fragment} from 'react';
-import {ARCHITECTEN, KLEIN, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
+import {AANKOOP, ARCHITECTEN, KLEIN, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
 import {Compare} from '../components/Compare';
 import {openCookieSettings} from '../components/Cookies';
@@ -34,7 +34,7 @@ export function Architectuur() {
         <section className="container grid">
           <h2 id="p-title" style={{gridColumn: '1 / -1'}}>Projecten</h2>
           <p className="muted" style={{gridColumn: '1 / -1', margin: 0}}>
-            Een dakuitbouw, aanbouw of regularisatie? <a className="link" href="/architectuur/kleine-verbouwingen/">Zo pakken we kleine verbouwingen aan</a>.
+            Een dakuitbouw, aanbouw of regularisatie? <a className="link" href="/architectuur/kleine-verbouwingen/">Zo pakken we kleine verbouwingen aan</a>. Een woning op het oog? <a className="link" href="/architectuur/advies-bij-aankoop/">Advies bij aankoop</a>.
           </p>
           <ul className="cards">
             {PROJECTS.map((p) => (
@@ -564,6 +564,83 @@ export function KleineVerbouwingen() {
         </section>
       </section>
       <Close title="Een klein project in gedachten? Vraag een inschatting." />
+    </>
+  );
+}
+
+export function AdviesAankoop() {
+  return (
+    <>
+      <PageHead
+        crumb={{href: '/architectuur/', label: 'Architectuur'}}
+        title="Advies bij de aankoop van een woning."
+        lead="Twijfelt u over een huis of appartement? We gaan samen ter plaatse kijken, vóór u een bod doet of tekent. Zo weet u wat er kan, wat het ongeveer vraagt en waar u op moet letten."
+      />
+      <section className="section" aria-labelledby="a-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="a-title">Wat we samen bekijken</h2>
+          </header>
+          <ul className="tips">
+            {AANKOOP.checks.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </section>
+      <section className="section--s" aria-labelledby="rp-title">
+        <section className="container grid">
+          <aside className="note" style={{gridColumn: '1 / span 8'}}>
+            <h2 id="rp-title">Renovatieplicht bij aankoop</h2>
+            <p>{AANKOOP.duty}</p>
+            <p className="muted">
+              Meer uitleg op{' '}
+              <a className="link" href="https://www.vlaanderen.be/een-woning-kopen/renovatieverplichting-voor-residentiele-gebouwen" rel="noopener">
+                vlaanderen.be
+              </a>
+              .
+            </p>
+          </aside>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="ast-title">
+        <section className="container grid">
+          <header className="rows-head">
+            <h2 id="ast-title">Zo verloopt het</h2>
+          </header>
+          <ol className="rows" style={{listStyle: 'none'}}>
+            {AANKOOP.steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
+      <section className="section" aria-labelledby="av-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="av-title">Vragen over advies bij aankoop</h2>
+          </header>
+          <section className="faq">
+            <section aria-label="Vragen over advies bij aankoop">
+              <section>
+                {AANKOOP.faq.map((it) => (
+                  <details key={it.q}>
+                    <summary>{it.q}</summary>
+                    <p>{it.a}</p>
+                  </details>
+                ))}
+              </section>
+            </section>
+          </section>
+        </section>
+      </section>
+      <Close title="Een woning op het oog? Laat ons mee gaan kijken." />
     </>
   );
 }

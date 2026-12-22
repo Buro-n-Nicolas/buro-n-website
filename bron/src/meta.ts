@@ -1,4 +1,4 @@
-import {ARCHITECTEN, EPB_TABLE, FAQ, KLEIN, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
+import {AANKOOP, ARCHITECTEN, EPB_TABLE, FAQ, KLEIN, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
 
 export type Meta = {title: string; description: string; image: string; noindex?: boolean; jsonld: object[]};
 
@@ -30,6 +30,7 @@ export const ROUTES: Route[] = [
   '/architectuur/',
   '/architectuur/werkwijze/',
   '/architectuur/kleine-verbouwingen/',
+  '/architectuur/advies-bij-aankoop/',
   ...PROJECTS.map((p) => p.route),
   '/epb/',
   '/epb/voor-architecten/',
@@ -81,6 +82,17 @@ export function metaFor(route: Route): Meta {
           crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Kleine verbouwingen', '/architectuur/kleine-verbouwingen/']]),
           {'@context': 'https://schema.org', '@type': 'Service', serviceType: 'Architect voor kleine verbouwingen en regularisaties', provider: {'@id': `${SITE.domain}/#bureau`}, areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'}},
           {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: KLEIN.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))},
+        ],
+      };
+    case '/architectuur/advies-bij-aankoop/':
+      return {
+        title: 'Architect advies bij aankoop woning | Buro-N, regio Tielt',
+        description: 'Een woning op het oog? Buro-N gaat mee kijken vóór uw bod: mogelijkheden, vergunde toestand, EPC en renovatieplicht. In de regio Tielt, Roeselare en Kortrijk.',
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [
+          crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Advies bij aankoop', '/architectuur/advies-bij-aankoop/']]),
+          {'@context': 'https://schema.org', '@type': 'Service', serviceType: 'Architect advies bij aankoop van een woning', provider: {'@id': `${SITE.domain}/#bureau`}, areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'}},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: AANKOOP.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))},
         ],
       };
     case '/epb/':

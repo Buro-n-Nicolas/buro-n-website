@@ -479,3 +479,9 @@ details:not([open]) > :not(summary) { display: none; }
 .towns__parts { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 @media (max-width: 60rem) { .towns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 36rem) { .towns { grid-template-columns: minmax(0, 1fr); } }
+
+/* Kader voor een belangrijke regel, zoals de renovatieplicht */
+.note { display: grid; gap: var(--space-sm); padding: var(--space-xl); border-left: 3px solid var(--color-accent-2); border-radius: var(--radius-stock); background-color: var(--color-cotton); background-image: var(--tex-cotton); box-shadow: var(--edge-stock), var(--cast-stock); }
+.note h2 { margin: 0; font-size: var(--text-title); }
+.note p { margin: 0; max-width: 60ch; }
+@media (max-width: 60rem) { .note { grid-column: 1 / -1 !important; padding: var(--space-lg); } }
