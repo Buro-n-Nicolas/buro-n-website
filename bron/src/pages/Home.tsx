@@ -96,7 +96,7 @@ export function Home() {
         <section className="container grid">
           <header className="head--split">
             <h2 id="afspraak-title">Kennismaken bij u thuis</h2>
-            <p className="lead">Kies een moment, dan komen we langs voor een vrijblijvende babbel. Ter plaatse of online kan ook.</p>
+            <p className="lead">Kies een moment, dan komen we langs voor een vrijblijvend gesprek. Ter plaatse of online kan ook.</p>
           </header>
           <Afspraak />
         </section>

@@ -307,7 +307,7 @@ export const OFFERTE = {
 // Bewust geen "zelf architect" als voordeel: voor een collega is dat eerder een risico.
 export const ARCHITECTEN = {
   reasons: [
-    {title: 'Uw ontwerp blijft van u', text: 'Wij rekenen en adviseren. De ontwerpkeuzes en het contact met uw klant blijven bij u.'},
+    {title: 'Uw ontwerp blijft van u', text: 'Wij rekenen en adviseren, u maakt de ontwerpkeuzes.'},
     {title: 'Eén aanspreekpunt', text: 'EPB- en ventilatieverslaggever in één persoon, voor u en voor de bouwheer.'},
     {title: 'Vaste prijs per project', text: 'U en de bouwheer weten vooraf wat het kost, ook als we tijdens het ontwerp een keer extra rekenen.'},
   ],
