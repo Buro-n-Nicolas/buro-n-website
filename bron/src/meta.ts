@@ -1,4 +1,4 @@
-import {AANKOOP, ARCHITECTEN, EPB_TABLE, FAQ, KLEIN, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
+import {AANKOOP, ARCHITECTEN, EPB_TABLE, EXPERTISE, FAQ, KLEIN, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
 
 export type Meta = {title: string; description: string; image: string; noindex?: boolean; jsonld: object[]};
 
@@ -27,15 +27,18 @@ const crumbs = (items: [string, string][]) => ({
 
 export const ROUTES: Route[] = [
   '/',
-  '/architectuur/',
-  '/architectuur/werkwijze/',
-  '/architectuur/kleine-verbouwingen/',
-  '/architectuur/advies-bij-aankoop/',
+  '/projecten/',
+  '/expertise/nieuwbouw/',
+  '/expertise/ingrijpende-renovatie/',
+  '/over/',
+  '/werkwijze/',
+  '/expertise/renovatie-en-regularisatie/',
+  '/expertise/advies-bij-aankoop/',
   ...PROJECTS.map((p) => p.route),
   '/epb/',
   '/epb/voor-architecten/',
   '/werkgebied/',
-  '/afspraak/',
+  '/contact/',
   '/faq/',
   '/klantenzone/',
   '/privacy/',
@@ -49,7 +52,7 @@ export function metaFor(route: Route): Meta {
       title: `${p.title} in ${p.place} | Buro-N${`${p.title} in ${p.place}`.length > 40 ? '' : ' architect'}`,
       description: `${p.title} in ${p.place}. ${p.intro[0]}`.slice(0, 158),
       image: p.cover.src,
-      jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], [p.title, p.route]])],
+      jsonld: [crumbs([['Home', '/'], ['Projecten', '/projecten/'], [p.title, p.route]])],
     };
   }
   switch (route) {
@@ -60,41 +63,62 @@ export function metaFor(route: Route): Meta {
         image: '/img/project-2-foto-1.jpg',
         jsonld: [ORG],
       };
-    case '/architectuur/':
+    case '/projecten/':
       return {
-        title: 'Architect renovatie en nieuwbouw | Buro-N, Oostrozebeke',
+        title: 'Projecten | Buro-N, architect renovatie en nieuwbouw',
         description: 'Buro-N ontwerpt renovaties, verbouwingen, dakuitbouwen en nieuwbouw in West-Vlaanderen, met EPB vanaf de eerste schets. Bekijk de projecten.',
         image: '/img/project-1-hero.jpg',
-        jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/']])],
+        jsonld: [crumbs([['Home', '/'], ['Projecten', '/projecten/']])],
       };
-    case '/architectuur/werkwijze/':
+    case '/werkwijze/':
       return {
         title: 'Werkwijze architect: van schets tot oplevering | Buro-N',
         description: 'Zo verloopt een bouw- of verbouwproject met Buro-N: kennismaking, ontwerp, omgevingsvergunning, uitvoeringsdossier, werfopvolging en EPB-aangifte.',
         image: '/img/project-2-foto-1.jpg',
-        jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Werkwijze', '/architectuur/werkwijze/']])],
+        jsonld: [crumbs([['Home', '/'], ['Werkwijze', '/werkwijze/']])],
       };
-    case '/architectuur/kleine-verbouwingen/':
+    case '/expertise/renovatie-en-regularisatie/':
       return {
-        title: 'Architect kleine verbouwing, dakuitbouw en regularisatie | Buro-N',
+        title: 'Architect renovatie, dakuitbouw en regularisatie | Buro-N',
         description: 'Architect voor kleine verbouwingen, dakuitbouw, aanbouw en regularisatie in de regio Tielt, Roeselare en Kortrijk. Per uur, niet per percentage. EPB inbegrepen.',
         image: '/img/project-2-foto-1.jpg',
         jsonld: [
-          crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Kleine verbouwingen', '/architectuur/kleine-verbouwingen/']]),
+          crumbs([['Home', '/'], ['Renovatie en regularisatie', '/expertise/renovatie-en-regularisatie/']]),
           {'@context': 'https://schema.org', '@type': 'Service', serviceType: 'Architect voor kleine verbouwingen en regularisaties', provider: {'@id': `${SITE.domain}/#bureau`}, areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'}},
           {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: KLEIN.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))},
         ],
       };
-    case '/architectuur/advies-bij-aankoop/':
+    case '/expertise/advies-bij-aankoop/':
       return {
         title: 'Architect advies bij aankoop woning | Buro-N, regio Tielt',
         description: 'Een woning op het oog? Buro-N gaat mee kijken vóór uw bod: mogelijkheden, vergunde toestand, EPC en renovatieplicht. In de regio Tielt, Roeselare en Kortrijk.',
         image: '/img/project-2-foto-1.jpg',
         jsonld: [
-          crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], ['Advies bij aankoop', '/architectuur/advies-bij-aankoop/']]),
+          crumbs([['Home', '/'], ['Renovatie en regularisatie', '/expertise/renovatie-en-regularisatie/'], ['Advies bij aankoop', '/expertise/advies-bij-aankoop/']]),
           {'@context': 'https://schema.org', '@type': 'Service', serviceType: 'Architect advies bij aankoop van een woning', provider: {'@id': `${SITE.domain}/#bureau`}, areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'}},
           {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: AANKOOP.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))},
         ],
+      };
+    case '/expertise/nieuwbouw/':
+      return {
+        title: 'Architect nieuwbouw woning en bedrijfsgebouw | Buro-N',
+        description: 'Nieuwbouw van woningen en bedrijfsgebouwen in de regio Tielt, Roeselare en Kortrijk. Ontwerp, vergunning en EPB (E30, S28) van bij de eerste schets.',
+        image: '/img/project-1-hero.jpg',
+        jsonld: [crumbs([['Home', '/'], ['Nieuwbouw', '/expertise/nieuwbouw/']]), {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: EXPERTISE.nieuwbouw.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))}],
+      };
+    case '/expertise/ingrijpende-renovatie/':
+      return {
+        title: 'Ingrijpende energetische renovatie (IER) | Buro-N, architect en EPB',
+        description: 'Ingrijpende energetische renovatie: 75% van de buitenschil isoleren en de verwarming vervangen, maximaal E60. Architect en EPB-verslaggever in één.',
+        image: '/img/project-1-hero.jpg',
+        jsonld: [crumbs([['Home', '/'], ['Ingrijpende renovatie', '/expertise/ingrijpende-renovatie/']]), {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: EXPERTISE.ier.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))}],
+      };
+    case '/over/':
+      return {
+        title: 'Over Buro-N | Nicolas Guilbert, architect en EPB-verslaggever',
+        description: 'Buro-N is het bureau van Nicolas Guilbert, architect en erkend EPB-verslaggever (EP22873) in Oostrozebeke. Ontwerp en energieprestatie aan één tafel.',
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [crumbs([['Home', '/'], ['Over Buro-N', '/over/']]), ORG],
       };
     case '/epb/':
       return {
@@ -125,12 +149,12 @@ export function metaFor(route: Route): Meta {
           },
         ],
       };
-    case '/afspraak/':
+    case '/contact/':
       return {
-        title: 'Afspraak maken | Buro-N, architect en EPB-verslaggever',
-        description: 'Kies een moment voor een vrijblijvend gesprek bij u thuis of online, met Buro-N, architect en erkend EPB-verslaggever in Oostrozebeke.',
+        title: 'Contact | Buro-N, architect en EPB-verslaggever in Oostrozebeke',
+        description: 'Vraag een offerte aan of plan een vrijblijvend gesprek met Buro-N, architect en erkend EPB-verslaggever. Markt 11, 8780 Oostrozebeke.',
         image: '/img/project-2-foto-1.jpg',
-        jsonld: [crumbs([['Home', '/'], ['Afspraak', '/afspraak/']])],
+        jsonld: [crumbs([['Home', '/'], ['Contact', '/contact/']])],
       };
     case '/werkgebied/':
       return {

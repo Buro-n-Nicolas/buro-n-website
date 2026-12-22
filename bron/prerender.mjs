@@ -59,6 +59,22 @@ for (const route of ROUTES) {
   if (!m.noindex && route !== '/404') sitemap.push(`  <url><loc>${url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`);
   console.log('ok', route);
 }
+// Oude adressen sturen door naar de nieuwe pagina's.
+const MOVED = {
+  '/architectuur/': '/projecten/',
+  '/architectuur/werkwijze/': '/werkwijze/',
+  '/architectuur/kleine-verbouwingen/': '/expertise/renovatie-en-regularisatie/',
+  '/architectuur/advies-bij-aankoop/': '/expertise/advies-bij-aankoop/',
+  '/architectuur/projecten/verbouwing-woonhuis/': '/projecten/verbouwing-woonhuis/',
+  '/architectuur/projecten/dakuitbouw-rijwoning/': '/projecten/dakuitbouw-rijwoning/',
+  '/architectuur/projecten/regularisatie-woning/': '/projecten/regularisatie-woning/',
+  '/afspraak/': '/contact/',
+};
+for (const [from, to] of Object.entries(MOVED)) {
+  const out = path.join(dist, from, 'index.html');
+  fs.mkdirSync(path.dirname(out), {recursive: true});
+  fs.writeFileSync(out, `<!doctype html><html lang="nl-BE"><head><meta charset="utf-8"><title>Verhuisd</title><meta name="robots" content="noindex"><link rel="canonical" href="${DOMAIN}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p>Deze pagina is verhuisd naar <a href="${to}">${DOMAIN}${to}</a>.</p></body></html>\n`);
+}
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /klantenzone/\nDisallow: /bron/\n\nSitemap: ${DOMAIN}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'CNAME'), 'www.buro-n.be');

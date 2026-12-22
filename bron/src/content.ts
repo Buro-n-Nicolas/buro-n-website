@@ -15,24 +15,27 @@ export const SITE = {
 
 export type Route =
   | '/'
-  | '/architectuur/'
-  | '/architectuur/werkwijze/'
-  | '/architectuur/kleine-verbouwingen/'
-  | '/architectuur/advies-bij-aankoop/'
-  | '/architectuur/projecten/verbouwing-woonhuis/'
-  | '/architectuur/projecten/dakuitbouw-rijwoning/'
-  | '/architectuur/projecten/regularisatie-woning/'
+  | '/projecten/'
+  | '/expertise/nieuwbouw/'
+  | '/expertise/ingrijpende-renovatie/'
+  | '/over/'
+  | '/werkwijze/'
+  | '/expertise/renovatie-en-regularisatie/'
+  | '/expertise/advies-bij-aankoop/'
+  | '/projecten/verbouwing-woonhuis/'
+  | '/projecten/dakuitbouw-rijwoning/'
+  | '/projecten/regularisatie-woning/'
   | '/epb/'
   | '/epb/voor-architecten/'
   | '/werkgebied/'
-  | '/afspraak/'
+  | '/contact/'
   | '/faq/'
   | '/klantenzone/'
   | '/privacy/'
   | '/404';
 
 export const NAV: {label: string; href: string; match: string}[] = [
-  {label: 'Architectuur', href: '/architectuur/', match: '/architectuur/'},
+  {label: 'Architectuur', href: '/projecten/', match: '/projecten/'},
   {label: 'EPB', href: '/epb/', match: '/epb/'},
   {label: 'Vragen', href: '/faq/', match: '/faq/'},
   {label: 'Klantenzone', href: '/klantenzone/', match: '/klantenzone/'},
@@ -53,6 +56,7 @@ export type Photo = {src: string; alt: string; w: number; h: number; pos?: strin
 
 export type Project = {
   slug: string;
+  expertise: 'nieuwbouw' | 'ier' | 'renovatie';
   route: Route;
   title: string;
   short: string;
@@ -71,7 +75,8 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: 'verbouwing-woonhuis',
-    route: '/architectuur/projecten/verbouwing-woonhuis/',
+    route: '/projecten/verbouwing-woonhuis/',
+    expertise: 'renovatie',
     title: 'Verbouwing woonhuis',
     short: 'Een open leefhuis rond tuin en zwembad',
     place: 'Aalter',
@@ -109,7 +114,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'dakuitbouw-rijwoning',
-    route: '/architectuur/projecten/dakuitbouw-rijwoning/',
+    route: '/projecten/dakuitbouw-rijwoning/',
+    expertise: 'renovatie',
     title: 'Dakuitbouw rijwoning',
     short: 'Van zolder naar volwaardige verdieping',
     place: 'Kortrijk',
@@ -155,7 +161,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'regularisatie-woning',
-    route: '/architectuur/projecten/regularisatie-woning/',
+    route: '/projecten/regularisatie-woning/',
+    expertise: 'renovatie',
     title: 'Regularisatie en nieuwe inrichting woning',
     short: 'Garage wordt wasberging, keuken opent naar de eetruimte',
     place: 'Oostrozebeke',
@@ -191,7 +198,7 @@ export const SERVICES = [
   {
     title: 'Architectuur',
     text: 'Nieuwbouw en renovatie van woningen en bedrijfsgebouwen. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost.',
-    href: '/architectuur/',
+    href: '/projecten/',
     link: 'Bekijk de architectuur',
   },
   {
@@ -209,7 +216,7 @@ export const SERVICES = [
   {
     title: 'Stabiliteit en veiligheid',
     text: 'Op vraag schakelen we onze vaste partners in voor stabiliteitsstudie en veiligheidscoördinatie. Zo blijft alles bij één aanspreekpunt.',
-    href: '/architectuur/werkwijze/',
+    href: '/werkwijze/',
     link: 'Onze werkwijze',
   },
 ];
@@ -934,5 +941,60 @@ export const AANKOOP = {
     {q: 'Wat als de woning een EPC-label E of F heeft?', a: 'Dan geldt de renovatieplicht: binnen 6 jaar na de aankoop moet de woning minstens label D halen. We bekijken met u welke werken daarvoor nodig zijn.'},
     {q: 'Wat kost een advies bij aankoop?', a: 'We rekenen per uur. U krijgt vooraf een inschatting van de tijd voor het bezoek en het advies.'},
     {q: 'Kan het snel?', a: 'Bij een aankoop telt de tijd vaak. Laat het ons zo vroeg mogelijk weten, dan zoeken we samen een moment.'},
+  ],
+};
+
+// Expertise-pagina's. Eisen uit EPB_TABLE (aanvraag vanaf 2025).
+export const EXPERTISE = {
+  nieuwbouw: {
+    lead: 'Een nieuwe woning of een bedrijfsgebouw, van eerste schets tot oplevering. Ontwerp en EPB lopen van bij de start samen.',
+    facts: [
+      {k: 'E30', v: 'Maximaal E-peil, woning'},
+      {k: 'S28', v: 'Maximaal S-peil'},
+      {k: '15 kWh/m²', v: 'Zonne-energie per jaar'},
+      {k: 'Geen gas', v: 'Geen aardgasaansluiting'},
+    ],
+    tasks: [
+      {title: 'Ontwerp', text: 'Indeling, volume en lichtinval, met een eerste EPB-berekening al op schets.'},
+      {title: 'Omgevingsvergunning', text: 'Het dossier, samen met de voorafberekening en het ventilatievoorontwerp.'},
+      {title: 'Uitvoering', text: 'Detailplannen, offertes vergelijken en werfopvolging. Stabiliteit en veiligheid via vaste partners.'},
+      {title: 'Oplevering', text: 'Luchtdichtheidstest, ventilatieprestatieverslag, EPB-aangifte en EPC Bouw.'},
+    ],
+    faq: [
+      {q: 'Welke EPB-eisen gelden voor een nieuwe woning?', a: 'Voor een aanvraag vanaf 2025: maximaal E30 en S28, minstens 15 kWh/m² per jaar zonne-energie en geen aardgasaansluiting. De eisen hangen af van het aanvraagjaar; we checken ze voor uw dossier.'},
+      {q: 'Ontwerpt Buro-N ook bedrijfsgebouwen?', a: 'Ja, nieuwbouw en renovatie van woningen en bedrijfsgebouwen. Voor bedrijfsgebouwen gelden andere EPB-eisen; die bekijken we per project.'},
+      {q: 'Hoe wordt de prijs bepaald?', a: 'Grotere projecten krijgen een offerte op maat. De EPB- en ventilatieverslaggeving zit daar in dezelfde beweging bij.'},
+    ],
+  },
+  ier: {
+    lead: 'Een grondige renovatie waarbij een bestaand gebouw energetisch bijna als nieuw wordt. Minstens 75% van de buitenschil wordt (na)geïsoleerd en de verwarming volledig vervangen.',
+    facts: [
+      {k: 'E60', v: 'Maximaal E-peil, woning'},
+      {k: '75%', v: 'Van de buitenschil geïsoleerd'},
+      {k: 'Nieuwe verwarming', v: 'Rendement min. 130%'},
+      {k: '20 kWh/m²', v: 'Hernieuwbare energie per jaar'},
+    ],
+    tasks: [
+      {title: 'Bestaande toestand', text: 'We meten op en bekijken wat er is: muren, dak, vloer, ramen en technieken.'},
+      {title: 'Renovatieplan', text: 'Welke ingrepen het meest opleveren, en of uw renovatie ingrijpend is of niet.'},
+      {title: 'Ontwerp en vergunning', text: 'Nieuwe indeling, gevel en isolatie, met de EPB-berekening erbij.'},
+      {title: 'Uitvoering en aangifte', text: 'Opvolging op de werf, ventilatieprestatieverslag en EPB-aangifte.'},
+    ],
+    faq: [
+      {q: 'Wanneer is mijn renovatie ingrijpend?', a: 'Wanneer minstens 75% van de buitenschil (na)geïsoleerd wordt én de verwarmingsinstallatie volledig vervangen wordt. Bron: EPB-pedia, Vlaamse overheid.'},
+      {q: 'Welke eisen gelden dan?', a: 'Voor een woning met een aanvraag vanaf 2025: maximaal E60, minimale U-waarden en ventilatie, minstens 20 kWh/m² per jaar hernieuwbare energie en een installatierendement van minstens 130%. Een ketel alleen volstaat dan niet.'},
+      {q: 'Moet ik ingrijpend renoveren na een aankoop?', a: 'Bij een woning met EPC-label E of F geldt de renovatieplicht: binnen 6 jaar minstens label D. Dat is niet hetzelfde als een ingrijpende energetische renovatie, maar beide kunnen samen gaan.'},
+    ],
+  },
+};
+
+// Over Buro-N: enkel feiten die Nicolas zelf gaf.
+export const OVER = {
+  lead: 'Buro-N is het bureau van Nicolas Guilbert, architect en erkend EPB-verslaggever in Oostrozebeke. Ontwerp en energieprestatie komen hier samen aan één tafel.',
+  points: [
+    {title: 'Architect en verslaggever', text: 'Eén persoon voor het ontwerp, de EPB en de ventilatie. Zo blijft het concept overeind en het budget ook.'},
+    {title: 'Nieuwbouw en renovatie', text: 'Woningen en bedrijfsgebouwen, van een kleine verbouwing tot een nieuw huis.'},
+    {title: 'Vaste partners', text: 'Stabiliteit en veiligheidscoördinatie regelen we op vraag, zodat u één aanspreekpunt houdt.'},
+    {title: 'Eerlijke prijs', text: 'Een vaste prijs per EPB-dossier. Kleine architectuurprojecten per uur, grotere op offerte.'},
   ],
 };

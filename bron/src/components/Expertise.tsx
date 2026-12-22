@@ -11,36 +11,36 @@ const ITEMS: Item[] = [
     id: 'nieuwbouw',
     title: 'Nieuwbouw',
     text: 'Een nieuwe woning of een bedrijfsgebouw, van eerste schets tot oplevering. De EPB-eisen bewaken we van bij het ontwerp: voor een woning maximaal E30 en S28.',
-    links: [{label: 'Architectuur', href: '/architectuur/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}],
+    links: [{label: 'Meer over nieuwbouw', href: '/expertise/nieuwbouw/'}, {label: 'Werkwijze', href: '/werkwijze/'}],
   },
   {
     id: 'ingrijpende-renovatie',
     title: 'Ingrijpende renovatie',
     text: 'Een grondige renovatie waarbij minstens 75% van de buitenschil (na)geïsoleerd wordt en de verwarming volledig vervangen. Voor een woning geldt dan maximaal E60.',
-    links: [{label: 'Wat de EPB-regels betekenen', href: '/epb/'}, {label: 'Architectuur', href: '/architectuur/'}],
+    links: [{label: 'Meer over ingrijpende renovatie', href: '/expertise/ingrijpende-renovatie/'}, {label: 'EPB uitgelegd', href: '/epb/'}],
     img: {src: A.slides[0].after, alt: A.slides[0].afterAlt, w: A.slides[0].w, h: A.slides[0].h, plan: true},
   },
   {
     id: 'renovatie-en-regularisatie',
     title: 'Renovatie en regularisatie',
     text: 'Dakuitbouw, aanbouw, een nieuwe indeling of werken die nog vergund moeten worden. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost.',
-    links: [{label: 'Kleine verbouwingen en regularisaties', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}],
+    links: [{label: 'Meer over renovatie en regularisatie', href: '/expertise/renovatie-en-regularisatie/'}, {label: 'Advies bij aankoop', href: '/expertise/advies-bij-aankoop/'}],
     img: {src: K.photos[0].src, alt: K.photos[0].alt, w: K.photos[0].w, h: K.photos[0].h},
   },
   {
     id: 'epb-en-ventilatie',
     title: 'EPB en ventilatie',
     text: `Startverklaring, ventilatievoorontwerp, opvolging en EPB-aangifte, door erkend verslaggever ${SITE.ep}. Vaste prijs per dossier, ook voor architecten.`,
-    links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}],
+    links: [{label: 'Meer over EPB en ventilatie', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}],
   },
 ];
 
 // Ids die het menu gebruikt: /#nieuwbouw opent meteen dat onderdeel.
 export const EXPERTISE_LINKS = [
-  {label: 'Nieuwbouw', href: '/#nieuwbouw'},
-  {label: 'Ingrijpende renovatie', href: '/#ingrijpende-renovatie'},
-  {label: 'Renovatie en regularisatie', href: '/#renovatie-en-regularisatie'},
-  {label: 'EPB en ventilatie', href: '/#epb-en-ventilatie'},
+  {label: 'Alle projecten', href: '/projecten/'},
+  {label: 'Nieuwbouw', href: '/expertise/nieuwbouw/'},
+  {label: 'Ingrijpende renovatie', href: '/expertise/ingrijpende-renovatie/'},
+  {label: 'Renovatie en regularisatie', href: '/expertise/renovatie-en-regularisatie/'},
 ];
 
 export function Expertise() {
@@ -58,7 +58,7 @@ export function Expertise() {
     return () => window.removeEventListener('hashchange', open);
   }, []);
   return (
-    <section className="section" aria-labelledby="expertise-title">
+    <section id="expertise" className="section" aria-labelledby="expertise-title">
       <section className="container grid">
         <header className="xp__head">
           <h2 id="expertise-title">Expertise</h2>

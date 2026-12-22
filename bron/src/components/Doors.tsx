@@ -131,7 +131,7 @@ export function Doors() {
         <section className="door__text">
           <h2 className="door__title">Ik bouw of verbouw</h2>
           <span className="door__line">Samen zoeken we naar licht, ruimte en een plan dat bij u past. Voor nieuwbouw en renovatie, van woningen en bedrijven.</span>
-          <a className="door__go" href="/architectuur/">Naar architectuur</a>
+          <a className="door__go" href="#expertise">Bekijk onze expertise</a>
         </section>
         <span className="door__img" aria-hidden="true">
           <img src={p1.cover.src} alt="" width={p1.cover.w} height={p1.cover.h} fetchPriority="high" decoding="async" />

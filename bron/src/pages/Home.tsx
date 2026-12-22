@@ -1,16 +1,9 @@
-import {PROJECTS, SITE} from '../content';
+import {PROJECTS} from '../content';
 import {Doors} from '../components/Doors';
-import {Offerte} from '../components/Offerte';
+import {Close} from '../components/Chrome';
 import {Expertise} from '../components/Expertise';
-import {KeyFacts} from '../components/KeyFacts';
 
-// Startpagina: weinig tekst. De uitleg staat op de deelpagina's.
-const FACTS = [
-  {k: SITE.ep, v: 'Erkend EPB-verslaggever'},
-  {k: 'Vaste prijs', v: 'Per EPB-dossier'},
-  {k: 'Per uur', v: 'Voor kleine verbouwingen'},
-  {k: '± 30 km', v: 'Rond Oostrozebeke'},
-];
+// Startpagina: deuren, projecten, expertise, afsluiter. Formulier staat op Contact.
 
 export function Home() {
   return (
@@ -24,8 +17,6 @@ export function Home() {
           <Doors />
         </section>
       </section>
-
-      <KeyFacts items={FACTS} />
 
       <section id="projecten" className="section" aria-labelledby="projecten-title">
         <section className="container grid">
@@ -59,17 +50,7 @@ export function Home() {
 
       <Expertise />
 
-      <section id="offerte" className="section" aria-labelledby="offerte-title">
-        <section className="container grid">
-          <header className="head--split" style={{marginBottom: 'var(--space-2xl)'}}>
-            <h2 id="offerte-title">Offerte aanvragen</h2>
-            <p className="lead">
-              Liever eerst kennismaken? <a className="link" href="/afspraak/">Kies een moment</a>.
-            </p>
-          </header>
-          <Offerte />
-        </section>
-      </section>
+      <Close />
     </>
   );
 }

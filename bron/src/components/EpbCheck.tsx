@@ -34,7 +34,7 @@ export function EpbCheck() {
           ))}
         </dl>
         <footer>
-          <a className="btn" href="/#offerte">Laat uw project nakijken</a>
+          <a className="btn" href="/contact/#offerte">Laat uw project nakijken</a>
         </footer>
       </article>
     </section>

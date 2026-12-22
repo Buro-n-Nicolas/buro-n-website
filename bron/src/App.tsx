@@ -8,7 +8,7 @@ import {Nav, Footer} from './components/Chrome';
 import {Cookies} from './components/Cookies';
 import {getConfig} from './components/config';
 import {Home} from './pages/Home';
-import {Architectuur, AdviesAankoop, AfspraakPage, Epb, Faq, KleineVerbouwingen, VoorArchitecten, Werkgebied, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
+import {Architectuur, AdviesAankoop, Contact, Epb, ExpertisePage, Over, Faq, KleineVerbouwingen, VoorArchitecten, Werkgebied, Klantenzone, NotFound, Privacy, ProjectPage, Werkwijze} from './pages/Inner';
 
 function Page({route}: {route: Route}) {
   const [kz, setKz] = useState('');
@@ -18,13 +18,13 @@ function Page({route}: {route: Route}) {
   switch (route) {
     case '/':
       return <Home />;
-    case '/architectuur/':
+    case '/projecten/':
       return <Architectuur />;
-    case '/architectuur/werkwijze/':
+    case '/werkwijze/':
       return <Werkwijze />;
-    case '/architectuur/kleine-verbouwingen/':
+    case '/expertise/renovatie-en-regularisatie/':
       return <KleineVerbouwingen />;
-    case '/architectuur/advies-bij-aankoop/':
+    case '/expertise/advies-bij-aankoop/':
       return <AdviesAankoop />;
     case '/epb/':
       return <Epb />;
@@ -32,8 +32,14 @@ function Page({route}: {route: Route}) {
       return <VoorArchitecten />;
     case '/werkgebied/':
       return <Werkgebied />;
-    case '/afspraak/':
-      return <AfspraakPage />;
+    case '/contact/':
+      return <Contact />;
+    case '/over/':
+      return <Over />;
+    case '/expertise/nieuwbouw/':
+      return <ExpertisePage kind="nieuwbouw" />;
+    case '/expertise/ingrijpende-renovatie/':
+      return <ExpertisePage kind="ier" />;
     case '/faq/':
       return <Faq />;
     case '/klantenzone/':

@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.buro-n.be/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/architectuur/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/architectuur/werkwijze/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/architectuur/kleine-verbouwingen/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/architectuur/advies-bij-aankoop/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/architectuur/projecten/verbouwing-woonhuis/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/architectuur/projecten/dakuitbouw-rijwoning/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/architectuur/projecten/regularisatie-woning/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/projecten/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/expertise/nieuwbouw/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/expertise/ingrijpende-renovatie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/over/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/werkwijze/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/expertise/renovatie-en-regularisatie/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/expertise/advies-bij-aankoop/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/projecten/verbouwing-woonhuis/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/projecten/dakuitbouw-rijwoning/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/projecten/regularisatie-woning/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.buro-n.be/epb/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.buro-n.be/epb/voor-architecten/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.buro-n.be/werkgebied/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.buro-n.be/afspraak/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.buro-n.be/contact/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.buro-n.be/faq/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.buro-n.be/privacy/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

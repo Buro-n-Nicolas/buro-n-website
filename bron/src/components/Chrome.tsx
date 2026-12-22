@@ -4,22 +4,36 @@ import {EXPERTISE_LINKS} from './Expertise';
 import {Logo} from './Logo';
 import {openCookieSettings} from './Cookies';
 
-// Het menu: gegroepeerd, achter één knop, op elk scherm.
-const MENU: {title: string; links: {label: string; href: string}[]}[] = [
-  {title: 'Expertise', links: EXPERTISE_LINKS},
-  {title: 'Architectuur', links: [{label: 'Projecten', href: '/architectuur/'}, {label: 'Kleine verbouwingen', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}]},
-  {title: 'EPB en ventilatie', links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}]},
-  {title: 'Buro-N', links: [{label: 'Afspraak maken', href: '/afspraak/'}, {label: 'Veelgestelde vragen', href: '/faq/'}, {label: 'Klantenzone', href: '/klantenzone/'}]},
+// Het menu: vijf onderdelen, zichtbaar in de balk. Expertise klapt open met de soorten werk.
+const MAIN: {label: string; href: string; match: string}[] = [
+  {label: 'EPB en ventilatie', href: '/epb/', match: '/epb/'},
+  {label: 'Werkwijze', href: '/werkwijze/', match: '/werkwijze/'},
+  {label: 'Over Buro-N', href: '/over/', match: '/over/'},
+  {label: 'Contact', href: '/contact/', match: '/contact/'},
 ];
 
 export function Nav({route}: {route: Route}) {
   const [open, setOpen] = useState(false);
+  const [xp, setXp] = useState(false);
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    if (!open && !xp) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setXp(false);
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest('.nav__xp')) setXp(false);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+    window.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('click', onClick);
+    };
+  }, [open, xp]);
+  const inXp = route.startsWith('/expertise/') || route.startsWith('/projecten/');
   return (
     <header className="nav">
       <nav className="container" aria-label="Hoofdmenu">
@@ -27,40 +41,68 @@ export function Nav({route}: {route: Route}) {
           <a className="nav__brand" href="/" aria-label="Buro-N, naar de startpagina">
             <Logo />
           </a>
-          <section className="nav__actions">
-            <a className="btn btn--sm" href="/#offerte">
-              Offerte aanvragen
-            </a>
-            <button
-              type="button"
-              className="btn btn--line btn--sm nav__menu"
-              aria-expanded={open}
-              aria-controls="menu"
-              onClick={() => setOpen((v) => !v)}>
-              {open ? 'Sluiten' : 'Menu'}
-            </button>
-          </section>
-        </section>
-        <section id="menu" className="nav__sheet" data-open={open ? 'true' : 'false'}>
-          {MENU.map((g) => (
-            <section key={g.title} className="nav__group">
-              <h2>{g.title}</h2>
-              <ul>
-                {g.links.map((l) => (
+          <ul className="nav__links">
+            <li className="nav__xp">
+              <button type="button" className={inXp ? 'nav__link is-current' : 'nav__link'} aria-expanded={xp} aria-controls="xp-menu" onClick={() => setXp((v) => !v)}>
+                Expertise
+              </button>
+              <ul id="xp-menu" className="nav__drop" data-open={xp ? 'true' : 'false'}>
+                {EXPERTISE_LINKS.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} aria-current={route === l.href ? 'page' : undefined} onClick={() => setOpen(false)}>
+                    <a href={l.href} aria-current={route === l.href ? 'page' : undefined}>
                       {l.label}
                     </a>
                   </li>
                 ))}
               </ul>
-            </section>
-          ))}
+            </li>
+            {MAIN.map((l) => (
+              <li key={l.href}>
+                <a className="nav__link" href={l.href} aria-current={route.startsWith(l.match) ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <section className="nav__actions">
+            <a className="btn btn--sm" href="/contact/#offerte">
+              Offerte aanvragen
+            </a>
+            <button type="button" className="btn btn--line btn--sm nav__menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((v) => !v)}>
+              {open ? 'Sluiten' : 'Menu'}
+            </button>
+          </section>
+        </section>
+        <section id="menu" className="nav__sheet" data-open={open ? 'true' : 'false'}>
+          <section className="nav__group">
+            <h2>Expertise</h2>
+            <ul>
+              {EXPERTISE_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} aria-current={route === l.href ? 'page' : undefined} onClick={() => setOpen(false)}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="nav__group">
+            <h2>Buro-N</h2>
+            <ul>
+              {MAIN.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} aria-current={route.startsWith(l.match) ? 'page' : undefined} onClick={() => setOpen(false)}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section className="nav__group nav__contact">
             <h2>Contact</h2>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={SITE.phoneHref}>{SITE.phone}</a>
-            <a className="btn" href="/#offerte" onClick={() => setOpen(false)}>
+            <a className="btn" href="/contact/#offerte" onClick={() => setOpen(false)}>
               Offerte aanvragen
             </a>
           </section>
@@ -82,23 +124,26 @@ export function Footer() {
             <a href={SITE.phoneHref}>{SITE.phone}</a>
             <span>{SITE.street}, {SITE.postcode} {SITE.place}</span>
           </address>
-          <nav className="footer__col" aria-label="Architectuur">
-            <h2>Architectuur</h2>
-            <a href="/architectuur/">Projecten</a>
-            <a href="/architectuur/kleine-verbouwingen/">Kleine verbouwingen</a>
-            <a href="/architectuur/advies-bij-aankoop/">Advies bij aankoop</a>
-            <a href="/architectuur/werkwijze/">Werkwijze</a>
-            <a href="/#offerte">Offerte aanvragen</a>
+          <nav className="footer__col" aria-label="Expertise">
+            <h2>Expertise</h2>
+            {EXPERTISE_LINKS.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+            <a href="/expertise/advies-bij-aankoop/">Advies bij aankoop</a>
           </nav>
           <nav className="footer__col" aria-label="EPB">
             <h2>EPB en ventilatie</h2>
             <a href="/epb/">EPB uitgelegd</a>
             <a href="/epb/voor-architecten/">Voor architecten</a>
-            <a href="/faq/">Veelgestelde vragen</a>
             <a href="https://www.vlaanderen.be/epb-pedia" rel="noopener">EPB-pedia</a>
           </nav>
           <nav className="footer__col" aria-label="Over deze site">
-            <h2>Klanten</h2>
+            <h2>Buro-N</h2>
+            <a href="/over/">Over Buro-N</a>
+            <a href="/werkwijze/">Werkwijze</a>
+            <a href="/faq/">Veelgestelde vragen</a>
             <a href="/werkgebied/">Werkgebied</a>
             <a href="/klantenzone/">Klantenzone</a>
             <a href="/privacy/">Privacy en cookies</a>
@@ -123,7 +168,7 @@ export function Close({title = 'Samen bouwen aan uw project?'}: {title?: string}
         <section className="close__text">
           <h2 id="close-title">{title}</h2>
           <section className="close__act">
-            <a className="btn" href="/#offerte">
+            <a className="btn" href="/contact/#offerte">
               Offerte aanvragen
             </a>
             <p className="muted">

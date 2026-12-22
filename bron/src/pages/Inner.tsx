@@ -1,6 +1,7 @@
 import {Afspraak} from '../components/Afspraak';
+import {Offerte} from '../components/Offerte';
 import {Fragment} from 'react';
-import {AANKOOP, ARCHITECTEN, KLEIN, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
+import {AANKOOP, ARCHITECTEN, EXPERTISE, KLEIN, OVER, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
 import {KeyFacts} from '../components/KeyFacts';
 import {Compare} from '../components/Compare';
@@ -40,64 +41,128 @@ function More({text}: {text: string}) {
   );
 }
 
+const EXP_LABEL: Record<Project['expertise'], {label: string; href: string}> = {
+  nieuwbouw: {label: 'Nieuwbouw', href: '/expertise/nieuwbouw/'},
+  ier: {label: 'Ingrijpende renovatie', href: '/expertise/ingrijpende-renovatie/'},
+  renovatie: {label: 'Renovatie en regularisatie', href: '/expertise/renovatie-en-regularisatie/'},
+};
+
+function ProjectCards({list}: {list: Project[]}) {
+  return (
+    <ul className="cards">
+      {list.map((p) => (
+        <li key={p.slug}>
+          <a href={p.route}>
+            <figure data-photo>
+              <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
+            </figure>
+            <span className="kicker">{EXP_LABEL[p.expertise].label}</span>
+            <h3>{p.title}</h3>
+            <p className="muted">
+              {p.place}, {p.year}
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Architectuur() {
   return (
     <>
-      <PageHead
-        title="Huizen om in te leven, ontworpen met oog voor energie en budget."
-        lead="We tekenen nieuwbouw en renovaties van woningen en bedrijfsgebouwen, en luisteren eerst naar hoe u wil wonen of werken. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost. Stabiliteit en veiligheid regelen we op vraag via vaste partners, zodat u één aanspreekpunt houdt."
-      />
-      <section className="section--s" aria-labelledby="p-title">
+      <PageHead title="Projecten." lead="Nieuwbouw, renovaties en regularisaties, van plan tot oplevering." />
+      <section className="section--s" aria-label="Alle projecten">
         <section className="container grid">
-          <h2 id="p-title" style={{gridColumn: '1 / -1'}}>Projecten</h2>
-          <p className="muted" style={{gridColumn: '1 / -1', margin: 0}}>
-            Een dakuitbouw, aanbouw of regularisatie? <a className="link" href="/architectuur/kleine-verbouwingen/">Zo pakken we kleine verbouwingen aan</a>. Een woning op het oog? <a className="link" href="/architectuur/advies-bij-aankoop/">Advies bij aankoop</a>.
-          </p>
-          <ul className="cards">
-            {PROJECTS.map((p) => (
-              <li key={p.slug}>
-                <a href={p.route}>
-                  <figure data-photo>
-                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
-                  </figure>
-                  <h3>{p.title}</h3>
-                  <p className="muted">
-                    {p.place}, {p.year}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ProjectCards list={PROJECTS} />
         </section>
       </section>
-      <section className="section" aria-labelledby="w-title">
+      <Close />
+    </>
+  );
+}
+
+export function ExpertisePage({kind}: {kind: 'nieuwbouw' | 'ier'}) {
+  const d = EXPERTISE[kind];
+  const title = kind === 'nieuwbouw' ? 'Nieuwbouw.' : 'Ingrijpende renovatie.';
+  const list = PROJECTS.filter((p) => p.expertise === kind);
+  return (
+    <>
+      <PageHead crumb={{href: '/#expertise', label: 'Expertise'}} title={title} lead={d.lead} />
+      <KeyFacts items={d.facts} />
+      <section className="section" aria-labelledby="t-title">
         <section className="container grid">
-          <header className="rows-head">
-            <h2 id="w-title">Zeven stappen tot de oplevering</h2>
-            <p className="lead">Ontwerp en energieprestatie lopen van bij de start samen.</p>
-            <a className="link" href="/architectuur/werkwijze/">Lees de volledige werkwijze</a>
+          <header className="head">
+            <h2 id="t-title">Wat we voor u doen</h2>
           </header>
-          <ol className="rows" style={{listStyle: 'none'}}>
-            {STEPS.map((s) => (
-              <li key={s.title}>
-                <h3>{s.title}</h3>
-                <p>{s.text.split('. ')[0]}.</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </section>
-      <section className="section" aria-labelledby="v-title">
-        <section className="container grid">
-          <h2 id="v-title" style={{gridColumn: '1 / -1'}}>Waar we op letten</h2>
-          <ul className="tips">
-            {VALUES.map((v) => (
-              <li key={v.title}>
-                <h3>{v.title}</h3>
-                <More text={v.text} />
+          <ul className="tips tips--four">
+            {d.tasks.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <More text={t.text} />
               </li>
             ))}
           </ul>
+        </section>
+      </section>
+      {list.length > 0 && (
+        <section className="section" aria-labelledby="pr-title">
+          <section className="container grid">
+            <h2 id="pr-title" style={{gridColumn: '1 / -1'}}>
+              Projecten
+            </h2>
+            <ProjectCards list={list} />
+          </section>
+        </section>
+      )}
+      <section className="section" aria-labelledby="ev-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="ev-title">Vragen</h2>
+          </header>
+          <section className="faq">
+            <section aria-label="Vragen">
+              <section>
+                {d.faq.map((it) => (
+                  <details key={it.q}>
+                    <summary>{it.q}</summary>
+                    <p>{it.a}</p>
+                  </details>
+                ))}
+              </section>
+            </section>
+          </section>
+          <p className="muted" style={{gridColumn: '1 / -1', marginTop: 'var(--space-lg)'}}>
+            Alle eisen naast elkaar: <a className="link" href="/epb/">EPB uitgelegd</a>. Hoe we werken: <a className="link" href="/werkwijze/">werkwijze</a>.
+          </p>
+        </section>
+      </section>
+      <Close />
+    </>
+  );
+}
+
+export function Over() {
+  return (
+    <>
+      <PageHead title="Over Buro-N." lead={OVER.lead} />
+      <KeyFacts items={[{k: SITE.ep, v: 'Erkend EPB-verslaggever'}, {k: 'Oostrozebeke', v: 'Markt 11'}, {k: 'Architect', v: 'Nieuwbouw en renovatie'}, {k: '± 30 km', v: 'Werkgebied'}]} />
+      <section className="section" aria-labelledby="o-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="o-title">Waar Buro-N voor staat</h2>
+          </header>
+          <ul className="tips tips--four">
+            {OVER.points.map((t) => (
+              <li key={t.title}>
+                <h3>{t.title}</h3>
+                <More text={t.text} />
+              </li>
+            ))}
+          </ul>
+          <p className="muted" style={{gridColumn: '1 / -1', marginTop: 'var(--space-xl)'}}>
+            Waar we werken: <a className="link" href="/werkgebied/">werkgebied</a>.
+          </p>
         </section>
       </section>
       <Close />
@@ -109,7 +174,6 @@ export function Werkwijze() {
   return (
     <>
       <PageHead
-        crumb={{href: '/architectuur/', label: 'Architectuur'}}
         title="Van eerste gesprek tot oplevering, in zeven stappen."
         lead="Ontwerp en energieprestatie lopen bij Buro-N van bij de start samen. Zo blijft uw concept overeind en uw budget ook."
       />
@@ -158,7 +222,7 @@ export function ProjectPage({p}: {p: Project}) {
       <section className="pagehead">
         <section className="container grid">
           <header className="head">
-            <a className="link crumb" href="/architectuur/">Alle projecten</a>
+            <a className="link crumb" href="/projecten/">Alle projecten</a>
             <h1>{p.title}</h1>
           </header>
           <section className="pfacts">
@@ -444,7 +508,7 @@ export function Werkgebied() {
             <li>
               <h3>Architectuur</h3>
               <p>
-                Ontwerp en begeleiding van nieuwbouw, verbouwing en renovatie. <a className="link" href="/architectuur/">Bekijk de projecten</a>
+                Ontwerp en begeleiding van nieuwbouw, verbouwing en renovatie. <a className="link" href="/projecten/">Bekijk de projecten</a>
               </p>
             </li>
             <li>
@@ -489,12 +553,12 @@ export function Werkgebied() {
 }
 
 export function KleineVerbouwingen() {
-  const refs = [PROJECTS[1], PROJECTS[2]];
+  const refs = PROJECTS.filter((p) => p.expertise === 'renovatie');
   return (
     <>
       <PageHead
-        crumb={{href: '/architectuur/', label: 'Architectuur'}}
-        title="Kleine verbouwingen en regularisaties."
+        crumb={{href: '/#expertise', label: 'Expertise'}}
+        title="Renovatie en regularisatie."
         lead="Een dakuitbouw, een aanbouw, een nieuwe indeling of een regularisatie. Voor kleine projecten rekenen we per uur, niet als percentage van de bouwkost."
       />
       <KeyFacts items={[{k: 'Per uur', v: 'Geen percentage van de bouwkost'}, {k: 'Inschatting', v: 'Vooraf, na de kennismaking'}, {k: 'EPB inbegrepen', v: 'Door dezelfde persoon'}, {k: 'Omgevingsloket', v: 'Dossier volledig opgemaakt'}]} />
@@ -530,22 +594,8 @@ export function KleineVerbouwingen() {
       </section>
       <section className="section" aria-labelledby="r-title">
         <section className="container grid">
-          <h2 id="r-title" style={{gridColumn: '1 / -1'}}>Twee voorbeelden</h2>
-          <ul className="cards">
-            {refs.map((p) => (
-              <li key={p.slug}>
-                <a href={p.route}>
-                  <figure data-photo>
-                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
-                  </figure>
-                  <h3>{p.title}</h3>
-                  <p className="muted">
-                    {p.place}, {p.year}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h2 id="r-title" style={{gridColumn: '1 / -1'}}>Projecten</h2>
+          <ProjectCards list={refs} />
         </section>
       </section>
       <section className="section" aria-labelledby="st-title">
@@ -591,7 +641,7 @@ export function AdviesAankoop() {
   return (
     <>
       <PageHead
-        crumb={{href: '/architectuur/', label: 'Architectuur'}}
+        crumb={{href: '/expertise/renovatie-en-regularisatie/', label: 'Renovatie en regularisatie'}}
         title="Advies bij de aankoop van een woning."
         lead="Twijfelt u over een huis of appartement? We gaan samen kijken, vóór u een bod doet of tekent."
       />
@@ -665,12 +715,46 @@ export function AdviesAankoop() {
   );
 }
 
-export function AfspraakPage() {
+export function Contact() {
   return (
     <>
-      <PageHead title="Kennismaken bij u thuis." lead="Kies een moment, dan komen we langs voor een vrijblijvend gesprek. Ter plaatse of online kan ook." />
-      <section className="section--s" aria-label="Afspraak maken">
+      <PageHead title="Contact." lead="Vraag een offerte aan of kies een moment om kennis te maken, bij u thuis, ter plaatse of online." />
+      <section className="section--s" aria-label="Gegevens">
         <section className="container grid">
+          <ul className="contactcard">
+            <li>
+              <span>E-mail</span>
+              <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
+            <li>
+              <span>Telefoon</span>
+              <a className="link" href={SITE.phoneHref}>{SITE.phone}</a>
+            </li>
+            <li>
+              <span>Adres</span>
+              {SITE.street}, {SITE.postcode} {SITE.place}
+            </li>
+            <li>
+              <span>Erkenning</span>
+              EPB-verslaggever {SITE.ep}
+            </li>
+          </ul>
+        </section>
+      </section>
+      <section id="offerte" className="section" aria-labelledby="offerte-title">
+        <section className="container grid">
+          <header className="head" style={{marginBottom: 'var(--space-2xl)'}}>
+            <h2 id="offerte-title">Offerte aanvragen</h2>
+          </header>
+          <Offerte />
+        </section>
+      </section>
+      <section id="afspraak" className="section" aria-labelledby="afspraak-title">
+        <section className="container grid">
+          <header className="head--split">
+            <h2 id="afspraak-title">Kennismaken</h2>
+            <p className="lead">Kies een moment, dan komen we langs voor een vrijblijvend gesprek. Ter plaatse of online kan ook.</p>
+          </header>
           <Afspraak />
         </section>
       </section>
@@ -835,7 +919,7 @@ export function NotFound() {
           <p className="hero__actions">
             {[
               ['/', 'Home'],
-              ['/architectuur/', 'Architectuur'],
+              ['/projecten/', 'Projecten'],
               ['/epb/', 'EPB'],
               ['/faq/', 'Vragen'],
             ].map(([h, t]) => (
@@ -843,7 +927,7 @@ export function NotFound() {
                 <a className="btn btn--line" href={h}>{t}</a>
               </Fragment>
             ))}
-            <a className="btn" href="/#offerte">Offerte aanvragen</a>
+            <a className="btn" href="/contact/#offerte">Offerte aanvragen</a>
           </p>
         </section>
       </section>
