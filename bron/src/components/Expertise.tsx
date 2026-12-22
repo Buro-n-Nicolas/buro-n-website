@@ -1,36 +1,62 @@
+import {useEffect} from 'react';
 import {PROJECTS, SITE} from '../content';
 
 // Expertise als uitklapbare rijen, naar het voorbeeld van "Eén verhaal, drie lagen":
 // grote titel, één plus, en pas na openklikken een paar zinnen, links en een beeld.
 const A = PROJECTS[0];
 const K = PROJECTS[1];
-type Item = {title: string; text: string; links: {label: string; href: string}[]; img?: {src: string; alt: string; w: number; h: number; plan?: boolean}};
+type Item = {id: string; title: string; text: string; links: {label: string; href: string}[]; img?: {src: string; alt: string; w: number; h: number; plan?: boolean}};
 const ITEMS: Item[] = [
   {
+    id: 'nieuwbouw',
     title: 'Nieuwbouw',
     text: 'Een nieuwe woning of een bedrijfsgebouw, van eerste schets tot oplevering. De EPB-eisen bewaken we van bij het ontwerp: voor een woning maximaal E30 en S28.',
     links: [{label: 'Architectuur', href: '/architectuur/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}],
   },
   {
+    id: 'ingrijpende-renovatie',
     title: 'Ingrijpende renovatie',
     text: 'Een grondige renovatie waarbij minstens 75% van de buitenschil (na)geïsoleerd wordt en de verwarming volledig vervangen. Voor een woning geldt dan maximaal E60.',
     links: [{label: 'Wat de EPB-regels betekenen', href: '/epb/'}, {label: 'Architectuur', href: '/architectuur/'}],
     img: {src: A.slides[0].after, alt: A.slides[0].afterAlt, w: A.slides[0].w, h: A.slides[0].h, plan: true},
   },
   {
+    id: 'renovatie-en-regularisatie',
     title: 'Renovatie en regularisatie',
     text: 'Dakuitbouw, aanbouw, een nieuwe indeling of werken die nog vergund moeten worden. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost.',
     links: [{label: 'Kleine verbouwingen en regularisaties', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}],
     img: {src: K.photos[0].src, alt: K.photos[0].alt, w: K.photos[0].w, h: K.photos[0].h},
   },
   {
+    id: 'epb-en-ventilatie',
     title: 'EPB en ventilatie',
     text: `Startverklaring, ventilatievoorontwerp, opvolging en EPB-aangifte, door erkend verslaggever ${SITE.ep}. Vaste prijs per dossier, ook voor architecten.`,
     links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}],
   },
 ];
 
+// Ids die het menu gebruikt: /#nieuwbouw opent meteen dat onderdeel.
+export const EXPERTISE_LINKS = [
+  {label: 'Nieuwbouw', href: '/#nieuwbouw'},
+  {label: 'Ingrijpende renovatie', href: '/#ingrijpende-renovatie'},
+  {label: 'Renovatie en regularisatie', href: '/#renovatie-en-regularisatie'},
+  {label: 'EPB en ventilatie', href: '/#epb-en-ventilatie'},
+];
+
 export function Expertise() {
+  useEffect(() => {
+    const open = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id ? document.getElementById(id) : null;
+      if (el instanceof HTMLDetailsElement && el.classList.contains('xp__item')) {
+        el.open = true;
+        el.scrollIntoView({block: 'start'});
+      }
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
   return (
     <section className="section" aria-labelledby="expertise-title">
       <section className="container grid">
@@ -41,7 +67,7 @@ export function Expertise() {
         <ul className="xp">
           {ITEMS.map((it) => (
             <li key={it.title}>
-              <details className="xp__item">
+              <details className="xp__item" id={it.id}>
                 <summary>
                   <h3>{it.title}</h3>
                 </summary>

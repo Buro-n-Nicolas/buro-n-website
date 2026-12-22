@@ -1,11 +1,13 @@
 import {useEffect, useState} from 'react';
 import {PROJECTS, SITE, type Route} from '../content';
+import {EXPERTISE_LINKS} from './Expertise';
 import {Logo} from './Logo';
 import {openCookieSettings} from './Cookies';
 
 // Het menu: gegroepeerd, achter één knop, op elk scherm.
 const MENU: {title: string; links: {label: string; href: string}[]}[] = [
-  {title: 'Architectuur', links: [{label: 'Architectuur en projecten', href: '/architectuur/'}, {label: 'Kleine verbouwingen', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}]},
+  {title: 'Expertise', links: EXPERTISE_LINKS},
+  {title: 'Architectuur', links: [{label: 'Projecten', href: '/architectuur/'}, {label: 'Kleine verbouwingen', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}]},
   {title: 'EPB en ventilatie', links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}]},
   {title: 'Buro-N', links: [{label: 'Afspraak maken', href: '/afspraak/'}, {label: 'Veelgestelde vragen', href: '/faq/'}, {label: 'Klantenzone', href: '/klantenzone/'}]},
 ];

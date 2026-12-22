@@ -60,11 +60,11 @@ main { display: block; }
 .logo .logo__n { fill: var(--color-brand); }
 .nav__actions { display: flex; align-items: center; gap: var(--space-sm); }
 .nav__sheet { display: none; }
-.nav__sheet[data-open='true'] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl) var(--space-2xl); }
+.nav__sheet[data-open='true'] { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap-columns); border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl) var(--space-2xl); }
 .nav__group h2 { margin: 0 0 var(--space-sm); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
 .nav__group ul { margin: 0; padding: 0; list-style: none; }
 .nav__group li a { display: flex; align-items: center; min-height: 48px; color: var(--color-ink); text-decoration: none; font-family: var(--font-display); font-size: var(--text-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.nav__group li a:hover, .nav__group li a[aria-current='page'] { color: var(--color-accent-2); }
+.nav__group li a:hover, .nav__group li a[aria-current='page'] { color: var(--color-brand); }
 .nav__group li a:focus-visible, .nav__contact > a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .nav__contact { display: grid; gap: var(--space-xs); align-content: start; }
 .nav__contact > a:not(.btn) { color: var(--color-ink); text-decoration: none; }
@@ -520,6 +520,7 @@ details:not([open]) > :not(summary) { display: none; }
 .xp__head h2 { text-transform: uppercase; letter-spacing: 0.01em; }
 .xp { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-print); }
 .xp > li { border-bottom: var(--rule-hair) solid var(--color-print); }
+.xp__item { scroll-margin-top: 96px; }
 .xp__item > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 112px; cursor: pointer; list-style: none; }
 .xp__item > summary::-webkit-details-marker { display: none; }
 .xp__item > summary h3 { margin: 0; max-width: none; font-family: var(--font-display); font-weight: 500; font-size: var(--text-section); line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; transition: color var(--dur-short) var(--ease-out); }
