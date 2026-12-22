@@ -514,3 +514,40 @@ details:not([open]) > :not(summary) { display: none; }
 .more[open] > summary::after { content: '−'; }
 .more > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .more > p { margin-top: var(--space-2xs); }
+
+/* Expertise: grote titels in hoofdletters, één plus, inhoud pas na openklikken */
+.xp__head { grid-column: 1 / -1; display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.xp__head h2 { text-transform: uppercase; letter-spacing: 0.01em; }
+.xp { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-print); }
+.xp > li { border-bottom: var(--rule-hair) solid var(--color-print); }
+.xp__item > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 112px; cursor: pointer; list-style: none; }
+.xp__item > summary::-webkit-details-marker { display: none; }
+.xp__item > summary h3 { margin: 0; max-width: none; font-family: var(--font-display); font-weight: 500; font-size: var(--text-section); line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; transition: color var(--dur-short) var(--ease-out); }
+.xp__item > summary::after { content: ''; flex: none; width: 28px; height: 28px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; color: var(--color-print); transition: transform var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.xp__item[open] > summary::after { transform: rotate(45deg); color: var(--color-accent-2); }
+.xp__item > summary:hover h3, .xp__item > summary:hover::after { color: var(--color-accent-2); }
+.xp__item > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.xp__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); padding-bottom: var(--space-2xl); align-items: start; }
+.xp__body--text { grid-template-columns: minmax(0, 7fr); }
+.xp__text { display: grid; gap: var(--space-md); }
+.xp__text > p { margin: 0; max-width: 52ch; color: var(--color-ink-2); }
+.xp__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.xp__fig { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-stock); }
+.xp__fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xp__fig--plan { background-color: var(--color-sheet); }
+.xp__fig--plan img { object-fit: contain; padding: var(--space-md); mix-blend-mode: multiply; }
+
+/* Projectlijst: type als klein label in hoofdletters */
+.index .kicker { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+
+/* Afsluiter met foto */
+.close--photo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; }
+.close__text { display: grid; gap: var(--space-xl); }
+.close__fig { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-stock); }
+.close__fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 60rem) {
+  .xp__item > summary { min-height: 80px; }
+  .xp__item > summary h3 { font-size: var(--text-title); }
+  .xp__body { grid-template-columns: minmax(0, 1fr); }
+  .close--photo { grid-template-columns: minmax(0, 1fr); }
+}

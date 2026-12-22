@@ -1,7 +1,7 @@
 import {PROJECTS, SITE} from '../content';
 import {Doors} from '../components/Doors';
 import {Offerte} from '../components/Offerte';
-import {ServiceIcon} from '../components/Icons';
+import {Expertise} from '../components/Expertise';
 import {KeyFacts} from '../components/KeyFacts';
 
 // Startpagina: weinig tekst. De uitleg staat op de deelpagina's.
@@ -11,12 +11,6 @@ const FACTS = [
   {k: 'Per uur', v: 'Voor kleine verbouwingen'},
   {k: '± 30 km', v: 'Rond Oostrozebeke'},
 ];
-const DIENSTEN = [
-  {icon: 'arch', title: 'Architectuur', line: 'Nieuwbouw en renovatie', href: '/architectuur/'},
-  {icon: 'epb', title: 'EPB', line: 'Van startverklaring tot aangifte', href: '/epb/'},
-  {icon: 'vent', title: 'Ventilatie', line: 'Van voorontwerp tot meting', href: '/epb/'},
-  {icon: 'stab', title: 'Stabiliteit', line: 'Via vaste partners', href: '/architectuur/werkwijze/'},
-] as const;
 
 export function Home() {
   return (
@@ -43,6 +37,7 @@ export function Home() {
               <li key={p.slug}>
                 <a href={p.route}>
                   <section className="t">
+                    <span className="kicker">{p.type}</span>
                     <h3>{p.title}</h3>
                     <span className="short">{p.short}</span>
                   </section>
@@ -58,24 +53,7 @@ export function Home() {
         </section>
       </section>
 
-      <section className="section" aria-labelledby="diensten-title">
-        <section className="container grid">
-          <header className="head">
-            <h2 id="diensten-title">Eén bureau, vier taken</h2>
-          </header>
-          <ul className="services">
-            {DIENSTEN.map((d) => (
-              <li key={d.title}>
-                <a href={d.href}>
-                  <ServiceIcon name={d.icon} />
-                  <strong>{d.title}</strong>
-                  <span>{d.line}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </section>
+      <Expertise />
 
       <section id="offerte" className="section" aria-labelledby="offerte-title">
         <section className="container grid">

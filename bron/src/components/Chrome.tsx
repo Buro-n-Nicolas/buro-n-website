@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {SITE, type Route} from '../content';
+import {PROJECTS, SITE, type Route} from '../content';
 import {Logo} from './Logo';
 import {openCookieSettings} from './Cookies';
 
@@ -113,19 +113,25 @@ export function Footer() {
   );
 }
 
-export function Close({title = 'Plannen om te bouwen of te verbouwen? We denken graag mee.'}: {title?: string}) {
+export function Close({title = 'Samen bouwen aan uw project?'}: {title?: string}) {
+  const photo = PROJECTS[1].photos[0];
   return (
-    <section className="band" aria-labelledby="close-title">
-      <section className="container close">
-        <h2 id="close-title">{title}</h2>
-        <section className="close__act">
-          <a className="btn" href="/#offerte">
-            Offerte aanvragen
-          </a>
-          <p className="muted">
-            Of mail naar <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </p>
+    <section className="band band--close" aria-labelledby="close-title">
+      <section className="container close close--photo">
+        <section className="close__text">
+          <h2 id="close-title">{title}</h2>
+          <section className="close__act">
+            <a className="btn" href="/#offerte">
+              Offerte aanvragen
+            </a>
+            <p className="muted">
+              Of mail naar <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </p>
+          </section>
         </section>
+        <figure className="close__fig">
+          <img src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" decoding="async" />
+        </figure>
       </section>
     </section>
   );
