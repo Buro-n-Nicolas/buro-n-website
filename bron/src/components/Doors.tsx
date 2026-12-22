@@ -123,7 +123,7 @@ export function Doors() {
       <section className="door door--arch">
         <section className="door__text">
           <h2 className="door__title">Ik bouw of verbouw</h2>
-          <span className="door__line">Ontwerp en begeleiding van nieuwbouw en renovatie, voor woningen en bedrijven.</span>
+          <span className="door__line">Samen zoeken we naar licht, ruimte en een plan dat bij u past. Voor nieuwbouw en renovatie, van woningen en bedrijven.</span>
           <a className="door__go" href="/architectuur/">Naar architectuur</a>
         </section>
         <span className="door__img" aria-hidden="true">
@@ -133,7 +133,7 @@ export function Doors() {
       <section className="door door--epb">
         <section className="door__text">
           <h2 className="door__title">Ik heb een EPB-verslaggever nodig</h2>
-          <span className="door__line">Startverklaring, ventilatie en EPB-aangifte door erkend verslaggever nr. {SITE.ep}.</span>
+          <span className="door__line">We zorgen dat uw gebouw de energie-eisen haalt, van startverklaring tot aangifte. Erkend verslaggever nr. {SITE.ep}.</span>
           <a className="door__go" href="/epb/">Naar EPB</a>
         </section>
         <span className="door__img door__img--opts">

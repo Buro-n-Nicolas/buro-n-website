@@ -27,8 +27,8 @@ export function Architectuur() {
   return (
     <>
       <PageHead
-        title="Renovatie en nieuwbouw, ontworpen met het oog op energie en budget."
-        lead="Nieuwbouw en renovatie van woningen en bedrijfsgebouwen. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost. Stabiliteit en veiligheid regelen we op vraag via vaste partners, zodat u één aanspreekpunt houdt."
+        title="Huizen om in te leven, ontworpen met oog voor energie en budget."
+        lead="We tekenen nieuwbouw en renovaties van woningen en bedrijfsgebouwen, en luisteren eerst naar hoe u wil wonen of werken. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost. Stabiliteit en veiligheid regelen we op vraag via vaste partners, zodat u één aanspreekpunt houdt."
       />
       <section className="section--s" aria-labelledby="p-title">
         <section className="container grid">
@@ -315,26 +315,10 @@ export function VoorArchitecten() {
         title="EPB-verslaggever voor architecten."
         lead="U ontwerpt, wij rekenen. Buro-N neemt de EPB- en ventilatieverslaggeving van uw projecten over, van de eerste schets tot de EPB-aangifte. Erkend verslaggever EP22873, vanuit Oostrozebeke."
       />
-      <section className="section" aria-labelledby="d-title">
-        <section className="container grid">
-          <header className="head--split">
-            <h2 id="d-title">Wat we voor uw bureau doen</h2>
-            <p className="lead">Voor nieuwbouw, ingrijpende energetische renovatie en renovatie, van woningen en bedrijfsgebouwen.</p>
-          </header>
-          <ul className="tips">
-            {ARCHITECTEN.services.map((t) => (
-              <li key={t.title}>
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </section>
       <section className="section" aria-labelledby="w-title">
         <section className="container grid">
           <header className="head">
-            <h2 id="w-title">Waarom architecten met Buro-N werken</h2>
+            <h2 id="w-title">Wat u van ons mag verwachten</h2>
           </header>
           <ul className="tips">
             {ARCHITECTEN.reasons.map((t) => (
@@ -348,17 +332,39 @@ export function VoorArchitecten() {
       </section>
       <section className="section" aria-labelledby="s-title">
         <section className="container grid">
-          <header className="head">
-            <h2 id="s-title">Zo werken we samen</h2>
+          <header className="head--split">
+            <h2 id="s-title">Werkwijze, stap voor stap</h2>
+            <p className="lead">Per fase: wanneer het gebeurt, wat wij doen en wat we van u nodig hebben. Voor nieuwbouw, ingrijpende energetische renovatie (IER) en renovatie.</p>
           </header>
-          <ol className="steps steps--four">
-            {ARCHITECTEN.steps.map((s) => (
-              <li key={s.title}>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+          <ol className="phases">
+            {ARCHITECTEN.phases.map((f) => (
+              <li key={f.title} className="phase">
+                <header className="phase__head">
+                  <h3>{f.title}</h3>
+                  <span className="phase__when">{f.when}</span>
+                </header>
+                <section className="phase__col">
+                  <h4>Wat wij doen</h4>
+                  <ul>
+                    {f.we.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </section>
+                <section className="phase__col">
+                  <h4>Wat we van u nodig hebben</h4>
+                  <ul>
+                    {f.you.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </section>
               </li>
             ))}
           </ol>
+          <p className="muted" style={{gridColumn: '1 / span 8', marginTop: 'var(--space-xl)'}}>
+            {ARCHITECTEN.deadline}
+          </p>
         </section>
       </section>
       <section className="section" aria-labelledby="v-title">
@@ -391,11 +397,11 @@ export function VoorArchitecten() {
 export function Faq() {
   return (
     <>
-      <PageHead title="Antwoorden op wat bouwheren ons het vaakst vragen." />
+      <PageHead title="De vragen die bouwheren ons het vaakst stellen." />
       <section className="section--s">
         <section className="container grid">
           <header className="rows-head">
-            <p className="lead">Staat uw vraag er niet bij? Stuur ons uw plannen, we antwoorden persoonlijk.</p>
+            <p className="lead">Staat uw vraag er niet bij? Stuur ons gerust een mailtje, we antwoorden persoonlijk.</p>
             <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </header>
           <section className="faq">

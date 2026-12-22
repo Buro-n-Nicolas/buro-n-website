@@ -304,28 +304,50 @@ export const OFFERTE = {
 };
 
 // Pagina voor architecten: EPB- en ventilatieverslaggeving voor hun projecten.
+// Bewust geen "zelf architect" als voordeel: voor een collega is dat eerder een risico.
 export const ARCHITECTEN = {
-  services: [
-    {title: 'EPB-check op het ontwerp', text: 'Een eerste berekening op schets- of vergunningsplan. U weet vóór de aanvraag of het ontwerp de eisen haalt, en waar het beter kan.'},
-    {title: 'Startverklaring en ventilatievoorontwerp', text: 'Tijdig opgemaakt en ingediend, vóór de start van de werken. U hoeft er niet achter te zitten.'},
-    {title: 'Opvolging tijdens de werken', text: 'Technische fiches, facturen en foto’s verzamelen we rechtstreeks bij de bouwheer en de aannemers.'},
-    {title: 'Luchtdichtheid en ventilatieprestatie', text: 'De blowerdoortest en het ventilatieprestatieverslag regelen we met een vaste partner.'},
-    {title: 'EPB-aangifte en EPC Bouw', text: 'Na de werken berekenen we de werkelijke prestatie en dienen we de aangifte in.'},
-  ],
   reasons: [
-    {title: 'Zelf architect', text: 'We lezen uw plannen zoals u ze tekent en denken mee over bouwknopen, isolatie en technieken, zonder uw ontwerp over te nemen.'},
+    {title: 'Uw ontwerp blijft van u', text: 'Wij rekenen en adviseren. De ontwerpkeuzes en het contact met uw klant blijven bij u.'},
     {title: 'Eén aanspreekpunt', text: 'EPB- en ventilatieverslaggever in één persoon, voor u en voor de bouwheer.'},
-    {title: 'Vaste prijs per project', text: 'U en de bouwheer weten vooraf wat het kost. Geen meerwerk voor een extra berekening tijdens het ontwerp.'},
+    {title: 'Vaste prijs per project', text: 'U en de bouwheer weten vooraf wat het kost, ook als we tijdens het ontwerp een keer extra rekenen.'},
   ],
-  steps: [
-    {title: 'Plannen doorsturen', text: 'Stuur een schets of de vergunningsplannen. U krijgt een vaste prijs voor het project.'},
-    {title: 'Advies op plan', text: 'We berekenen het ontwerp en bespreken met u isolatiediktes, ramen, luchtdichtheid en technieken.'},
-    {title: 'Start van de werken', text: 'Startverklaring en ventilatievoorontwerp, ingediend vóór de werken beginnen.'},
-    {title: 'Oplevering', text: 'Luchtdichtheidstest, ventilatieprestatieverslag en EPB-aangifte.'},
+  phases: [
+    {
+      title: 'Aanvraag en prijs',
+      when: 'Zodra er een schets of plan is',
+      we: ['Bekijken de plannen en het type werk', 'Bezorgen een vaste prijs voor het project', 'Regelen de aanstelling met de bouwheer'],
+      you: ['Plannen, doorsneden en gevels (schets volstaat)', 'Type werk: nieuwbouw, IER of renovatie', 'Gegevens van de bouwheer'],
+    },
+    {
+      title: 'Advies op plan',
+      when: 'Tijdens ontwerp en vergunningsaanvraag',
+      we: ['Maken een eerste berekening van E-peil, S-peil en U-waarden', 'Geven advies over isolatie, ramen, luchtdichtheid en technieken', 'Rekenen varianten door als u twijfelt'],
+      you: ['Opbouw van muren, vloeren en dak, voor zover gekend', 'Gewenste technieken (verwarming, ventilatie, zonnepanelen)', 'Wijzigingen aan het ontwerp'],
+    },
+    {
+      title: 'Startverklaring',
+      when: 'Vóór de start van de werken',
+      we: ['Maken het ventilatievoorontwerp', 'Maken de voorafberekening en dienen de startverklaring in bij het VEKA', 'Bezorgen ze ter ondertekening aan de bouwheer en aan u'],
+      you: ['Definitieve keuzes voor materialen en technieken', 'Voorziene startdatum van de werken', 'Uw handtekening op de startverklaring'],
+    },
+    {
+      title: 'Tijdens de werken',
+      when: 'Van ruwbouw tot afwerking',
+      we: ['Verzamelen technische fiches, facturen en foto’s bij bouwheer en aannemers', 'Rekenen opnieuw bij wijzigingen op de werf', 'Signaleren tijdig als een eis in gevaar komt'],
+      you: ['Wijzigingen in uitvoering of materialen melden', 'Contactgegevens van de aannemers'],
+    },
+    {
+      title: 'Oplevering en aangifte',
+      when: 'Na de werken of bij ingebruikname',
+      we: ['Plannen de luchtdichtheidstest en de ventilatiemetingen met een vaste partner', 'Maken het ventilatieprestatieverslag en de EPB-aangifte op', 'Bij nieuwbouw: het EPC Bouw'],
+      you: ['Laten weten wanneer de werken klaar zijn of de woning in gebruik is'],
+    },
   ],
+  deadline: 'De EPB-aangifte moet bij nieuwbouw binnen 12 maanden na ingebruikname of het einde van de werken ingediend zijn, en in elk geval uiterlijk 6 jaar na de vergunning. Bij renovatie en IER telt enkel die termijn van 6 jaar.',
   faq: [
     {q: 'Wie stelt de EPB-verslaggever aan: de architect of de bouwheer?', a: 'Formeel stelt de bouwheer de EPB-verslaggever aan. In de praktijk raadt de architect vaak een verslaggever aan. Wij regelen de aanstelling dan samen met de bouwheer.'},
     {q: 'Wanneer schakelt u Buro-N best in?', a: 'Het liefst tijdens het voorontwerp, zodat we op plan kunnen bijsturen. Uiterlijk vóór de start van de werken, want dan moet de startverklaring ingediend zijn.'},
+    {q: 'Moet ik als architect de startverklaring ondertekenen?', a: 'Ja. De bouwheer, de architect en de verslaggever ondertekenen de startverklaring. Wij bezorgen ze u klaar om te tekenen.'},
     {q: 'Werkt Buro-N ook voor bedrijfsgebouwen?', a: 'Ja. Voor bedrijfsgebouwen gelden andere EPB-eisen; die bekijken we per project.'},
     {q: 'Wat kost EPB-verslaggeving voor een project?', a: 'Een vaste prijs per project, afhankelijk van het type werk en de omvang. Stuur de plannen door, dan krijgt u een offerte.'},
     {q: 'Neemt Buro-N contact op met mijn klant?', a: 'Alleen in overleg met u. U blijft het aanspreekpunt voor het ontwerp; wij volgen de EPB- en ventilatiekant op.'},

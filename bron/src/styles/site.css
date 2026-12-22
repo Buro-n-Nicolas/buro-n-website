@@ -58,21 +58,21 @@ main { display: block; }
 .nav__brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .logo { display: block; width: auto; height: 26px; color: var(--color-ink); }
 .logo .logo__n { fill: var(--color-brand); }
-.nav__links { display: flex; align-items: center; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
-.nav__links a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); font-weight: 400; padding: var(--space-xs) 0; border-bottom: 1px solid transparent; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.nav__links a:hover { color: var(--color-ink); }
-.nav__links a[aria-current='page'] { color: var(--color-ink); border-bottom-color: var(--color-accent-2); }
-.nav__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
-.nav__actions { display: flex; align-items: center; gap: var(--space-md); }
-.nav__menu { display: none; }
+.nav__actions { display: flex; align-items: center; gap: var(--space-sm); }
 .nav__sheet { display: none; }
+.nav__sheet[data-open='true'] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl) var(--space-2xl); }
+.nav__group h2 { margin: 0 0 var(--space-sm); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.nav__group ul { margin: 0; padding: 0; list-style: none; }
+.nav__group li a { display: flex; align-items: center; min-height: 48px; color: var(--color-ink); text-decoration: none; font-family: var(--font-display); font-size: var(--text-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__group li a:hover, .nav__group li a[aria-current='page'] { color: var(--color-accent-2); }
+.nav__group li a:focus-visible, .nav__contact > a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.nav__contact { display: grid; gap: var(--space-xs); align-content: start; }
+.nav__contact > a:not(.btn) { color: var(--color-ink); text-decoration: none; }
+.nav__contact .btn { margin-top: var(--space-sm); justify-self: start; }
 @media (max-width: 60rem) {
-  .nav__links, .nav__actions .btn:not(.nav__menu) { display: none; }
-  .nav__menu { display: inline-flex; }
-  .nav__sheet[data-open='true'] { display: block; border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-md) var(--space-lg); }
-  .nav__sheet ul { margin: 0; padding: 0; list-style: none; }
-  .nav__sheet li a { display: flex; align-items: center; min-height: 52px; color: var(--color-ink); text-decoration: none; font-size: var(--text-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
-  .nav__sheet .btn { width: 100%; margin-top: var(--space-lg); }
+  .nav__actions .btn:not(.nav__menu) { display: none; }
+  .nav__sheet[data-open='true'] { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-md) var(--space-lg); max-height: calc(100svh - 72px); overflow-y: auto; }
+  .nav__contact .btn { width: 100%; }
 }
 
 /* Sections */
@@ -448,3 +448,14 @@ details:not([open]) > :not(summary) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .door, .door__img, .door__text, .door__title { transition: none; animation: none !important; } }
 
+
+/* Werkwijze voor architecten: fasen met wie wat doet */
+.phases { grid-column: 1 / -1; list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; counter-reset: fase; border-top: var(--rule-hair) solid var(--color-print); }
+.phase { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule-2); counter-increment: fase; }
+.phase__head { display: grid; gap: var(--space-2xs); align-content: start; }
+.phase__head::before { content: counter(fase, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-accent-2); }
+.phase__head h3 { margin: 0; font-size: var(--text-title); }
+.phase__when { font-size: var(--text-sm); color: var(--color-muted); }
+.phase__col h4 { margin: 0 0 var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
+.phase__col ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-2xs); color: var(--color-ink-2); }
+@media (max-width: 60rem) { .phase { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }

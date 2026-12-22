@@ -1,7 +1,14 @@
 import {useEffect, useState} from 'react';
-import {NAV, SITE, type Route} from '../content';
+import {SITE, type Route} from '../content';
 import {Logo} from './Logo';
 import {openCookieSettings} from './Cookies';
+
+// Het menu: gegroepeerd, achter één knop, op elk scherm.
+const MENU: {title: string; links: {label: string; href: string}[]}[] = [
+  {title: 'Architectuur', links: [{label: 'Architectuur en projecten', href: '/architectuur/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}]},
+  {title: 'EPB en ventilatie', links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}]},
+  {title: 'Buro-N', links: [{label: 'Veelgestelde vragen', href: '/faq/'}, {label: 'Klantenzone', href: '/klantenzone/'}]},
+];
 
 export function Nav({route}: {route: Route}) {
   const [open, setOpen] = useState(false);
@@ -11,7 +18,6 @@ export function Nav({route}: {route: Route}) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
-  const current = (match: string) => (route.startsWith(match) ? 'page' : undefined);
   return (
     <header className="nav">
       <nav className="container" aria-label="Hoofdmenu">
@@ -19,15 +25,6 @@ export function Nav({route}: {route: Route}) {
           <a className="nav__brand" href="/" aria-label="Buro-N, naar de startpagina">
             <Logo />
           </a>
-          <ul className="nav__links">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} aria-current={current(n.match)}>
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
           <section className="nav__actions">
             <a className="btn btn--sm" href="/#offerte">
               Offerte aanvragen
@@ -43,23 +40,28 @@ export function Nav({route}: {route: Route}) {
           </section>
         </section>
         <section id="menu" className="nav__sheet" data-open={open ? 'true' : 'false'}>
-          <ul>
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} aria-current={current(n.match)} onClick={() => setOpen(false)}>
-                  {n.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a href="/architectuur/werkwijze/" onClick={() => setOpen(false)}>
-                Werkwijze
-              </a>
-            </li>
-          </ul>
-          <a className="btn" href="/#offerte" onClick={() => setOpen(false)}>
-            Offerte aanvragen
-          </a>
+          {MENU.map((g) => (
+            <section key={g.title} className="nav__group">
+              <h2>{g.title}</h2>
+              <ul>
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} aria-current={route === l.href ? 'page' : undefined} onClick={() => setOpen(false)}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <section className="nav__group nav__contact">
+            <h2>Contact</h2>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <a href={SITE.phoneHref}>{SITE.phone}</a>
+            <a className="btn" href="/#offerte" onClick={() => setOpen(false)}>
+              Offerte aanvragen
+            </a>
+          </section>
         </section>
       </nav>
     </header>
@@ -108,7 +110,7 @@ export function Footer() {
   );
 }
 
-export function Close({title = 'Plannen om te bouwen of te verbouwen?'}: {title?: string}) {
+export function Close({title = 'Plannen om te bouwen of te verbouwen? We denken graag mee.'}: {title?: string}) {
   return (
     <section className="band" aria-labelledby="close-title">
       <section className="container close">

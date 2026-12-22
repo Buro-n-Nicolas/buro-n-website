@@ -12,7 +12,7 @@ export function Home() {
           <header className="doors__head">
             <h1 id="hero-title">Van eerste schets tot EPB-attest.</h1>
             <p className="lead">
-              Architect en erkend EPB-verslaggever in Oostrozebeke, voor nieuwbouw en renovatie. Waar kunnen we u mee helpen?
+              Wie bouwt of verbouwt, wil een huis waar het goed wonen is, zonder zorgen over de regels. Buro-N, architect en erkend EPB-verslaggever in Oostrozebeke, helpt u met allebei. Waar kunnen we u mee helpen?
             </p>
           </header>
           <Doors />
@@ -26,7 +26,7 @@ export function Home() {
         <section className="container grid">
           <header className="head--split" data-reveal>
             <h2 id="projecten-title">Drie woningen, bestaand en nieuw</h2>
-            <p className="lead">Verbouwingen, een dakuitbouw en een regularisatie: telkens met het plan van voor en na.</p>
+            <p className="lead">Drie woningen, elk met hun eigen verhaal: een verbouwing, een dakuitbouw en een regularisatie. Telkens ziet u het plan van voor en na.</p>
           </header>
           <ul className="index">
             {PROJECTS.map((p) => (
@@ -62,7 +62,7 @@ export function Home() {
         <section className="container grid">
           <header className="rows-head">
             <h2 id="diensten-title">Eén bureau, vier taken</h2>
-            <p className="lead">Ontwerp, EPB en ventilatie gaan samen, zodat uw concept overeind blijft en uw budget ook.</p>
+            <p className="lead">Ontwerp, EPB en ventilatie horen bij elkaar. Zo blijft uw ontwerp overeind, en uw budget ook.</p>
           </header>
           <ul className="rows">
             {SERVICES.map((s, i) => (
@@ -96,7 +96,7 @@ export function Home() {
         <section className="container grid">
           <header className="head--split">
             <h2 id="afspraak-title">Kennismaken bij u thuis</h2>
-            <p className="lead">Kies een moment voor een vrijblijvend gesprek, ter plaatse of online.</p>
+            <p className="lead">Kies een moment, dan komen we langs voor een vrijblijvende babbel. Ter plaatse of online kan ook.</p>
           </header>
           <Afspraak />
         </section>
