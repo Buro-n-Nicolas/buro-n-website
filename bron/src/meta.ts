@@ -42,7 +42,7 @@ export function metaFor(route: Route): Meta {
   const p = PROJECTS.find((x) => x.route === route);
   if (p) {
     return {
-      title: `${p.title} in ${p.place} | Buro-N architect`,
+      title: `${p.title} in ${p.place} | Buro-N${`${p.title} in ${p.place}`.length > 40 ? '' : ' architect'}`,
       description: `${p.title} in ${p.place}. ${p.intro[0]}`.slice(0, 158),
       image: p.cover.src,
       jsonld: [crumbs([['Home', '/'], ['Architectuur', '/architectuur/'], [p.title, p.route]])],
@@ -52,7 +52,7 @@ export function metaFor(route: Route): Meta {
     case '/':
       return {
         title: 'Buro-N | Architect en EPB-verslaggever in Oostrozebeke',
-        description: `Architect en erkend EPB-verslaggever (${SITE.ep}) in Oostrozebeke. Renovatie en nieuwbouw van woningen en bedrijfsgebouwen in West-Vlaanderen. Vraag vrijblijvend een offerte aan.`,
+        description: `Architect en erkend EPB-verslaggever (${SITE.ep}) in Oostrozebeke. Renovatie en nieuwbouw van woningen en bedrijven in West-Vlaanderen. Vraag een offerte.`,
         image: '/img/project-2-foto-1.jpg',
         jsonld: [ORG],
       };
@@ -80,7 +80,7 @@ export function metaFor(route: Route): Meta {
     case '/epb/voor-architecten/':
       return {
         title: 'EPB-verslaggever voor architecten | Buro-N, West-Vlaanderen',
-        description: `Architect? Buro-N (erkend EPB-verslaggever ${SITE.ep}) neemt de EPB- en ventilatieverslaggeving van uw projecten over: EPB-check op plan, startverklaring, aangifte. Vaste prijs.`,
+        description: `Erkend EPB-verslaggever (${SITE.ep}) voor architecten: EPB-check op plan, startverklaring, ventilatie en EPB-aangifte. Vaste prijs per project.`,
         image: '/img/project-2-foto-1.jpg',
         jsonld: [
           crumbs([['Home', '/'], ['EPB', '/epb/'], ['Voor architecten', '/epb/voor-architecten/']]),

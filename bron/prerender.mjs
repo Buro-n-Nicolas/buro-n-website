@@ -56,7 +56,7 @@ for (const route of ROUTES) {
   const out = route === '/404' ? path.join(dist, '404.html') : path.join(dist, route, 'index.html');
   fs.mkdirSync(path.dirname(out), {recursive: true});
   fs.writeFileSync(out, html);
-  if (!m.noindex && route !== '/404') sitemap.push(`  <url><loc>${url}</loc></url>`);
+  if (!m.noindex && route !== '/404') sitemap.push(`  <url><loc>${url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`);
   console.log('ok', route);
 }
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
