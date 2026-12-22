@@ -538,7 +538,7 @@ details:not([open]) > :not(summary) { display: none; }
 .xp__fig--plan img { object-fit: contain; padding: var(--space-md); mix-blend-mode: multiply; }
 
 /* Projectlijst: type als klein label in hoofdletters */
-.index .kicker { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.index .kicker { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-sm); color: var(--color-accent-2); }
 
 /* Afsluiter met foto */
 .close--photo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; }
