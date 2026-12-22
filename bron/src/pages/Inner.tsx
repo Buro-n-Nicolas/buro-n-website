@@ -738,7 +738,7 @@ export function Privacy() {
             <section>
               <h2>Wie beheert uw gegevens?</h2>
               <p>
-                Buro-N, Nicolas Guilbert, architect en erkend EPB-verslaggever ({SITE.ep}), <Fill>straat en nummer</Fill>, {SITE.postcode} {SITE.place}. Vragen over privacy:{' '}
+                Buro-N, Nicolas Guilbert, architect en erkend EPB-verslaggever ({SITE.ep}), {SITE.street}, {SITE.postcode} {SITE.place}. Vragen over privacy:{' '}
                 <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
               </p>
             </section>

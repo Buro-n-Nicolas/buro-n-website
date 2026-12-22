@@ -8,6 +8,7 @@ export const SITE = {
   phoneHref: 'tel:+32471249247',
   ep: 'EP22873',
   place: 'Oostrozebeke',
+  street: 'Markt 11',
   postcode: '8780',
   owner: 'Nicolas Guilbert',
 };

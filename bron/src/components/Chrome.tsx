@@ -78,7 +78,7 @@ export function Footer() {
             <h2>Contact</h2>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={SITE.phoneHref}>{SITE.phone}</a>
-            <span>{SITE.postcode} {SITE.place}</span>
+            <span>{SITE.street}, {SITE.postcode} {SITE.place}</span>
           </address>
           <nav className="footer__col" aria-label="Architectuur">
             <h2>Architectuur</h2>

@@ -13,7 +13,7 @@ const ORG = {
   image: `${SITE.domain}/img/project-2-foto-1.jpg`,
   email: SITE.email,
   telephone: '+32471249247',
-  address: {'@type': 'PostalAddress', addressLocality: SITE.place, postalCode: SITE.postcode, addressRegion: 'West-Vlaanderen', addressCountry: 'BE'},
+  address: {'@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.place, postalCode: SITE.postcode, addressRegion: 'West-Vlaanderen', addressCountry: 'BE'},
   areaServed: WERKGEBIED.map((g) => ({'@type': 'City', name: g.name, containedInPlace: {'@type': 'AdministrativeArea', name: g.province}})),
   founder: {'@type': 'Person', name: SITE.owner, jobTitle: 'Architect en EPB-verslaggever'},
   knowsAbout: ['Architectuur', 'Renovatie', 'Nieuwbouw', 'Dakuitbouw', 'EPB-verslaggeving', 'Ventilatieverslag', 'Omgevingsvergunning'],
