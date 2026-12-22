@@ -4,40 +4,29 @@ import {PROJECTS, SITE} from '../content';
 // grote titel, één plus, en pas na openklikken een paar zinnen, links en een beeld.
 const A = PROJECTS[0];
 const K = PROJECTS[1];
-const ITEMS: {title: string; text: string; links: {label: string; href: string}[]; img?: {src: string; alt: string; w: number; h: number; plan?: boolean}}[] = [
+type Item = {title: string; text: string; links: {label: string; href: string}[]; img?: {src: string; alt: string; w: number; h: number; plan?: boolean}};
+const ITEMS: Item[] = [
   {
-    title: 'Architectuur',
-    text: 'Nieuwbouw en renovatie van woningen en bedrijfsgebouwen. We luisteren eerst naar hoe u wil wonen of werken, en bewaken energie en budget van bij de eerste schets. Stabiliteit en veiligheid regelen we via vaste partners.',
-    links: [{label: 'Architectuur en projecten', href: '/architectuur/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}],
-    img: {src: A.cover.src, alt: A.cover.alt, w: A.cover.w, h: A.cover.h},
+    title: 'Nieuwbouw',
+    text: 'Een nieuwe woning of een bedrijfsgebouw, van eerste schets tot oplevering. De EPB-eisen bewaken we van bij het ontwerp: voor een woning maximaal E30 en S28.',
+    links: [{label: 'Architectuur', href: '/architectuur/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}],
   },
   {
-    title: 'Kleine verbouwingen',
-    text: 'Dakuitbouw, aanbouw, nieuwe indeling of regularisatie. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost.',
-    links: [{label: 'Kleine verbouwingen en regularisaties', href: '/architectuur/kleine-verbouwingen/'}],
-    img: {src: K.photos[0].src, alt: K.photos[0].alt, w: K.photos[0].w, h: K.photos[0].h},
-  },
-  {
-    title: 'Advies bij aankoop',
-    text: 'Een woning op het oog? We gaan mee kijken vóór uw bod: wat kan, wat mag en wat het EPC betekent voor de renovatieplicht.',
-    links: [{label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}],
-    img: {src: A.slides[0].before, alt: A.slides[0].beforeAlt, w: A.slides[0].w, h: A.slides[0].h, plan: true},
-  },
-  {
-    title: 'EPB-verslaggeving',
-    text: `Startverklaring, opvolging tijdens de werken en EPB-aangifte, door erkend verslaggever ${SITE.ep}. Vaste prijs per dossier.`,
-    links: [{label: 'EPB uitgelegd', href: '/epb/'}],
+    title: 'Ingrijpende renovatie',
+    text: 'Een grondige renovatie waarbij minstens 75% van de buitenschil (na)geïsoleerd wordt en de verwarming volledig vervangen. Voor een woning geldt dan maximaal E60.',
+    links: [{label: 'Wat de EPB-regels betekenen', href: '/epb/'}, {label: 'Architectuur', href: '/architectuur/'}],
     img: {src: A.slides[0].after, alt: A.slides[0].afterAlt, w: A.slides[0].w, h: A.slides[0].h, plan: true},
   },
   {
-    title: 'Ventilatie',
-    text: 'Ventilatievoorontwerp, opvolging op de werf en ventilatieprestatieverslag, in hetzelfde dossier als de EPB.',
-    links: [{label: 'Hoe het verloopt', href: '/epb/'}],
+    title: 'Renovatie en regularisatie',
+    text: 'Dakuitbouw, aanbouw, een nieuwe indeling of werken die nog vergund moeten worden. Kleine projecten rekenen we per uur, niet als percentage van de bouwkost.',
+    links: [{label: 'Kleine verbouwingen en regularisaties', href: '/architectuur/kleine-verbouwingen/'}, {label: 'Advies bij aankoop', href: '/architectuur/advies-bij-aankoop/'}],
+    img: {src: K.photos[0].src, alt: K.photos[0].alt, w: K.photos[0].w, h: K.photos[0].h},
   },
   {
-    title: 'Voor architecten',
-    text: 'We nemen de EPB- en ventilatieverslaggeving van uw projecten over, van advies op plan tot de aangifte.',
-    links: [{label: 'Zo werken we samen', href: '/epb/voor-architecten/'}],
+    title: 'EPB en ventilatie',
+    text: `Startverklaring, ventilatievoorontwerp, opvolging en EPB-aangifte, door erkend verslaggever ${SITE.ep}. Vaste prijs per dossier, ook voor architecten.`,
+    links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}],
   },
 ];
 

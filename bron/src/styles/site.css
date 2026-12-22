@@ -524,8 +524,7 @@ details:not([open]) > :not(summary) { display: none; }
 .xp__item > summary::-webkit-details-marker { display: none; }
 .xp__item > summary h3 { margin: 0; max-width: none; font-family: var(--font-display); font-weight: 500; font-size: var(--text-section); line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; transition: color var(--dur-short) var(--ease-out); }
 .xp__item > summary::after { content: ''; flex: none; width: 28px; height: 28px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; color: var(--color-print); transition: transform var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.xp__item[open] > summary::after { transform: rotate(45deg); color: var(--color-accent-2); }
-.xp__item > summary:hover h3, .xp__item > summary:hover::after { color: var(--color-accent-2); }
+.xp__item[open] > summary::after { transform: rotate(45deg); }
 .xp__item > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .xp__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); padding-bottom: var(--space-2xl); align-items: start; }
 .xp__body--text { grid-template-columns: minmax(0, 7fr); }
@@ -550,4 +549,63 @@ details:not([open]) > :not(summary) { display: none; }
   .xp__item > summary h3 { font-size: var(--text-title); }
   .xp__body { grid-template-columns: minmax(0, 1fr); }
   .close--photo { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Projecten op de startpagina: één per scherm, de volgende schuift erover */
+.reel { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; }
+.reel__item { position: sticky; top: 73px; height: calc(100svh - 73px); padding-block: var(--space-lg); box-sizing: border-box; background: var(--color-paper); }
+.reel__card { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); height: 100%; align-items: stretch; color: var(--color-ink); text-decoration: none; }
+.reel__fig { margin: 0; overflow: hidden; border-radius: var(--radius-stock); }
+.reel__fig img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 900ms var(--ease-out); }
+.reel__text { display: grid; align-content: end; gap: var(--space-xs); padding: var(--space-xl); border-radius: var(--radius-stock); background: var(--color-sheet); transition: background-color var(--dur-long) var(--ease-out); }
+.reel__nr { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-muted); margin-bottom: auto; }
+.reel__text h3 { margin: 0; font-size: var(--text-section); line-height: 1.05; transition: color var(--dur-long) var(--ease-out); }
+.reel__text .kicker { font-size: var(--text-sm); color: var(--color-accent-2); }
+.reel__meta { color: var(--color-muted); font-size: var(--text-sm); }
+.reel__go { margin-top: var(--space-md); font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; }
+.reel__card:hover .reel__fig img { transform: scale(1.04); }
+.reel__card:hover .reel__text { background: var(--color-sky); }
+.reel__card:hover h3, .reel__card:hover .reel__go { color: var(--color-brand); }
+.reel__card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (max-width: 60rem) {
+  .reel__item { position: static; height: auto; }
+  .reel__card { grid-template-columns: minmax(0, 1fr); }
+  .reel__fig { aspect-ratio: 4 / 3; }
+  .reel__text { padding: var(--space-lg); }
+  .reel__text h3 { font-size: var(--text-title); }
+}
+
+/* Meer beweging: lichtblauw bij hover, tekst springt eruit in donkerblauw, knoppen en titels groeien licht */
+.btn { transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.btn:hover { transform: scale(1.04); }
+.btn--line:hover { background-color: var(--color-sky); color: var(--color-brand); }
+.link:hover { color: var(--color-brand); text-decoration-color: var(--color-brand); }
+.xp__item > summary { padding-inline: var(--space-md); margin-inline: calc(-1 * var(--space-md)); border-radius: var(--radius-stock); transition: background-color var(--dur-short) var(--ease-out); }
+.xp__item > summary h3 { transform-origin: left center; transition: color var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.xp__item > summary:hover { background: var(--color-sky); }
+.xp__item > summary:hover h3 { transform: scale(1.03); }
+.xp__item > summary:hover h3, .xp__item > summary:hover::after, .xp__item[open] > summary h3 { color: var(--color-brand); }
+.xp__item[open] > summary::after { color: var(--color-brand); }
+.door:hover .door__title { color: var(--color-brand); }
+.index a:hover { background: var(--color-sky); }
+.index a:hover h3 { color: var(--color-brand); }
+.index figure { overflow: hidden; }
+.index img { transition: transform 900ms var(--ease-out); }
+.index a:hover img { transform: scale(1.04); }
+.cards a:hover h3 { color: var(--color-brand); }
+.cards figure { overflow: hidden; }
+.cards img { transition: transform 900ms var(--ease-out); }
+.cards a:hover img { transform: scale(1.04); }
+.keyfacts__list li { transition: transform var(--dur-long) var(--ease-out); }
+.keyfacts__list li:hover { transform: translateY(-2px); }
+.keyfacts__list li:hover strong { color: var(--color-brand); }
+.services a:hover strong, .phase__head:hover h3, .faq summary:hover { color: var(--color-brand); }
+
+/* De N van het logo als aanwijzer op alles wat klikbaar is */
+@media (hover: hover) and (pointer: fine) {
+  a, button, summary, label, [role='button'], .door { cursor: url('/cursor-n.svg') 16 16, pointer; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel__fig img, .index img, .cards img, .xp__item > summary h3, .btn { transition: none; }
+  .reel__card:hover .reel__fig img, .index a:hover img, .cards a:hover img, .btn:hover, .xp__item > summary:hover h3 { transform: none; }
 }

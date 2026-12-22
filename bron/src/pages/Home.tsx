@@ -32,25 +32,29 @@ export function Home() {
           <header className="head">
             <h2 id="projecten-title">Projecten</h2>
           </header>
-          <ul className="index">
-            {PROJECTS.map((p) => (
-              <li key={p.slug}>
-                <a href={p.route}>
-                  <section className="t">
-                    <span className="kicker">{p.type}</span>
-                    <h3>{p.title}</h3>
-                    <span className="short">{p.short}</span>
-                  </section>
-                  <span className="meta">{p.place}</span>
-                  <span className="meta meta--num">{p.year}</span>
-                  <figure data-photo>
-                    <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
-                  </figure>
-                </a>
-              </li>
-            ))}
-          </ul>
         </section>
+        <ul className="reel">
+          {PROJECTS.map((p, i) => (
+            <li key={p.slug} className="reel__item" style={{['--i' as string]: i}}>
+              <a href={p.route} className="reel__card container">
+                <figure className="reel__fig">
+                  <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" style={{objectPosition: p.cover.pos}} />
+                </figure>
+                <section className="reel__text">
+                  <span className="reel__nr">
+                    {String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+                  </span>
+                  <span className="kicker">{p.type}</span>
+                  <h3>{p.title}</h3>
+                  <span className="reel__meta">
+                    {p.place}, {p.year}
+                  </span>
+                  <span className="reel__go">Bekijk het project</span>
+                </section>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <Expertise />
