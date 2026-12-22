@@ -1,4 +1,4 @@
-import {ARCHITECTEN, EPB_TABLE, FAQ, PROJECTS, SITE, type Route} from './content';
+import {ARCHITECTEN, EPB_TABLE, FAQ, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
 
 export type Meta = {title: string; description: string; image: string; noindex?: boolean; jsonld: object[]};
 
@@ -14,7 +14,7 @@ const ORG = {
   email: SITE.email,
   telephone: '+32471249247',
   address: {'@type': 'PostalAddress', addressLocality: SITE.place, postalCode: SITE.postcode, addressRegion: 'West-Vlaanderen', addressCountry: 'BE'},
-  areaServed: {'@type': 'AdministrativeArea', name: 'West-Vlaanderen'},
+  areaServed: WERKGEBIED.map((g) => ({'@type': 'City', name: g.name, containedInPlace: {'@type': 'AdministrativeArea', name: g.province}})),
   founder: {'@type': 'Person', name: SITE.owner, jobTitle: 'Architect en EPB-verslaggever'},
   knowsAbout: ['Architectuur', 'Renovatie', 'Nieuwbouw', 'Dakuitbouw', 'EPB-verslaggeving', 'Ventilatieverslag', 'Omgevingsvergunning'],
 };
@@ -32,6 +32,7 @@ export const ROUTES: Route[] = [
   ...PROJECTS.map((p) => p.route),
   '/epb/',
   '/epb/voor-architecten/',
+  '/werkgebied/',
   '/faq/',
   '/klantenzone/',
   '/privacy/',
@@ -98,6 +99,13 @@ export function metaFor(route: Route): Meta {
             mainEntity: ARCHITECTEN.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}})),
           },
         ],
+      };
+    case '/werkgebied/':
+      return {
+        title: 'EPB-verslaggever en architect Tielt, Roeselare, Kortrijk | Buro-N',
+        description: 'Buro-N werkt binnen ± 30 km rond Oostrozebeke: Tielt, Roeselare, Izegem, Kortrijk, Waregem, Harelbeke, Deinze en meer. EPB-verslaggeving en architectuur.',
+        image: '/img/project-2-foto-1.jpg',
+        jsonld: [crumbs([['Home', '/'], ['Werkgebied', '/werkgebied/']]), ORG],
       };
     case '/faq/':
       return {

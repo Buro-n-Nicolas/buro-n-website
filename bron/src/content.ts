@@ -21,6 +21,7 @@ export type Route =
   | '/architectuur/projecten/regularisatie-woning/'
   | '/epb/'
   | '/epb/voor-architecten/'
+  | '/werkgebied/'
   | '/faq/'
   | '/klantenzone/'
   | '/privacy/'
@@ -353,3 +354,523 @@ export const ARCHITECTEN = {
     {q: 'Neemt Buro-N contact op met mijn klant?', a: 'Alleen in overleg met u. U blijft het aanspreekpunt voor het ontwerp; wij volgen de EPB- en ventilatiekant op.'},
   ],
 };
+
+// Werkgebied: gemeenten binnen ongeveer 30 km rond Oostrozebeke (afstand in vogelvlucht, afgerond).
+// Postcodes en deelgemeenten volgens vlaanderen.be (organisatiepagina's van de gemeenten), na de fusies van 2025.
+export const WERKGEBIED: {name: string; km: number; province: string; postcodes: string; parts: string[]}[] = [
+  {
+    "name": "Oostrozebeke",
+    "km": 0,
+    "province": "West-Vlaanderen",
+    "postcodes": "8780",
+    "parts": []
+  },
+  {
+    "name": "Wielsbeke",
+    "km": 3,
+    "province": "West-Vlaanderen",
+    "postcodes": "8710",
+    "parts": [
+      "Wielsbeke",
+      "Ooigem",
+      "Sint-Baafs-Vijve"
+    ]
+  },
+  {
+    "name": "Ingelmunster",
+    "km": 6,
+    "province": "West-Vlaanderen",
+    "postcodes": "8770",
+    "parts": []
+  },
+  {
+    "name": "Dentergem",
+    "km": 7,
+    "province": "West-Vlaanderen",
+    "postcodes": "8720",
+    "parts": [
+      "Dentergem",
+      "Markegem",
+      "Oeselgem",
+      "Wakken"
+    ]
+  },
+  {
+    "name": "Harelbeke",
+    "km": 7,
+    "province": "West-Vlaanderen",
+    "postcodes": "8530, 8531",
+    "parts": [
+      "Harelbeke",
+      "Bavikhove",
+      "Hulste"
+    ]
+  },
+  {
+    "name": "Waregem",
+    "km": 7,
+    "province": "West-Vlaanderen",
+    "postcodes": "8790, 8791, 8792, 8793",
+    "parts": [
+      "Waregem",
+      "Beveren-Leie",
+      "Desselgem",
+      "Sint-Eloois-Vijve"
+    ]
+  },
+  {
+    "name": "Deerlijk",
+    "km": 8,
+    "province": "West-Vlaanderen",
+    "postcodes": "8540",
+    "parts": []
+  },
+  {
+    "name": "Lendelede",
+    "km": 8,
+    "province": "West-Vlaanderen",
+    "postcodes": "8860",
+    "parts": []
+  },
+  {
+    "name": "Zulte",
+    "km": 8,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9870",
+    "parts": [
+      "Zulte",
+      "Machelen",
+      "Olsene"
+    ]
+  },
+  {
+    "name": "Izegem",
+    "km": 9,
+    "province": "West-Vlaanderen",
+    "postcodes": "8870",
+    "parts": [
+      "Izegem",
+      "Emelgem",
+      "Kachtem"
+    ]
+  },
+  {
+    "name": "Kuurne",
+    "km": 9,
+    "province": "West-Vlaanderen",
+    "postcodes": "8520",
+    "parts": []
+  },
+  {
+    "name": "Tielt",
+    "km": 9,
+    "province": "West-Vlaanderen",
+    "postcodes": "8700, 8760",
+    "parts": [
+      "Tielt",
+      "Aarsele",
+      "Kanegem",
+      "Meulebeke",
+      "Schuiferskapelle"
+    ]
+  },
+  {
+    "name": "Pittem",
+    "km": 10,
+    "province": "West-Vlaanderen",
+    "postcodes": "8740",
+    "parts": [
+      "Pittem",
+      "Egem"
+    ]
+  },
+  {
+    "name": "Ardooie",
+    "km": 11,
+    "province": "West-Vlaanderen",
+    "postcodes": "8850, 8851",
+    "parts": [
+      "Ardooie",
+      "Koolskamp"
+    ]
+  },
+  {
+    "name": "Kortrijk",
+    "km": 12,
+    "province": "West-Vlaanderen",
+    "postcodes": "8500, 8501, 8510, 8511",
+    "parts": [
+      "Kortrijk",
+      "Aalbeke",
+      "Bellegem",
+      "Bissegem",
+      "Heule",
+      "Kooigem",
+      "Marke",
+      "Rollegem"
+    ]
+  },
+  {
+    "name": "Zwevegem",
+    "km": 12,
+    "province": "West-Vlaanderen",
+    "postcodes": "8550, 8551, 8552, 8553, 8554",
+    "parts": [
+      "Zwevegem",
+      "Heestert",
+      "Moen",
+      "Otegem",
+      "Sint-Denijs"
+    ]
+  },
+  {
+    "name": "Anzegem",
+    "km": 14,
+    "province": "West-Vlaanderen",
+    "postcodes": "8570, 8572, 8573",
+    "parts": [
+      "Anzegem",
+      "Gijzelbrechtegem",
+      "Ingooigem",
+      "Kaster",
+      "Tiegem",
+      "Vichte"
+    ]
+  },
+  {
+    "name": "Kruisem",
+    "km": 14,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9750, 9770, 9771, 9772",
+    "parts": [
+      "Huise",
+      "Kruishoutem",
+      "Nokere",
+      "Ouwegem",
+      "Wannegem-Lede",
+      "Zingem"
+    ]
+  },
+  {
+    "name": "Wortegem-Petegem",
+    "km": 14,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9790",
+    "parts": [
+      "Elsegem",
+      "Moregem",
+      "Ooike",
+      "Petegem-aan-de-Schelde",
+      "Wortegem"
+    ]
+  },
+  {
+    "name": "Deinze",
+    "km": 15,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9800, 9850",
+    "parts": [
+      "Deinze",
+      "Astene",
+      "Bachte-Maria-Leerne",
+      "Gottem",
+      "Grammene",
+      "Hansbeke",
+      "Landegem",
+      "Meigem",
+      "Merendree",
+      "Nevele",
+      "Petegem-aan-de-Leie",
+      "Poesele",
+      "Sint-Martens-Leerne",
+      "Vinkt",
+      "Vosselare",
+      "Wontergem",
+      "Zeveren"
+    ]
+  },
+  {
+    "name": "Roeselare",
+    "km": 15,
+    "province": "West-Vlaanderen",
+    "postcodes": "8800",
+    "parts": [
+      "Roeselare",
+      "Beveren",
+      "Oekene",
+      "Rumbeke"
+    ]
+  },
+  {
+    "name": "Wevelgem",
+    "km": 16,
+    "province": "West-Vlaanderen",
+    "postcodes": "8560",
+    "parts": [
+      "Wevelgem",
+      "Gullegem",
+      "Moorsele"
+    ]
+  },
+  {
+    "name": "Wingene",
+    "km": 16,
+    "province": "West-Vlaanderen",
+    "postcodes": "8750, 8755",
+    "parts": [
+      "Wingene",
+      "Ruiselede",
+      "Zwevezele"
+    ]
+  },
+  {
+    "name": "Ledegem",
+    "km": 17,
+    "province": "West-Vlaanderen",
+    "postcodes": "8880",
+    "parts": [
+      "Ledegem",
+      "Rollegem-Kapelle",
+      "Sint-Eloois-Winkel"
+    ]
+  },
+  {
+    "name": "Avelgem",
+    "km": 18,
+    "province": "West-Vlaanderen",
+    "postcodes": "8580, 8581, 8582, 8583",
+    "parts": [
+      "Avelgem",
+      "Bossuit",
+      "Kerkhove",
+      "Outrijve",
+      "Waarmaarde"
+    ]
+  },
+  {
+    "name": "Hooglede",
+    "km": 19,
+    "province": "West-Vlaanderen",
+    "postcodes": "8830",
+    "parts": [
+      "Hooglede",
+      "Gits"
+    ]
+  },
+  {
+    "name": "Lichtervelde",
+    "km": 19,
+    "province": "West-Vlaanderen",
+    "postcodes": "8810",
+    "parts": []
+  },
+  {
+    "name": "Nazareth-De Pinte",
+    "km": 19,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9810, 9840",
+    "parts": [
+      "De Pinte",
+      "Eke",
+      "Nazareth",
+      "Zevergem"
+    ]
+  },
+  {
+    "name": "Aalter",
+    "km": 20,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9880, 9881, 9910",
+    "parts": [
+      "Aalter",
+      "Bellem",
+      "Knesselare",
+      "Lotenhulle",
+      "Poeke",
+      "Ursel"
+    ]
+  },
+  {
+    "name": "Kluisbergen",
+    "km": 20,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9690",
+    "parts": [
+      "Berchem",
+      "Kwaremont",
+      "Ruien",
+      "Zulzeke"
+    ]
+  },
+  {
+    "name": "Menen",
+    "km": 20,
+    "province": "West-Vlaanderen",
+    "postcodes": "8930",
+    "parts": [
+      "Menen",
+      "Lauwe",
+      "Rekkem"
+    ]
+  },
+  {
+    "name": "Moorslede",
+    "km": 20,
+    "province": "West-Vlaanderen",
+    "postcodes": "8890",
+    "parts": [
+      "Moorslede",
+      "Dadizele"
+    ]
+  },
+  {
+    "name": "Oudenaarde",
+    "km": 21,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9700",
+    "parts": [
+      "Oudenaarde",
+      "Bevere",
+      "Edelare",
+      "Eine",
+      "Ename",
+      "Heurne",
+      "Leupegem",
+      "Mater",
+      "Melden",
+      "Mullem",
+      "Nederename",
+      "Volkegem",
+      "Welden"
+    ]
+  },
+  {
+    "name": "Spiere-Helkijn",
+    "km": 22,
+    "province": "West-Vlaanderen",
+    "postcodes": "8587",
+    "parts": [
+      "Spiere",
+      "Helkijn"
+    ]
+  },
+  {
+    "name": "Gavere",
+    "km": 23,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9890",
+    "parts": [
+      "Gavere",
+      "Asper",
+      "Baaigem",
+      "Dikkelvenne",
+      "Semmerzake",
+      "Vurste"
+    ]
+  },
+  {
+    "name": "Staden",
+    "km": 23,
+    "province": "West-Vlaanderen",
+    "postcodes": "8840",
+    "parts": [
+      "Staden",
+      "Oostnieuwkerke",
+      "Westrozebeke"
+    ]
+  },
+  {
+    "name": "Torhout",
+    "km": 23,
+    "province": "West-Vlaanderen",
+    "postcodes": "8820",
+    "parts": []
+  },
+  {
+    "name": "Beernem",
+    "km": 24,
+    "province": "West-Vlaanderen",
+    "postcodes": "8730",
+    "parts": [
+      "Beernem",
+      "Oedelem",
+      "Sint-Joris"
+    ]
+  },
+  {
+    "name": "Kortemark",
+    "km": 24,
+    "province": "West-Vlaanderen",
+    "postcodes": "8610",
+    "parts": [
+      "Kortemark",
+      "Handzame",
+      "Werken",
+      "Zarren"
+    ]
+  },
+  {
+    "name": "Sint-Martens-Latem",
+    "km": 24,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9830, 9831",
+    "parts": [
+      "Sint-Martens-Latem",
+      "Deurle"
+    ]
+  },
+  {
+    "name": "Maarkedal",
+    "km": 25,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9680, 9681, 9688",
+    "parts": [
+      "Etikhove",
+      "Maarke-Kerkem",
+      "Nukerke",
+      "Schorisse"
+    ]
+  },
+  {
+    "name": "Zonnebeke",
+    "km": 25,
+    "province": "West-Vlaanderen",
+    "postcodes": "8980",
+    "parts": [
+      "Zonnebeke",
+      "Beselare",
+      "Geluveld",
+      "Passendale",
+      "Zandvoorde"
+    ]
+  },
+  {
+    "name": "Wervik",
+    "km": 26,
+    "province": "West-Vlaanderen",
+    "postcodes": "8940",
+    "parts": [
+      "Wervik",
+      "Geluwe"
+    ]
+  },
+  {
+    "name": "Oostkamp",
+    "km": 27,
+    "province": "West-Vlaanderen",
+    "postcodes": "8020",
+    "parts": [
+      "Oostkamp",
+      "Hertsberge",
+      "Ruddervoorde",
+      "Waardamme"
+    ]
+  },
+  {
+    "name": "Ronse",
+    "km": 27,
+    "province": "Oost-Vlaanderen",
+    "postcodes": "9600",
+    "parts": []
+  }
+];

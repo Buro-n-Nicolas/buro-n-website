@@ -1,5 +1,5 @@
 import {Fragment} from 'react';
-import {ARCHITECTEN, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
+import {ARCHITECTEN, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, VALUES, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
 import {Compare} from '../components/Compare';
 import {openCookieSettings} from '../components/Cookies';
@@ -395,6 +395,74 @@ export function VoorArchitecten() {
         </section>
       </section>
       <Close title="Stuur de plannen van uw volgende project door." />
+    </>
+  );
+}
+
+export function Werkgebied() {
+  const bands: [string, number, number][] = [
+    ['Tot 10 km', 0, 10],
+    ['10 tot 20 km', 10, 20],
+    ['20 tot 30 km', 20, 31],
+  ];
+  return (
+    <>
+      <PageHead
+        title="EPB-verslaggever en architect in uw buurt."
+        lead="Buro-N werkt vanuit Oostrozebeke in een straal van ongeveer 30 km: van Tielt, Roeselare en Izegem tot Kortrijk, Waregem, Deinze en Oudenaarde. Voor EPB-verslaggeving, ventilatieverslaggeving en architectuur bij nieuwbouw en renovatie."
+      />
+      <section className="section--s" aria-label="Diensten in uw gemeente">
+        <section className="container grid">
+          <ul className="tips">
+            <li>
+              <h3>EPB- en ventilatieverslaggeving</h3>
+              <p>
+                Startverklaring, ventilatievoorontwerp, opvolging en EPB-aangifte. <a className="link" href="/epb/">Meer over EPB</a>
+              </p>
+            </li>
+            <li>
+              <h3>Architectuur</h3>
+              <p>
+                Ontwerp en begeleiding van nieuwbouw, verbouwing en renovatie. <a className="link" href="/architectuur/">Bekijk de projecten</a>
+              </p>
+            </li>
+            <li>
+              <h3>Voor architecten</h3>
+              <p>
+                EPB-verslaggeving voor de projecten van uw bureau. <a className="link" href="/epb/voor-architecten/">Zo werken we samen</a>
+              </p>
+            </li>
+          </ul>
+        </section>
+      </section>
+      {bands.map(([label, lo, hi]) => (
+        <section key={label} className="section" aria-labelledby={`wg-${lo}`}>
+          <section className="container grid">
+            <header className="head">
+              <h2 id={`wg-${lo}`}>{label} van Oostrozebeke</h2>
+            </header>
+            <ul className="towns">
+              {WERKGEBIED.filter((g) => g.km >= lo && g.km < hi).map((g) => (
+                <li key={g.name}>
+                  <h3>{g.name}</h3>
+                  <p className="towns__meta">
+                    {g.km === 0 ? 'Thuisbasis van Buro-N' : `± ${g.km} km`} · {g.postcodes} · {g.province}
+                  </p>
+                  {g.parts.length > 1 && <p className="towns__parts">{g.parts.join(', ')}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </section>
+      ))}
+      <section className="section--s" aria-label="Uw gemeente niet gevonden">
+        <section className="container grid">
+          <p className="muted" style={{gridColumn: '1 / span 8'}}>
+            Afstanden in vogelvlucht vanaf het centrum van Oostrozebeke. Staat uw gemeente er niet bij? Vraag het gerust, voor grotere projecten komen we ook verder.
+          </p>
+        </section>
+      </section>
+      <Close title="Bouwt of verbouwt u in de buurt? We komen graag langs." />
     </>
   );
 }

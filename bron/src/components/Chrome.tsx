@@ -7,7 +7,7 @@ import {openCookieSettings} from './Cookies';
 const MENU: {title: string; links: {label: string; href: string}[]}[] = [
   {title: 'Architectuur', links: [{label: 'Architectuur en projecten', href: '/architectuur/'}, {label: 'Werkwijze', href: '/architectuur/werkwijze/'}]},
   {title: 'EPB en ventilatie', links: [{label: 'EPB uitgelegd', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}]},
-  {title: 'Buro-N', links: [{label: 'Veelgestelde vragen', href: '/faq/'}, {label: 'Klantenzone', href: '/klantenzone/'}]},
+  {title: 'Buro-N', links: [{label: 'Werkgebied', href: '/werkgebied/'}, {label: 'Veelgestelde vragen', href: '/faq/'}, {label: 'Klantenzone', href: '/klantenzone/'}]},
 ];
 
 export function Nav({route}: {route: Route}) {
@@ -95,6 +95,7 @@ export function Footer() {
           </nav>
           <nav className="footer__col" aria-label="Over deze site">
             <h2>Klanten</h2>
+            <a href="/werkgebied/">Werkgebied</a>
             <a href="/klantenzone/">Klantenzone</a>
             <a href="/privacy/">Privacy en cookies</a>
             <button type="button" onClick={openCookieSettings}>
