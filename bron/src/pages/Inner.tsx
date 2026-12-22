@@ -334,31 +334,36 @@ export function VoorArchitecten() {
         <section className="container grid">
           <header className="head--split">
             <h2 id="s-title">Werkwijze, stap voor stap</h2>
-            <p className="lead">Per fase: wanneer het gebeurt, wat wij doen en wat we van u nodig hebben. Voor nieuwbouw, ingrijpende energetische renovatie (IER) en renovatie.</p>
+            <p className="lead">Klik een fase open: wanneer ze gebeurt, wat wij doen en wat we van u nodig hebben. Voor nieuwbouw, ingrijpende energetische renovatie (IER) en renovatie.</p>
           </header>
           <ol className="phases">
-            {ARCHITECTEN.phases.map((f) => (
-              <li key={f.title} className="phase">
-                <header className="phase__head">
-                  <h3>{f.title}</h3>
-                  <span className="phase__when">{f.when}</span>
-                </header>
-                <section className="phase__col">
-                  <h4>Wat wij doen</h4>
-                  <ul>
-                    {f.we.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </section>
-                <section className="phase__col">
-                  <h4>Wat we van u nodig hebben</h4>
-                  <ul>
-                    {f.you.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </section>
+            {ARCHITECTEN.phases.map((f, i) => (
+              <li key={f.title}>
+                <details className="phase" open={i === 0}>
+                  <summary className="phase__head">
+                    <span className="phase__nr">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>{f.title}</h3>
+                    <span className="phase__when">{f.when}</span>
+                  </summary>
+                  <section className="phase__body">
+                    <section className="phase__col">
+                      <h4>Wat wij doen</h4>
+                      <ul>
+                        {f.we.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </section>
+                    <section className="phase__col">
+                      <h4>Wat we van u nodig hebben</h4>
+                      <ul>
+                        {f.you.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  </section>
+                </details>
               </li>
             ))}
           </ol>

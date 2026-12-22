@@ -88,27 +88,34 @@ export function Doors() {
     }
     if (fine.matches && !reduce && !seen) {
       intro = true;
-      el.classList.add('is-intro');
-      timers = [
-        window.setTimeout(() => {
-          el.style.setProperty('--open-a', '0.6');
-          el.style.setProperty('--open-e', '0.6');
-          el.classList.add('is-peek');
-        }, 1100),
-        window.setTimeout(() => {
-          el.classList.remove('is-peek');
-          el.style.setProperty('--open-a', '0');
-          el.style.setProperty('--open-e', '0');
-        }, 2500),
-        window.setTimeout(() => {
-          el.classList.remove('is-intro');
-          intro = false;
-        }, 3300),
-      ];
+      el.classList.add('is-intro', 'is-anim');
+      // Pas openen als de foto echt klaar is, anders verschijnt ze halverwege de beweging.
+      const img = el.querySelector<HTMLImageElement>('.door--arch img');
+      const ready = img ? img.decode().catch(() => undefined) : Promise.resolve();
+      const start = performance.now();
+      ready.then(() => {
+        if (!intro) return;
+        const wait = Math.max(0, 1000 - (performance.now() - start));
+        timers.push(
+          window.setTimeout(() => {
+            el.style.setProperty('--open-a', '0.6');
+            el.style.setProperty('--open-e', '0.6');
+          }, wait),
+          window.setTimeout(() => {
+            el.style.setProperty('--open-a', '0');
+            el.style.setProperty('--open-e', '0');
+          }, wait + 1700),
+          window.setTimeout(() => {
+            el.classList.remove('is-intro', 'is-anim');
+            intro = false;
+          }, wait + 2900),
+        );
+      });
     }
 
     return () => {
       cancelAnimationFrame(raf);
+      intro = false;
       timers.forEach(clearTimeout);
       el.removeEventListener('click', onClick);
       el.removeEventListener('pointermove', onMove);

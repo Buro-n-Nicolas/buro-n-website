@@ -424,12 +424,12 @@ details:not([open]) > :not(summary) { display: none; }
   .js .door--arch .door__img { clip-path: inset(0 calc((1 - var(--open-a)) * 100%) 0 0); }
   .js .door--epb .door__img { clip-path: inset(0 0 0 calc((1 - var(--open-e)) * 100%)); }
   .js .doors.is-a .door--arch .door__title, .js .doors.is-a .door--arch .door__line, .js .doors.is-a .door--arch .door__go { color: var(--color-board-type); }
-  .js .doors.is-peek .door__img { transition: clip-path 900ms var(--ease-in-out); }
+  .js .doors.is-anim .door__img { transition: clip-path 1100ms var(--ease-in-out); will-change: clip-path; }
   .js .doors.is-intro .door { animation: door-in 900ms var(--ease-out) both; }
   .js .doors.is-intro .door--epb { animation-delay: 180ms; }
 }
 @keyframes door-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.js .doors:not(.is-peek) .door__img { transition: none; }
+.js .doors:not(.is-anim) .door__img { transition: none; }
 
 .doors__foot { color: var(--color-ink-2); }
 
@@ -449,13 +449,24 @@ details:not([open]) > :not(summary) { display: none; }
 @media (prefers-reduced-motion: reduce) { .door, .door__img, .door__text, .door__title { transition: none; animation: none !important; } }
 
 
-/* Werkwijze voor architecten: fasen met wie wat doet */
-.phases { grid-column: 1 / -1; list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; counter-reset: fase; border-top: var(--rule-hair) solid var(--color-print); }
-.phase { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule-2); counter-increment: fase; }
-.phase__head { display: grid; gap: var(--space-2xs); align-content: start; }
-.phase__head::before { content: counter(fase, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-accent-2); }
-.phase__head h3 { margin: 0; font-size: var(--text-title); }
+/* Werkwijze voor architecten: fasen als uitklapbare rijen */
+.phases { grid-column: 1 / -1; list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; border-top: var(--rule-hair) solid var(--color-print); }
+.phases > li { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.phase__head { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto 1.5rem; align-items: center; gap: var(--space-md); min-height: 76px; padding-block: var(--space-sm); cursor: pointer; list-style: none; }
+.phase__head::-webkit-details-marker { display: none; }
+.phase__head::after { content: ''; justify-self: end; width: 12px; height: 12px; border-right: 1.5px solid var(--color-muted); border-bottom: 1.5px solid var(--color-muted); transform: rotate(45deg) translateY(-3px); transition: transform var(--dur-short) var(--ease-out); }
+.phase[open] .phase__head::after { transform: rotate(225deg) translateY(-3px); }
+.phase__head:hover h3 { color: var(--color-accent-2); }
+.phase__head:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.phase__nr { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-accent-2); }
+.phase__head h3 { margin: 0; font-size: var(--text-title); transition: color var(--dur-short) var(--ease-out); }
 .phase__when { font-size: var(--text-sm); color: var(--color-muted); }
+.phase__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); padding: var(--space-xs) 0 var(--space-xl) calc(3.5rem + var(--space-md)); }
 .phase__col h4 { margin: 0 0 var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
 .phase__col ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-2xs); color: var(--color-ink-2); }
-@media (max-width: 60rem) { .phase { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
+@media (max-width: 60rem) {
+  .phase__head { grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem; row-gap: var(--space-3xs); }
+  .phase__when { grid-column: 2; grid-row: 2; }
+  .phase__head::after { grid-column: 3; grid-row: 1; }
+  .phase__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-left: 0; }
+}
