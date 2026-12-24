@@ -654,3 +654,9 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 /* Projectkaarten naast elkaar: gelijke grootte, het beeld centreert op het belangrijkste deel (pos per project) */
 .cards figure { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-card); }
 .cards img { width: 100%; height: 100%; max-height: none; margin: 0; object-fit: cover; border-radius: 0; }
+
+/* Startpagina: projecten in een plat (liggend) kader, overal even groot */
+.reel__item { display: grid; align-content: center; }
+.reel__card { height: auto; align-items: stretch; }
+.reel__fig { aspect-ratio: 16 / 9; height: auto; }
+@media (max-width: 60rem) { .reel__item { display: block; } .reel__fig { aspect-ratio: 16 / 9; } }
