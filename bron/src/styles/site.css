@@ -660,3 +660,21 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 .reel__card { height: auto; align-items: stretch; }
 .reel__fig { aspect-ratio: 16 / 9; height: auto; }
 @media (max-width: 60rem) { .reel__item { display: block; } .reel__fig { aspect-ratio: 16 / 9; } }
+
+/* Startpagina: projectkaders dichter bij elkaar */
+.reel__item { display: block; height: auto; padding-block: var(--space-sm); }
+.reel { margin-top: var(--space-lg); }
+
+/* Werkwijze: de rest van de tekst schuift open onder de brede tekstkolom bij hover of focus */
+.step__text { grid-column: 3; display: grid; }
+.step__rest { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); }
+.step__rest > p { overflow: hidden; min-height: 0; margin: 0; padding-top: var(--space-2xs); color: var(--color-ink-2); }
+.steps > li:hover .step__rest, .steps > li:focus-within .step__rest { grid-template-rows: 1fr; opacity: 1; }
+.steps > li { transition: background-color var(--dur-long) var(--ease-out); }
+.steps > li:hover { background: var(--color-sky); }
+.steps > li:hover h3 { color: var(--color-brand); }
+.steps > li:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (hover: none) { .step__rest { grid-template-rows: 1fr; opacity: 1; } }
+@media (max-width: 60rem) { .step__text { grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .step__rest { transition: none; } }
+.steps > li { padding-inline: var(--space-sm); margin-inline: calc(-1 * var(--space-sm)); }

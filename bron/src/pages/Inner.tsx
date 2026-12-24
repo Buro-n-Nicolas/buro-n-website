@@ -41,6 +41,20 @@ function More({text}: {text: string}) {
   );
 }
 
+// Werkwijze: eerste zin altijd zichtbaar, de rest schuift open onder dezelfde tekstkolom bij hover of focus.
+function StepText({text}: {text: string}) {
+  const m = text.match(/^(.+?[.?!])\s+(?=[A-Z])(.*)$/s);
+  if (!m) return <section className="step__text"><p>{text}</p></section>;
+  return (
+    <section className="step__text">
+      <p>{m[1]}</p>
+      <section className="step__rest">
+        <p>{m[2]}</p>
+      </section>
+    </section>
+  );
+}
+
 const EXP_LABEL: Record<Project['expertise'], {label: string; href: string}> = {
   nieuwbouw: {label: 'Nieuwbouw', href: '/expertise/nieuwbouw/'},
   ier: {label: 'Ingrijpende renovatie', href: '/expertise/ingrijpende-renovatie/'},
@@ -181,9 +195,9 @@ export function Werkwijze() {
         <section className="container grid">
           <ol className="steps">
             {STEPS.map((s, i) => (
-              <li key={s.title} data-reveal style={{['--i' as string]: i}}>
+              <li key={s.title} data-reveal style={{['--i' as string]: i}} tabIndex={0}>
                 <h3>{s.title}</h3>
-                <More text={s.text} />
+                <StepText text={s.text} />
               </li>
             ))}
           </ol>
@@ -352,9 +366,9 @@ export function Epb() {
           </header>
           <ol className="steps steps--four">
             {EPB_STEPS.map((s, i) => (
-              <li key={s.title} data-reveal style={{['--i' as string]: i}}>
+              <li key={s.title} data-reveal style={{['--i' as string]: i}} tabIndex={0}>
                 <h3>{s.title}</h3>
-                <More text={s.text} />
+                <StepText text={s.text} />
               </li>
             ))}
           </ol>
