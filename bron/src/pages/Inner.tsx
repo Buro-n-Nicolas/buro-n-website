@@ -1,7 +1,7 @@
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
 import {Fragment} from 'react';
-import {AANKOOP, ARCHITECTEN, EXPERTISE, KLEIN, OVER, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, WERKWIJZE_EXTRA, type Project} from '../content';
+import {AANKOOP, ARCHITECTEN, EPB_FAQ, EXPERTISE, KLEIN, OVER, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
 import {KeyFacts} from '../components/KeyFacts';
 import {Compare} from '../components/Compare';
@@ -133,7 +133,7 @@ export function ExpertisePage({kind}: {kind: 'nieuwbouw' | 'ier'}) {
             </section>
           </section>
           <p className="muted" style={{gridColumn: '1 / -1', marginTop: 'var(--space-lg)'}}>
-            Alle eisen naast elkaar: <a className="link" href="/epb/">EPB uitgelegd</a>. Hoe we werken: <a className="link" href="/werkwijze/">werkwijze</a>.
+            Hoe we werken: <a className="link" href="/werkwijze/">werkwijze</a>.
           </p>
         </section>
       </section>
@@ -379,6 +379,25 @@ export function Epb() {
           </ul>
         </section>
       </section>
+      <section className="section" aria-labelledby="epbq-title">
+        <section className="container grid">
+          <header className="head">
+            <h2 id="epbq-title">Vragen over de eisen</h2>
+          </header>
+          <section className="faq">
+            <section aria-label="Vragen over de EPB-eisen">
+              <section>
+                {EPB_FAQ.map((it) => (
+                  <details key={it.q}>
+                    <summary>{it.q}</summary>
+                    <p>{it.a}</p>
+                  </details>
+                ))}
+              </section>
+            </section>
+          </section>
+        </section>
+      </section>
       <section className="section--s" aria-label="Voor architecten">
         <section className="container grid">
           <p className="lead" style={{gridColumn: '1 / -1'}}>
@@ -561,7 +580,7 @@ export function KleineVerbouwingen() {
         title="Renovatie en regularisatie."
         lead="Een dakuitbouw, een aanbouw, een nieuwe indeling of een regularisatie. Voor kleine projecten rekenen we per uur, niet als percentage van de bouwkost."
       />
-      <KeyFacts items={[{k: 'Per uur', v: 'Geen percentage van de bouwkost'}, {k: 'Inschatting', v: 'Vooraf, na de kennismaking'}, {k: 'EPB inbegrepen', v: 'Door dezelfde persoon'}, {k: 'Omgevingsloket', v: 'Dossier volledig opgemaakt'}]} />
+      <KeyFacts items={[{k: 'Per uur', v: 'Geen percentage van de bouwkost'}, {k: 'Inschatting', v: 'Vooraf, na de kennismaking'}, {k: 'Vaste partners', v: 'Stabiliteit en veiligheid'}, {k: 'Omgevingsloket', v: 'Dossier volledig opgemaakt'}]} />
       <section className="section" aria-labelledby="k-title">
         <section className="container grid">
           <header className="head">

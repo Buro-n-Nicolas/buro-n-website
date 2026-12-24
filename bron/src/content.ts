@@ -893,13 +893,13 @@ export const KLEIN = {
     {title: 'Dakuitbouw en zolder', text: 'Van zolder naar volwaardige verdieping.'},
     {title: 'Aanbouw of uitbreiding', text: 'Extra leefruimte, keuken of slaapkamer.'},
     {title: 'Nieuwe indeling', text: 'Ruimtes openmaken, verplaatsen of samenvoegen.'},
-    {title: 'Gevel en ramen', text: 'Nieuwe ramen, gevel of buitenisolatie, met oog voor EPB.'},
+    {title: 'Gevel en ramen', text: 'Nieuwe ramen, een nieuwe gevel of buitenisolatie.'},
     {title: 'Melding of vergunning', text: 'We kiezen de juiste procedure en maken het dossier op.'},
   ],
   why: [
     {title: 'Per uur, niet per percentage', text: 'U betaalt de tijd die uw project echt vraagt. Een percentage van de bouwkost past slecht bij kleine werken.'},
     {title: 'Vooraf een inschatting', text: 'U weet vooraf hoeveel uren het ongeveer vraagt.'},
-    {title: 'EPB in dezelfde beweging', text: 'Is er een EPB- of ventilatieverslag nodig, dan doen we dat zelf.'},
+    {title: 'Vaste partners', text: 'Stabiliteit en veiligheid regelen we op vraag, zodat u één aanspreekpunt houdt.'},
   ],
   steps: [
     {title: 'Kennismaking ter plaatse', text: 'We bekijken de woning en bespreken wat u wil, en wat mag.'},
@@ -912,7 +912,6 @@ export const KLEIN = {
     {q: 'Wat is een regularisatie?', a: 'Een vergunning aanvragen voor werken die al uitgevoerd zijn zonder de nodige vergunning. De gemeente beoordeelt het dossier zoals een gewone aanvraag.'},
     {q: 'Heb ik een architect nodig voor een kleine verbouwing?', a: 'Voor vergunningsplichtige werken is in Vlaanderen in de regel een architect verplicht. Er zijn uitzonderingen, bijvoorbeeld voor sommige werken met een melding. Dat bekijken we samen bij de kennismaking.'},
     {q: 'Wat kost een architect per uur bij Buro-N?', a: 'We werken met een vast uurtarief. Na de kennismaking krijgt u een inschatting van het aantal uren voor uw project.'},
-    {q: 'Moet er bij mijn verbouwing een EPB-verslag komen?', a: 'Dat hangt af van de werken. We bekijken het meteen mee, en als het nodig is maken we het zelf op.'},
     {q: 'Hoe lang duurt een vergunningsaanvraag?', a: 'Dat hangt af van de procedure en de gemeente. We dienen het dossier zo snel mogelijk in en houden u op de hoogte.'},
   ],
 };
@@ -947,46 +946,56 @@ export const AANKOOP = {
 // Expertise-pagina's. Eisen uit EPB_TABLE (aanvraag vanaf 2025).
 export const EXPERTISE = {
   nieuwbouw: {
-    lead: 'Een nieuwe woning of een bedrijfsgebouw, van eerste schets tot oplevering. Ontwerp en EPB lopen van bij de start samen.',
+    lead: 'Een nieuwe woning op maat, van uw perceel en uw wensen tot de oplevering. Ontwerp, vergunning en werfopvolging bij één architect.',
     facts: [
-      {k: 'E30', v: 'Maximaal E-peil, woning'},
-      {k: 'S28', v: 'Maximaal S-peil'},
-      {k: '15 kWh/m²', v: 'Zonne-energie per jaar'},
-      {k: 'Geen gas', v: 'Geen aardgasaansluiting'},
+      {k: 'Op maat', v: 'Ontworpen rond uw manier van wonen'},
+      {k: 'Eén aanspreekpunt', v: 'Van schets tot oplevering'},
+      {k: 'Vaste partners', v: 'Stabiliteit en veiligheid op vraag'},
+      {k: 'Offerte', v: 'Op maat, na de kennismaking'},
     ],
     tasks: [
-      {title: 'Ontwerp', text: 'Indeling, volume en lichtinval, met een eerste EPB-berekening al op schets.'},
-      {title: 'Omgevingsvergunning', text: 'Het dossier, samen met de voorafberekening en het ventilatievoorontwerp.'},
-      {title: 'Uitvoering', text: 'Detailplannen, offertes vergelijken en werfopvolging. Stabiliteit en veiligheid via vaste partners.'},
-      {title: 'Oplevering', text: 'Luchtdichtheidstest, ventilatieprestatieverslag, EPB-aangifte en EPC Bouw.'},
+      {title: 'Perceel en wensen', text: 'We bekijken wat er op uw perceel mag en bespreken hoe u wil wonen, wat u nodig hebt en welk budget u voor ogen hebt.'},
+      {title: 'Ontwerp', text: 'Indeling, volume, lichtinval en materialen. We schetsen, bespreken en verfijnen tot het ontwerp klopt.'},
+      {title: 'Omgevingsvergunning', text: 'We maken het volledige dossier op en dienen het in via het Omgevingsloket.'},
+      {title: 'Uitvoering en oplevering', text: 'Detailplannen, offertes van aannemers vergelijken, werfopvolging en de oplevering. Stabiliteit en veiligheid via vaste partners.'},
     ],
     faq: [
-      {q: 'Welke EPB-eisen gelden voor een nieuwe woning?', a: 'Voor een aanvraag vanaf 2025: maximaal E30 en S28, minstens 15 kWh/m² per jaar zonne-energie en geen aardgasaansluiting. De eisen hangen af van het aanvraagjaar; we checken ze voor uw dossier.'},
-      {q: 'Ontwerpt Buro-N ook bedrijfsgebouwen?', a: 'Ja, nieuwbouw en renovatie van woningen en bedrijfsgebouwen. Voor bedrijfsgebouwen gelden andere EPB-eisen; die bekijken we per project.'},
-      {q: 'Hoe wordt de prijs bepaald?', a: 'Grotere projecten krijgen een offerte op maat. De EPB- en ventilatieverslaggeving zit daar in dezelfde beweging bij.'},
+      {q: 'Waar begin ik met een nieuwbouwwoning?', a: 'Bij uw perceel en uw wensen. In een eerste gesprek bekijken we wat er op het perceel mag, hoe u wil wonen en welk budget u voor ogen hebt.'},
+      {q: 'Ontwerpt Buro-N ook bedrijfsgebouwen?', a: 'Ja, nieuwbouw en renovatie van woningen en bedrijfsgebouwen.'},
+      {q: 'Wie regelt stabiliteit en veiligheidscoördinatie?', a: 'Daarvoor werken we met vaste partners. Op vraag regelen we dat mee, zodat u één aanspreekpunt houdt.'},
+      {q: 'Hoe wordt de prijs bepaald?', a: 'Een nieuwbouw krijgt een offerte op maat, na een eerste kennismaking.'},
     ],
   },
   ier: {
-    lead: 'Een grondige renovatie waarbij een bestaand gebouw energetisch bijna als nieuw wordt. Minstens 75% van de buitenschil wordt (na)geïsoleerd en de verwarming volledig vervangen.',
+    lead: 'Een bestaande woning grondig vernieuwen: dak, gevels, ramen, technieken en vaak een nieuwe indeling. We houden wat goed is en bouwen daarop verder.',
     facts: [
-      {k: 'E60', v: 'Maximaal E-peil, woning'},
-      {k: '75%', v: 'Van de buitenschil geïsoleerd'},
-      {k: 'Nieuwe verwarming', v: 'Rendement min. 130%'},
-      {k: '20 kWh/m²', v: 'Hernieuwbare energie per jaar'},
+      {k: 'Opmeting', v: 'De bestaande toestand in kaart'},
+      {k: 'Renovatieplan', v: 'Welke werken, in welke volgorde'},
+      {k: 'Vaste partners', v: 'Stabiliteit en veiligheid op vraag'},
+      {k: 'Eén aanspreekpunt', v: 'Van opmeting tot oplevering'},
     ],
     tasks: [
       {title: 'Bestaande toestand', text: 'We meten op en bekijken wat er is: muren, dak, vloer, ramen en technieken.'},
-      {title: 'Renovatieplan', text: 'Welke ingrepen het meest opleveren, en of uw renovatie ingrijpend is of niet.'},
-      {title: 'Ontwerp en vergunning', text: 'Nieuwe indeling, gevel en isolatie, met de EPB-berekening erbij.'},
-      {title: 'Uitvoering en aangifte', text: 'Opvolging op de werf, ventilatieprestatieverslag en EPB-aangifte.'},
+      {title: 'Renovatieplan', text: 'Welke ingrepen het meest opleveren, en in welke volgorde ze het best gebeuren.'},
+      {title: 'Ontwerp en vergunning', text: 'Nieuwe indeling, gevel, dak en isolatie. Waar nodig maken we het vergunningsdossier op.'},
+      {title: 'Uitvoering', text: 'Offertes vergelijken, opvolging op de werf en de oplevering.'},
     ],
     faq: [
-      {q: 'Wanneer is mijn renovatie ingrijpend?', a: 'Wanneer minstens 75% van de buitenschil (na)geïsoleerd wordt én de verwarmingsinstallatie volledig vervangen wordt. Bron: EPB-pedia, Vlaamse overheid.'},
-      {q: 'Welke eisen gelden dan?', a: 'Voor een woning met een aanvraag vanaf 2025: maximaal E60, minimale U-waarden en ventilatie, minstens 20 kWh/m² per jaar hernieuwbare energie en een installatierendement van minstens 130%. Een ketel alleen volstaat dan niet.'},
-      {q: 'Moet ik ingrijpend renoveren na een aankoop?', a: 'Bij een woning met EPC-label E of F geldt de renovatieplicht: binnen 6 jaar minstens label D. Dat is niet hetzelfde als een ingrijpende energetische renovatie, maar beide kunnen samen gaan.'},
+      {q: 'Kan ik in fasen renoveren?', a: 'Dat kan. In het renovatieplan leggen we vast in welke volgorde de werken het best gebeuren, zodat niets later opnieuw moet.'},
+      {q: 'Heb ik een omgevingsvergunning nodig?', a: 'Dat hangt af van de werken. Wijzigingen aan gevel of volume vragen meestal een vergunning, sommige werken binnenin niet. We bekijken het voor uw woning.'},
+      {q: 'Kunnen we eerst samen gaan kijken?', a: 'Ja. We starten met een kennismaking ter plaatse, zodat we de woning en uw plannen samen kunnen bekijken.'},
     ],
   },
 };
+
+// Vragen over de EPB-eisen per type werk: staan op de EPB-pagina, niet bij de architectuur.
+export const EPB_FAQ = [
+  {q: 'Welke EPB-eisen gelden voor een nieuwe woning?', a: 'Voor een aanvraag vanaf 2025: maximaal E30 en S28, minstens 15 kWh/m² per jaar zonne-energie en geen aardgasaansluiting. De eisen hangen af van het aanvraagjaar; we checken ze voor uw dossier.'},
+  {q: 'Wanneer is een renovatie ingrijpend (IER)?', a: 'Wanneer minstens 75% van de buitenschil (na)geïsoleerd wordt én de verwarmingsinstallatie volledig vervangen wordt. Bron: EPB-pedia, Vlaamse overheid.'},
+  {q: 'Welke eisen gelden bij een ingrijpende energetische renovatie?', a: 'Voor een woning met een aanvraag vanaf 2025: maximaal E60, minimale U-waarden en ventilatie, minstens 20 kWh/m² per jaar hernieuwbare energie en een installatierendement van minstens 130%. Een ketel alleen volstaat dan niet.'},
+  {q: 'Moet er bij een kleinere verbouwing een EPB-verslag komen?', a: 'Dat hangt af van de werken. We bekijken het meteen mee, en als het nodig is maken we het zelf op.'},
+  {q: 'Gelden voor bedrijfsgebouwen andere eisen?', a: 'Ja. Voor bedrijfsgebouwen gelden andere EPB-eisen; die bekijken we per project.'},
+];
 
 // Over Buro-N: enkel feiten die Nicolas zelf gaf.
 export const OVER = {

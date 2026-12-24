@@ -1,4 +1,4 @@
-import {AANKOOP, ARCHITECTEN, EPB_TABLE, EXPERTISE, FAQ, KLEIN, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
+import {AANKOOP, ARCHITECTEN, EPB_FAQ, EPB_TABLE, EXPERTISE, FAQ, KLEIN, WERKGEBIED, PROJECTS, SITE, type Route} from './content';
 
 export type Meta = {title: string; description: string; image: string; noindex?: boolean; jsonld: object[]};
 
@@ -80,7 +80,7 @@ export function metaFor(route: Route): Meta {
     case '/expertise/renovatie-en-regularisatie/':
       return {
         title: 'Architect renovatie, dakuitbouw en regularisatie | Buro-N',
-        description: 'Architect voor kleine verbouwingen, dakuitbouw, aanbouw en regularisatie in de regio Tielt, Roeselare en Kortrijk. Per uur, niet per percentage. EPB inbegrepen.',
+        description: 'Architect voor kleine verbouwingen, dakuitbouw, aanbouw en regularisatie in de regio Tielt, Roeselare en Kortrijk. Per uur, niet per percentage.',
         image: '/img/project-2-foto-1.jpg',
         jsonld: [
           crumbs([['Home', '/'], ['Renovatie en regularisatie', '/expertise/renovatie-en-regularisatie/']]),
@@ -102,14 +102,14 @@ export function metaFor(route: Route): Meta {
     case '/expertise/nieuwbouw/':
       return {
         title: 'Architect nieuwbouw woning en bedrijfsgebouw | Buro-N',
-        description: 'Nieuwbouw van woningen en bedrijfsgebouwen in de regio Tielt, Roeselare en Kortrijk. Ontwerp, vergunning en EPB (E30, S28) van bij de eerste schets.',
+        description: 'Architect voor uw nieuwbouwwoning in de regio Tielt, Roeselare en Kortrijk. Van perceel en eerste schets tot vergunning, werfopvolging en oplevering.',
         image: '/img/project-1-hero.jpg',
         jsonld: [crumbs([['Home', '/'], ['Nieuwbouw', '/expertise/nieuwbouw/']]), {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: EXPERTISE.nieuwbouw.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))}],
       };
     case '/expertise/ingrijpende-renovatie/':
       return {
-        title: 'Ingrijpende energetische renovatie (IER) | Buro-N, architect en EPB',
-        description: 'Ingrijpende energetische renovatie: 75% van de buitenschil isoleren en de verwarming vervangen, maximaal E60. Architect en EPB-verslaggever in één.',
+        title: 'Architect ingrijpende renovatie woning | Buro-N, Oostrozebeke',
+        description: 'Een bestaande woning grondig vernieuwen: opmeting, renovatieplan, ontwerp, vergunning en werfopvolging. Architect in de regio Tielt, Roeselare en Kortrijk.',
         image: '/img/project-1-hero.jpg',
         jsonld: [crumbs([['Home', '/'], ['Ingrijpende renovatie', '/expertise/ingrijpende-renovatie/']]), {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: EXPERTISE.ier.faq.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))}],
       };
@@ -125,7 +125,7 @@ export function metaFor(route: Route): Meta {
         title: 'EPB-verslaggever West-Vlaanderen | Buro-N, Oostrozebeke',
         description: `Erkend EPB-verslaggever (${SITE.ep}) voor nieuwbouw en renovatie: startverklaring, EPB-aangifte en ventilatieverslag aan een vaste prijs per project.`,
         image: '/img/project-2-foto-1.jpg',
-        jsonld: [crumbs([['Home', '/'], ['EPB', '/epb/']]), {'@context': 'https://schema.org', '@type': 'Article', headline: 'Wat de EPB-regels betekenen voor uw bouw of verbouwing', about: 'EPB-eisen in Vlaanderen', citation: EPB_TABLE.note}],
+        jsonld: [crumbs([['Home', '/'], ['EPB', '/epb/']]), {'@context': 'https://schema.org', '@type': 'Article', headline: 'Wat de EPB-regels betekenen voor uw bouw of verbouwing', about: 'EPB-eisen in Vlaanderen', citation: EPB_TABLE.note}, {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: EPB_FAQ.map((it) => ({'@type': 'Question', name: it.q, acceptedAnswer: {'@type': 'Answer', text: it.a}}))}],
       };
     case '/epb/voor-architecten/':
       return {

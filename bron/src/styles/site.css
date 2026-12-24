@@ -649,9 +649,7 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 .index figure, .cover, .duo figure, .duo figure:nth-child(2), .duo--one figure, .cards figure, .xp__fig, .close__fig { aspect-ratio: auto; min-height: 0; height: auto; background: none; }
 .index figure, .cover, .duo figure, .cards figure, .xp__fig, .close__fig { overflow: visible; border-radius: 0; }
 .index figure img, .cover img, .duo img, .cards img, .xp__fig img, .close__fig img { width: auto; max-width: 100%; height: auto; max-height: 82svh; margin-inline: auto; object-fit: contain; border-radius: var(--radius-card); }
-.reel__fig { display: flex; align-items: center; justify-content: center; overflow: visible; background: none; border-radius: 0; }
-.reel__fig img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-stock); }
-@media (max-width: 60rem) { .reel__fig { aspect-ratio: auto; } }
+/* Startpagina: elk project in een even groot vak, beeld gecentreerd op het belangrijkste deel (pos per project) */
 
 /* Projectkaarten naast elkaar: gelijke grootte, het beeld centreert op het belangrijkste deel (pos per project) */
 .cards figure { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-card); }

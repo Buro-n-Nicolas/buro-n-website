@@ -10,14 +10,14 @@ const ITEMS: Item[] = [
   {
     id: 'nieuwbouw',
     title: 'Nieuwbouw',
-    text: 'Een nieuwe woning of een bedrijfsgebouw, van eerste schets tot oplevering. De EPB-eisen bewaken we van bij het ontwerp: voor een woning maximaal E30 en S28.',
+    text: 'Een nieuwe woning op maat, van uw perceel en uw wensen tot de oplevering. Ontwerp, vergunning en werfopvolging bij één architect.',
     links: [{label: 'Meer over nieuwbouw', href: '/expertise/nieuwbouw/'}, {label: 'Werkwijze', href: '/werkwijze/'}],
   },
   {
     id: 'ingrijpende-renovatie',
     title: 'Ingrijpende renovatie',
-    text: 'Een grondige renovatie waarbij minstens 75% van de buitenschil (na)geïsoleerd wordt en de verwarming volledig vervangen. Voor een woning geldt dan maximaal E60.',
-    links: [{label: 'Meer over ingrijpende renovatie', href: '/expertise/ingrijpende-renovatie/'}, {label: 'EPB uitgelegd', href: '/epb/'}],
+    text: 'Een bestaande woning grondig vernieuwen: dak, gevels, ramen, technieken en vaak een nieuwe indeling. We houden wat goed is en bouwen daarop verder.',
+    links: [{label: 'Meer over ingrijpende renovatie', href: '/expertise/ingrijpende-renovatie/'}, {label: 'Werkwijze', href: '/werkwijze/'}],
     img: {src: A.slides[0].after, alt: A.slides[0].afterAlt, w: A.slides[0].w, h: A.slides[0].h, plan: true},
   },
   {
@@ -30,7 +30,7 @@ const ITEMS: Item[] = [
   {
     id: 'epb-en-ventilatie',
     title: 'EPB en ventilatie',
-    text: `Startverklaring, ventilatievoorontwerp, opvolging en EPB-aangifte, door erkend verslaggever ${SITE.ep}. Vaste prijs per dossier, ook voor architecten.`,
+    text: `Startverklaring, ventilatievoorontwerp, opvolging en EPB-aangifte, door erkend verslaggever ${SITE.ep}. Nieuwbouw: maximaal E30 en S28. Ingrijpende energetische renovatie: maximaal E60. Vaste prijs per dossier, ook voor architecten.`,
     links: [{label: 'Meer over EPB en ventilatie', href: '/epb/'}, {label: 'Voor architecten', href: '/epb/voor-architecten/'}],
   },
 ];
