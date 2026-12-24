@@ -195,7 +195,7 @@ export function Werkwijze() {
         <section className="container grid">
           <ol className="steps">
             {STEPS.map((s, i) => (
-              <li key={s.title} data-reveal style={{['--i' as string]: i}} tabIndex={0}>
+              <li key={s.title} data-reveal style={{['--i' as string]: i}} tabIndex={0} onClick={(e) => e.currentTarget.classList.toggle('is-open')}>
                 <h3>{s.title}</h3>
                 <StepText text={s.text} />
               </li>
@@ -282,7 +282,7 @@ export function ProjectPage({p}: {p: Project}) {
           {photos.length > 0 && (
             <section className={photos.length === 1 ? 'duo duo--one' : 'duo'}>
               {photos.map((ph) => (
-                <figure key={ph.src} data-photo>
+                <figure key={ph.src} data-photo style={{['--ar' as string]: ph.w / ph.h}}>
                   <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" />
                 </figure>
               ))}

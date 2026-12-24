@@ -678,3 +678,20 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 @media (max-width: 60rem) { .step__text { grid-column: 2; } }
 @media (prefers-reduced-motion: reduce) { .step__rest { transition: none; } }
 .steps > li { padding-inline: var(--space-sm); margin-inline: calc(-1 * var(--space-sm)); }
+
+/* Projectpagina: beelden naast elkaar even hoog, elk volledig zichtbaar */
+.duo, .duo--one { display: flex; align-items: flex-start; gap: var(--gap-columns); }
+.duo figure, .duo figure:nth-child(2), .duo--one figure { flex: var(--ar, 1) 1 0; min-width: 0; align-self: auto; grid-column: auto; }
+.duo img { width: 100%; height: auto; max-height: none; margin: 0; object-fit: fill; }
+.duo--one figure { flex: 0 1 auto; max-width: 100%; margin-inline: auto; }
+.duo--one img { max-height: 82svh; width: auto; }
+@media (max-width: 60rem) { .duo { flex-direction: column; } .duo figure, .duo figure:nth-child(2) { flex: none; width: 100%; } }
+
+/* Startpagina: projecttitel nooit midden in een woord afbreken */
+.reel__text h3 { font-size: clamp(1.75rem, 2.4vw, 2.75rem); overflow-wrap: normal; word-break: normal; hyphens: manual; }
+
+/* Werkwijze: robuuster openschuiven (ook Safari), en tik/klik opent ook */
+.step__rest { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); grid-template-rows: none; }
+.steps > li:hover .step__rest, .steps > li:focus-within .step__rest, .steps > li.is-open .step__rest { max-height: 20em; opacity: 1; grid-template-rows: none; }
+.steps > li { cursor: pointer; }
+@media (hover: none) { .step__rest { max-height: none; opacity: 1; } }
