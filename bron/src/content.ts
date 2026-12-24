@@ -22,7 +22,7 @@ export type Route =
   | '/werkwijze/'
   | '/expertise/renovatie-en-regularisatie/'
   | '/expertise/advies-bij-aankoop/'
-  | '/projecten/verbouwing-woonhuis/'
+  | '/projecten/verbouwing-eengezinswoning/'
   | '/projecten/dakuitbouw-rijwoning/'
   | '/projecten/regularisatie-woning/'
   | '/epb/'
@@ -74,10 +74,10 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: 'verbouwing-woonhuis',
-    route: '/projecten/verbouwing-woonhuis/',
+    slug: 'verbouwing-eengezinswoning',
+    route: '/projecten/verbouwing-eengezinswoning/',
     expertise: 'renovatie',
-    title: 'Verbouwing woonhuis',
+    title: 'Verbouwing ééngezinswoning',
     short: 'Een open leefhuis rond tuin en zwembad',
     place: 'Aalter',
     year: '2026',
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
       'Een bestaande woning wordt een open leefhuis, met keuken, eethoek en zithoek rond de tuin en het zwembad.',
       'Het grondplan is uitgewerkt in twee varianten, zodat de bouwheer de indeling van slaapkamers, berging en badkamer kon afwegen.',
     ],
-    cover: {src: '/img/project-1-hero.jpg', alt: 'Achtergevel met zwembad, verbouwing woonhuis in Aalter', w: 1706, h: 922},
+    cover: {src: '/img/project-1-hero.jpg', alt: 'Achtergevel met zwembad, verbouwing ééngezinswoning in Aalter', w: 1706, h: 922},
     photos: [
       {src: '/img/project-1-buitenbeeld.jpg', alt: 'Achtergevel bij zonsondergang met overdekt terras, zwembad en loungehoek', w: 1706, h: 922},
       {src: '/img/project-1-keuken.jpg', alt: 'Sfeerbeeld keuken met eiland en eethoek', w: 1677, h: 938},
@@ -104,8 +104,8 @@ export const PROJECTS: Project[] = [
         title: 'Van bestaand naar nieuw',
         before: '/img/project-1-plan-bestaand.png',
         after: '/img/project-1-plan-nieuw.png',
-        beforeAlt: 'Grondplan bestaande toestand, verbouwing woonhuis Aalter',
-        afterAlt: 'Grondplan nieuwe toestand variant 2, verbouwing woonhuis Aalter',
+        beforeAlt: 'Grondplan bestaande toestand, verbouwing ééngezinswoning Aalter',
+        afterAlt: 'Grondplan nieuwe toestand variant 2, verbouwing ééngezinswoning Aalter',
         w: 2021,
         h: 1698,
         caption: 'Links de bestaande toestand, rechts de nieuwe toestand (variant 2).',
