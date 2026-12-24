@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Red de pakjes</title>
+<meta name="claude:search" content="Kerstspel in het Nederlands: een eenvoudige arcade shooter. Je bestuurt de kerstman onderaan het scherm en gooit sneeuwballen naar boze kerstballen, peperkoekmannen, kransen en een sneeuwmonster voor ze de pakjes bereiken. Groene winteravond met sneeuw, dorp en dennenbomen. Speelt met muis, toetsenbord of vinger; ook wel Christmas shooter of space invaders in kerstsfeer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Lilita;src:url(lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--rood:#d92b34;--sneeuw:#fbf6ea;--nacht:#0c3a35}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--nacht);color:var(--sneeuw);font:17px/1.5 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px 18px;padding:12px 16px;pointer-events:none;font-size:20px;text-shadow:0 2px 0 #0008}
+header b{font-weight:400;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+header .knoppen{margin-left:auto;display:flex;gap:8px;pointer-events:auto}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+.knoppen button{width:44px;border-radius:50%;background:#0c3a35cc;display:grid;place-items:center;padding:0}
+.knoppen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{position:fixed;inset:0;display:grid;place-items:center;align-content:center;text-align:center;padding:70px 20px 24vh;pointer-events:none}
+main[hidden]{display:none}
+h1{font-weight:400;font-size:clamp(46px,11vw,92px);line-height:.95;margin:0;text-shadow:0 5px 0 #8f1420,0 10px 24px #0007}
+main p{max-width:30em;margin:18px 0 22px;font-size:19px;text-shadow:0 2px 0 #0008;white-space:pre-line}
+#start{pointer-events:auto;background:var(--rood);font-size:26px;padding:12px 38px;border-radius:99px;box-shadow:0 6px 0 #8f1420}
+#start:hover{background:#e93b43}
+#start:active{transform:translateY(4px);box-shadow:0 2px 0 #8f1420}
+#start:disabled{opacity:.6}
+@media(max-width:480px){header{font-size:16px;gap:12px;padding:10px 12px}header b{font-size:23px}main p{font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Speelveld"></canvas>
+<header>
+  <span><b id="score">0</b></span>
+  <span id="golf">Golf 1</span>
+  <span id="record"></span>
+  <div class="knoppen">
+    <button id="geluid" aria-label="Geluid" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="golven" d="M16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+    <button id="pauze" aria-label="Pauze"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+</header>
+<main id="scherm">
+  <h1 id="titel">Red de pakjes</h1>
+  <p id="tekst">Gooi sneeuwballen naar alles wat de pakjes wil stelen.
+Muis of pijltjes om te bewegen, klik of spatie om te gooien. Op je telefoon: sleep met je vinger.</p>
+  <button id="start">Spelen</button>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const cv = $('c'), g = cv.getContext('2d');
+const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2, H = 900, GROND = 790;   // vaste wereldhoogte; de breedte volgt het scherm
+const rnd = (a, b) => a + Math.random() * (b - a);
+const klem = (v, a, b) => Math.max(a, Math.min(b, v));
+let W = 600, schaal = 1, achtergrond;
+
+/* ---------- opslag en geluid ---------- */
+const lees = (k, d) => { try { return localStorage.getItem(k) ?? d } catch { return d } };
+const bewaar = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+let record = +lees('kerstspel-record', 0) || 0;
+let geluid = lees('kerstspel-geluid', '1') === '1', ac;
+function toon(van, naar, duur, vorm = 'square', vol = .05, wacht = 0) {
+  if (!geluid || !ac) return;
+  const t = ac.currentTime + wacht, o = ac.createOscillator(), v = ac.createGain();
+  o.type = vorm;
+  o.frequency.setValueAtTime(van, t);
+  o.frequency.exponentialRampToValueAtTime(naar, t + duur);
+  v.gain.setValueAtTime(vol, t);
+  v.gain.exponentialRampToValueAtTime(.0001, t + duur);
+  o.connect(v).connect(ac.destination);
+  o.start(t); o.stop(t + duur);
+}
+const klank = {
+  gooi: () => toon(520, 240, .08, 'triangle', .05),
+  raak: () => toon(900, 500, .06, 'triangle', .05),
+  stuk: () => { toon(1200, 1800, .12, 'sine', .07); toon(1800, 2400, .15, 'sine', .05, .05) },
+  au: () => toon(260, 60, .4, 'sawtooth', .09),
+  bonus: () => [660, 880, 1100].forEach((f, i) => toon(f, f, .12, 'triangle', .08, i * .07)),
+  golf: () => [659, 659, 659, 659, 659, 659, 659, 784, 523, 587, 659]
+    .forEach((f, i) => toon(f, f, .15, 'triangle', .06, [0, .16, .32, .64, .8, .96, 1.28, 1.44, 1.6, 1.84, 1.92][i])),
+};
+
+/* ---------- spelstand ---------- */
+const SOORT = {
+  bal:     { hp: 1, r: 26, v: 52, punten: 10 },
+  koek:    { hp: 2, r: 30, v: 62, punten: 25 },
+  krans:   { hp: 4, r: 34, v: 34, punten: 50 },
+  monster: { hp: 45, r: 92, v: 40, punten: 500 },
+};
+let stand = 'menu', s;
+const nieuw = (golf = 1, score = 0, levens = 3) => ({
+  golf, score, levens, x: W / 2, vx: 0, veilig: 0, herlaad: 0, drie: 0, snel: 0,
+  ballen: [], vijanden: [], kolen: [], bonus: [], spat: [], teksten: [],
+  wachtrij: [], volgende: 0, rust: 1.6, reeks: 0, schud: 0, t: 0, melding: 0,
+});
+function vulGolf() {
+  const n = s.golf, q = [];
+  if (n % 4 === 0) {
+    q.push('monster');
+    for (let i = 0; i < n; i++) q.push('bal');
+  } else for (let i = 0; i < 7 + n * 2; i++) {
+    const k = Math.random();
+    q.push(n > 2 && k < .16 ? 'krans' : n > 1 && k < .48 ? 'koek' : 'bal');
+  }
+  s.wachtrij = q; s.volgende = 0; s.melding = 2;
+  klank.golf();
+}
+function maakVijand(soort) {
+  const d = SOORT[soort], n = s.golf, groot = soort === 'monster';
+  const uitslag = groot ? 0 : rnd(20, Math.min(110, W * .14));
+  const hp = groot ? d.hp + (n - 4) * 6 : d.hp;
+  s.vijanden.push({
+    soort, r: d.r, hp, max: hp, x: 0, y: -d.r - 10, uitslag,
+    x0: groot ? W / 2 : rnd(d.r + uitslag + 8, W - d.r - uitslag - 8),
+    v: d.v * (1 + Math.min(n, 14) * .055), fase: rnd(0, TAU), t: 0, flits: 0,
+    schot: rnd(1.5, 3), kleur: ['#d92b34', '#f0b429', '#3f8fd0', '#b04aa0'][Math.random() * 4 | 0],
+  });
+}
+function spetter(x, y, kleuren, n, kracht = 200) {
+  if (rustig) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, TAU), v = rnd(.2, 1) * kracht;
+    s.spat.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, r: rnd(2, 6), t: rnd(.3, .8), kleur: kleuren[i % kleuren.length] });
+  }
+}
+const zeg = (x, y, tekst) => s.teksten.push({ x: klem(x, 60, W - 60), y, tekst, t: 1 });
+function verlies(tekst) {
+  if (stand !== 'spel') return;
+  s.levens--; s.reeks = 0; s.veilig = 2; s.schud = rustig ? 0 : .4;
+  zeg(s.x, GROND - 130, tekst);
+  klank.au();
+  if (s.levens <= 0) einde();
+}
+function versla(v) {
+  v.dood = true;
+  s.reeks++;
+  const keer = Math.min(5, 1 + Math.floor(s.reeks / 8)), p = SOORT[v.soort].punten * keer;
+  s.score += p;
+  zeg(v.x, v.y, '+' + p + (keer > 1 ? '  x' + keer : ''));
+  spetter(v.x, v.y, v.soort === 'koek' ? ['#a9642f', '#fff', '#d92b34'] : v.soort === 'krans' ? ['#2f8f4e', '#d92b34'] : v.soort === 'monster' ? ['#fff', '#a9d8e6'] : [v.kleur, '#fff'], v.soort === 'monster' ? 70 : 16, v.soort === 'monster' ? 420 : 220);
+  klank.stuk();
+  if (v.soort === 'monster') { s.kolen = []; s.schud = rustig ? 0 : .5 }
+  if (v.soort === 'monster' || Math.random() < .11) {
+    const soort = v.soort === 'monster' ? 'hart' : ['drie', 'snel', s.levens < 3 ? 'hart' : 'drie'][Math.random() * 3 | 0];
+    s.bonus.push({ x: v.x, y: v.y, soort, t: 0 });
+  }
+}
+
+/* ---------- bediening ---------- */
+const toets = {};
+let wijzerX = null, wijzerNeer = false;
+const naarWereld = e => e.clientX / schaal;
+cv.addEventListener('pointerdown', e => { wijzerX = naarWereld(e); wijzerNeer = true; try { cv.setPointerCapture(e.pointerId) } catch {} });
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || wijzerNeer) wijzerX = naarWereld(e) });
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { wijzerNeer = false });
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const opKnop = e.target.closest?.('button');
+  if (e.code === 'KeyP' || e.code === 'Escape') { if (!e.repeat) wisselPauze(); return }
+  if (e.code === 'KeyM') { if (!e.repeat) wisselGeluid(); return }
+  if (e.code === 'Enter' && stand !== 'spel' && !opKnop && !e.repeat) { begin(); return }
+  if (stand !== 'spel') return;
+  if (/^(Arrow|Space)/.test(e.code) && !(opKnop && e.code === 'Space')) e.preventDefault();
+  if (/^(ArrowLeft|ArrowRight|KeyA|KeyD|KeyQ)$/.test(e.code)) wijzerX = null;
+  toets[e.code] = true;
+});
+addEventListener('keyup', e => { toets[e.code] = false });
+const loslaten = () => { for (const k in toets) toets[k] = false; wijzerNeer = false };
+addEventListener('blur', () => { loslaten(); if (stand === 'spel') wisselPauze() });
+document.addEventListener('visibilitychange', () => { if (document.hidden && stand === 'spel') wisselPauze() });
+
+function toonScherm(titel, tekst, knop) {
+  $('titel').textContent = titel; $('tekst').textContent = tekst; $('start').textContent = knop;
+  $('scherm').hidden = false; cv.style.cursor = '';
+}
+function begin() {
+  if ($('start').disabled) return;
+  try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume().catch(() => {}) } catch {}
+  if (stand !== 'pauze') s = nieuw();
+  stand = 'spel'; loslaten();
+  $('scherm').hidden = true; cv.style.cursor = 'none';
+  document.activeElement?.blur();
+}
+function wisselPauze() {
+  if (stand === 'spel') { stand = 'pauze'; loslaten(); toonScherm('Pauze', 'De pakjes liggen nog veilig.', 'Verder spelen') }
+  else if (stand === 'pauze') begin();
+}
+function wisselGeluid(aan = !geluid) {
+  geluid = aan; bewaar('kerstspel-geluid', aan ? '1' : '0');
+  $('golven').style.display = aan ? '' : 'none';
+  $('geluid').setAttribute('aria-pressed', aan);
+}
+function einde() {
+  stand = 'einde'; loslaten();
+  const beter = s.score > record;
+  if (beter) { record = s.score; bewaar('kerstspel-record', record) }
+  toonScherm(beter ? 'Nieuw record!' : 'Pakjes weg!', `Je haalde ${s.score} punten en kwam tot golf ${s.golf}.`, 'Opnieuw');
+  $('start').disabled = true;                      // niet per ongeluk meteen herstarten
+  setTimeout(() => { $('start').disabled = false }, 700);
+}
+$('start').onclick = begin;
+$('pauze').onclick = wisselPauze;
+$('geluid').onclick = () => { wisselGeluid(); document.activeElement.blur() };
+wisselGeluid(geluid);
+
+/* ---------- spelstap ---------- */
+function stap(dt) {
+  s.t += dt;
+  for (const k of ['veilig', 'herlaad', 'drie', 'snel', 'schud', 'melding']) s[k] = Math.max(0, s[k] - dt);
+
+  const oud = s.x;
+  const richting = (toets.ArrowRight || toets.KeyD ? 1 : 0) - (toets.ArrowLeft || toets.KeyA || toets.KeyQ ? 1 : 0);
+  if (richting) s.x += richting * 560 * dt;
+  else if (wijzerX !== null) s.x += klem(wijzerX - s.x, -1300 * dt, 1300 * dt);
+  s.x = klem(s.x, 40, W - 40);
+  s.vx += ((s.x - oud) / dt - s.vx) * .2;
+
+  if ((toets.Space || wijzerNeer) && !s.herlaad) {
+    s.herlaad = s.snel ? .1 : .21;
+    for (const h of s.drie ? [-.2, 0, .2] : [0])
+      s.ballen.push({ x: s.x + 24, y: GROND - 92, vx: Math.sin(h) * 820, vy: -Math.cos(h) * 820 });
+    klank.gooi();
+  }
+
+  if (s.rust > 0) { s.rust -= dt; if (s.rust <= 0) vulGolf() }
+  else if (s.wachtrij.length) {
+    s.volgende -= dt;
+    if (s.volgende <= 0) {
+      const w = s.wachtrij.shift();
+      maakVijand(w);
+      s.volgende = w === 'monster' ? 4 : s.golf % 4 === 0 ? 2.4 : Math.max(.45, 1.35 - s.golf * .07) * rnd(.7, 1.3);
+    }
+  } else if (!s.vijanden.length) { s.golf++; s.rust = 2 }
+
+  for (const b of s.ballen) { b.x += b.vx * dt; b.y += b.vy * dt }
+  for (const v of s.vijanden) {
+    v.t += dt; v.flits = Math.max(0, v.flits - dt);
+    if (v.soort === 'monster') {
+      v.y = v.y < 210 ? v.y + v.v * 2.4 * dt : v.y;
+      v.x = v.x0 + Math.sin(v.t * .7) * Math.max(0, W / 2 - 110);
+    } else {
+      v.y += v.v * dt;
+      v.x = v.x0 + Math.sin(v.t * (v.soort === 'koek' ? 2.6 : 1.5) + v.fase) * v.uitslag;
+    }
+    if (v.soort === 'krans' || v.soort === 'monster') {
+      v.schot -= dt;
+      if (v.schot <= 0 && v.y > 40 && v.y < 600) {
+        const groot = v.soort === 'monster';
+        v.schot = groot ? Math.max(.9, 1.6 - s.golf * .04) : rnd(2.2, 3.6);
+        for (const h of groot ? [-.35, 0, .35] : [0]) {
+          const a = Math.atan2(GROND - 45 - v.y, s.x - v.x) + h;
+          s.kolen.push({ x: v.x, y: v.y + v.r * .5, vx: Math.cos(a) * 270, vy: Math.sin(a) * 270, ijs: groot });
+        }
+      }
+    }
+    for (const b of s.ballen) {
+      if (b.weg || v.dood || Math.hypot(b.x - v.x, b.y - v.y) > v.r + 11) continue;
+      b.weg = true; v.hp--; v.flits = .09;
+      spetter(b.x, b.y, ['#fff'], 5, 130);
+      if (v.hp <= 0) versla(v); else klank.raak();
+    }
+    if (!v.dood && v.y > GROND - 14) {
+      v.dood = true; spetter(v.x, GROND, ['#fff'], 14);
+      verlies('Pakje gestolen!');
+    }
+  }
+  for (const k of s.kolen) {
+    k.x += k.vx * dt; k.y += k.vy * dt;
+    if (Math.hypot(k.x - s.x, k.y - (GROND - 45)) < 38) {
+      k.weg = true;
+      if (!s.veilig) verlies('Au!');
+    } else if (k.y > GROND + 20) { k.weg = true; spetter(k.x, GROND + 15, ['#fff'], 4, 90) }
+  }
+  for (const b of s.bonus) {
+    b.t += dt; b.y = Math.min(GROND - 22, b.y + 170 * dt);
+    if (Math.abs(b.x - s.x) < 54 && b.y > GROND - 120) {
+      b.weg = true; klank.bonus();
+      if (b.soort === 'hart') { if (s.levens < 5) s.levens++; zeg(b.x, b.y - 70, 'Extra pakje') }
+      else { s[b.soort] = 9; zeg(b.x, b.y - 70, b.soort === 'drie' ? 'Drie tegelijk' : 'Sneller gooien') }
+    } else if (b.t > 9) b.weg = true;
+  }
+  for (const p of s.spat) { p.t -= dt; p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt }
+  for (const t of s.teksten) { t.t -= dt; t.y -= 45 * dt }
+  s.ballen = s.ballen.filter(b => !b.weg && b.y > -20 && b.x > -20 && b.x < W + 20);
+  s.vijanden = s.vijanden.filter(v => !v.dood);
+  s.kolen = s.kolen.filter(k => !k.weg && k.x > -30 && k.x < W + 30);
+  s.bonus = s.bonus.filter(b => !b.weg);
+  s.spat = s.spat.filter(p => p.t > 0);
+  s.teksten = s.teksten.filter(t => t.t > 0);
+}
+
+/* ---------- tekenen ---------- */
+const rond = (c, x, y, r, k) => { c.fillStyle = k; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill() };
+const ovaal = (c, x, y, a, b, k, h = 0) => { c.fillStyle = k; c.beginPath(); c.ellipse(x, y, a, b, h, 0, TAU); c.fill() };
+const vak = (c, x, y, w, h, r, k) => { c.fillStyle = k; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill() };
+const vorm = (c, k, ...p) => { c.fillStyle = k; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fill() };
+const lijn = (c, k, d, ...p) => { c.strokeStyle = k; c.lineWidth = d; c.lineCap = c.lineJoin = 'round'; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.stroke() };
+
+function den(c, x, y, h, k) {
+  vak(c, x - h * .04, y - h * .1, h * .08, h * .14, 0, '#4a2f22');
+  for (let i = 0; i < 4; i++) {
+    const t = y - h * (.08 + i * .21), b = h * (.32 - i * .06);
+    vorm(c, k, [x - b, t], [x, t - h * .36], [x + b, t]);
+    vorm(c, '#f4f1e6', [x - b * .42, t - h * .21], [x, t - h * .36], [x + b * .42, t - h * .21], [x + b * .12, t - h * .235], [x - b * .1, t - h * .2]);
+  }
+}
+function huis(c, x, y, b, h, k) {
+  vak(c, x, y - h, b, h, 0, k);
+  vak(c, x + b * .68, y - h - b * .5, b * .13, b * .4, 0, '#3b2a2c');
+  vorm(c, '#f7f3e8', [x - b * .12, y - h + 4], [x + b / 2, y - h - b * .5], [x + b * 1.12, y - h + 4]);
+  for (const i of [.16, .6]) {
+    c.shadowColor = '#ffc65c'; c.shadowBlur = 26;
+    vak(c, x + b * i, y - h * .72, b * .24, h * .34, 2, '#ffd37a');
+    c.shadowBlur = 0;
+    lijn(c, k, 2, [x + b * (i + .12), y - h * .72], [x + b * (i + .12), y - h * .38]);
+  }
+}
+function heuvel(c, y, hoogte, lengte, fase, k) {
+  c.fillStyle = k; c.beginPath(); c.moveTo(0, H);
+  for (let x = 0; x <= W + 10; x += 10) c.lineTo(x, y + Math.sin(x / lengte + fase) * hoogte);
+  c.lineTo(W + 10, H); c.fill();
+}
+function maakAchtergrond() {
+  achtergrond = document.createElement('canvas');
+  achtergrond.width = cv.width; achtergrond.height = cv.height;
+  const c = achtergrond.getContext('2d');
+  c.scale(cv.width / W, cv.height / H);
+  const l = c.createLinearGradient(0, 0, 0, GROND);
+  [[0, '#082e2c'], [.4, '#13564c'], [.72, '#4f9077'], [.92, '#e9b38c'], [1, '#f6cfa5']].forEach(([p, k]) => l.addColorStop(p, k));
+  c.fillStyle = l; c.fillRect(0, 0, W, H);
+  let z = 7; const vast = () => (z = z * 16807 % 2147483647) / 2147483647;   // vaste sterren, ook na draaien
+  for (let i = 0; i < W / 7; i++) { c.globalAlpha = .25 + vast() * .7; rond(c, vast() * W, vast() * 430, .8 + vast() * 1.6, '#fff8df') }
+  c.globalAlpha = 1;
+  const mx = W * .8, my = 190;
+  const gloed = c.createRadialGradient(mx, my, 40, mx, my, 210);
+  gloed.addColorStop(0, '#fff3cf66'); gloed.addColorStop(1, '#fff3cf00');
+  c.fillStyle = gloed; c.fillRect(mx - 210, my - 210, 420, 420);
+  rond(c, mx, my, 54, '#fff3d6');
+  rond(c, mx - 16, my - 12, 10, '#f0dfb8'); rond(c, mx + 18, my + 14, 14, '#f0dfb8'); rond(c, mx + 10, my - 26, 6, '#f0dfb8');
+  heuvel(c, 640, 34, 170, 1, '#6fa58c');
+  heuvel(c, 690, 24, 120, 3, '#a9cbb5');
+  for (let x = 20; x < W; x += 46 + vast() * 60) den(c, x, 712 + vast() * 16, 70 + vast() * 50, '#1f6552');
+  const n = Math.max(2, Math.floor(W / 260));
+  for (let i = 0; i < n; i++) huis(c, (i + .3) * W / n + vast() * 40, 752, 78 + vast() * 22, 50 + vast() * 18, ['#b5323a', '#8a4b36', '#2f6f73'][i % 3]);
+  heuvel(c, 756, 9, 150, 0, '#dfeadf');
+  heuvel(c, 792, 6, 110, 2, '#fbf6ea');
+  for (const [x, h] of [[W * .02, 250], [W * .985, 290]]) den(c, x, 850, h, '#0f4a3e');
+}
+
+function gezicht(c, y, m = 1) {
+  for (const k of [-1, 1]) {
+    rond(c, k * 8 * m, y, 5 * m, '#fff'); rond(c, k * 7 * m, y + m, 2.4 * m, '#1b1416');
+    lijn(c, '#1b1416', 3 * m, [k * 14 * m, y - 9 * m], [k * 4 * m, y - 5 * m]);
+  }
+  c.strokeStyle = '#1b1416'; c.lineWidth = 2.6 * m; c.beginPath(); c.arc(0, y + 15 * m, 6 * m, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+}
+const teken = {
+  bal(c, v) {
+    vak(c, -7, -34, 14, 11, 2, '#e8c25a');
+    c.strokeStyle = '#e8c25a'; c.lineWidth = 3; c.beginPath(); c.arc(0, -38, 5, 0, TAU); c.stroke();
+    rond(c, 0, 0, 26, v.kleur);
+    c.save(); c.beginPath(); c.arc(0, 0, 26, 0, TAU); c.clip();
+    lijn(c, '#ffffffcc', 4, ...[-30, -20, -10, 0, 10, 20, 30].map((x, i) => [x, i % 2 ? 13 : 20]));
+    ovaal(c, -11, -15, 8, 4, '#ffffff99', -.7);
+    c.restore(); gezicht(c, -3);
+  },
+  koek(c, v) {
+    const z = Math.sin(v.t * 9) * 5, k = '#a9642f';
+    lijn(c, k, 15, [-23, 4 + z], [0, 6], [23, 4 - z]);
+    lijn(c, k, 16, [-11, 30 + z * .6], [0, 12], [11, 30 - z * .6]);
+    lijn(c, '#fff', 2.5, [-26, z], [-22, 9 + z]); lijn(c, '#fff', 2.5, [26, -z], [22, 9 - z]);
+    rond(c, 0, -13, 20, k); gezicht(c, -16, .85);
+    for (const y of [9, 18]) rond(c, 0, y, 3, '#d92b34');
+  },
+  krans(c, v) {
+    for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + v.t * .5; rond(c, Math.cos(a) * 25, Math.sin(a) * 25, 11, i % 2 ? '#2f8f4e' : '#1f7340') }
+    for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + v.t * .5; rond(c, Math.cos(a) * 25, Math.sin(a) * 25, 4.5, '#e8353e') }
+    rond(c, 0, 0, 16, '#123f30'); gezicht(c, -3, .8);
+    vorm(c, '#d92b34', [0, 28], [-18, 19], [-18, 39]); vorm(c, '#d92b34', [0, 28], [18, 19], [18, 39]); rond(c, 0, 28, 5, '#a81a26');
+  },
+  monster(c, v) {
+    const z = Math.sin(v.t * 4) * 8;
+    lijn(c, '#cfe6ea', 40, [-66, 0], [-100, 36 + z]); lijn(c, '#cfe6ea', 40, [66, 0], [100, 36 - z]);
+    for (const k of [-1, 1]) vorm(c, '#e6d3a8', [k * 34, -70], [k * 62, -112], [k * 58, -58]);
+    c.fillStyle = '#eef8f8'; c.beginPath();
+    for (let i = 0; i <= 44; i++) { const a = i / 44 * TAU, r = i % 2 ? 94 : 82; c.lineTo(Math.cos(a) * r * .9, Math.sin(a) * r) } c.fill();
+    ovaal(c, 0, -8, 52, 46, '#8fc3d4');
+    gezicht(c, -22, 2.1);
+    vak(c, -28, 12, 56, 22, 8, '#1b2a3a');
+    for (const x of [-20, -7, 6, 19]) vorm(c, '#fff', [x - 6, 12], [x, 25], [x + 6, 12]);
+  },
+};
+function kerstman(x, y) {
+  const c = g, vang = s.herlaad > .08;
+  c.save(); c.translate(x, y); c.rotate(klem(s.vx / 5000, -.14, .14));
+  ovaal(c, 0, 6, 40, 7, '#2a5a5040');
+  rond(c, -27, -34, 25, '#7a4a2c'); vak(c, -36, -64, 16, 9, 4, '#e8c25a');
+  const p = Math.sin(s.t * 16) * klem(Math.abs(s.vx) / 90, 0, 5);
+  vak(c, -19, -12 + p / 2, 16, 18, 5, '#231a1c'); vak(c, 4, -12 - p / 2, 16, 18, 5, '#231a1c');
+  c.fillStyle = '#d92b34'; c.beginPath(); c.moveTo(-18, -62); c.quadraticCurveTo(-34, -30, -27, -9); c.lineTo(27, -9); c.quadraticCurveTo(34, -30, 18, -62); c.fill();
+  vak(c, -29, -15, 58, 9, 4, '#fff'); vak(c, -30, -33, 60, 8, 2, '#231a1c'); vak(c, -7, -35, 14, 12, 3, '#e8c25a');
+  const hy = vang ? -92 : -70;
+  lijn(c, '#d92b34', 14, [15, -54], [25, hy + 10]); rond(c, 25, hy + 6, 7, '#fff'); rond(c, 25, hy, 8, '#2f7d4a');
+  if (!vang) rond(c, 25, hy - 13, 10, '#fff');
+  rond(c, 0, -70, 18, '#f3c3a0');
+  ovaal(c, 0, -58, 19, 17, '#fff'); ovaal(c, 0, -70, 14, 7, '#f3c3a0');
+  ovaal(c, -6, -63, 8, 4, '#fff', -.2); ovaal(c, 6, -63, 8, 4, '#fff', .2); rond(c, 0, -67, 4, '#e58a78');
+  rond(c, -6, -73, 2.2, '#231a1c'); rond(c, 6, -73, 2.2, '#231a1c');
+  const slinger = klem(-s.vx / 40, -12, 12);
+  c.fillStyle = '#d92b34'; c.beginPath(); c.moveTo(-17, -80); c.quadraticCurveTo(-8, -112, -20 + slinger, -104); c.quadraticCurveTo(12, -118, 17, -80); c.fill();
+  vak(c, -20, -86, 40, 10, 5, '#fff'); rond(c, -21 + slinger, -102, 7, '#fff');
+  c.restore();
+}
+function pakje(x, y, m, i) {
+  const [a, b] = [['#d92b34', '#e8c25a'], ['#2f8f4e', '#d92b34'], ['#3f8fd0', '#d92b34'], ['#e8c25a', '#d92b34'], ['#b04aa0', '#e8c25a']][i % 5];
+  vak(g, x - m / 2, y - m * .8, m, m * .8, 3, a); vak(g, x - m * .09, y - m * .8, m * .18, m * .8, 0, b);
+  vak(g, x - m * .56, y - m * .9, m * 1.12, m * .24, 3, a); vak(g, x - m * .09, y - m * .9, m * .18, m * .24, 0, b);
+  ovaal(g, x - m * .17, y - m, m * .19, m * .1, b, .5); ovaal(g, x + m * .17, y - m, m * .19, m * .1, b, -.5);
+}
+function bonus(b) {
+  g.save(); g.translate(b.x, b.y + Math.sin(b.t * 5) * 3);
+  if (b.t > 7 && Math.sin(b.t * 20) > 0) g.globalAlpha = .3;
+  rond(g, 0, 0, 27, '#ffffff55');
+  if (b.soort === 'hart') pakje(0, 14, 28, 0);
+  else if (b.soort === 'drie') for (const [x, y] of [[0, -8], [-9, 7], [9, 7]]) { rond(g, x, y, 9.5, '#fff'); rond(g, x + 2, y + 2, 6, '#d5e8ea') }
+  else {
+    const pad = c => { g.strokeStyle = c; g.beginPath(); g.moveTo(5, 18); g.lineTo(5, -6); g.arc(-3, -6, 8, 0, Math.PI, true); g.stroke() };
+    g.lineCap = 'round'; g.lineWidth = 9; pad('#fff'); g.setLineDash([5, 7]); g.lineCap = 'butt'; pad('#d92b34'); g.setLineDash([]);
+  }
+  g.restore();
+}
+const vlokken = Array.from({ length: rustig ? 0 : 90 }, () => ({ x: Math.random(), y: rnd(0, H), r: rnd(1.2, 4), v: rnd(28, 80), f: rnd(0, TAU) }));
+function schrijf(tekst, x, y, m, k = '#fff') {
+  g.font = m + 'px Lilita,"Arial Rounded MT Bold",sans-serif'; g.textAlign = 'center';
+  g.lineJoin = 'round'; g.lineWidth = m * .22; g.strokeStyle = '#0c3a35'; g.strokeText(tekst, x, y); g.fillStyle = k; g.fillText(tekst, x, y);
+}
+function schets(klok) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(achtergrond, 0, 0);
+  g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  if (s.schud) g.translate(rnd(-9, 9) * s.schud * 2, rnd(-9, 9) * s.schud * 2);
+  for (let i = 0; i < s.levens; i++) pakje(W / 2 + (i - (s.levens - 1) / 2) * 54, 868, 38, i);
+  for (const b of s.bonus) bonus(b);
+  for (const v of s.vijanden) {
+    g.save(); g.translate(v.x, v.y);
+    if (v.soort !== 'monster') g.rotate(Math.sin(v.t * 2 + v.fase) * .14);
+    if (v.flits) g.scale(1.12, .9);
+    teken[v.soort](g, v);
+    g.restore();
+    if (v.soort === 'monster') { vak(g, v.x - 80, v.y - 134, 160, 12, 6, '#0c3a35'); vak(g, v.x - 78, v.y - 132, Math.max(8, 156 * v.hp / v.max), 8, 4, '#e8353e') }
+  }
+  if (!(s.veilig && stand === 'spel' && Math.sin(s.t * 28) > .2)) kerstman(s.x, GROND + 6);
+  for (const b of s.ballen) { rond(g, b.x, b.y, 11, '#fff'); rond(g, b.x + 3, b.y + 3, 6.5, '#d5e8ea') }
+  for (const k of s.kolen) {
+    rond(g, k.x, k.y, 16, k.ijs ? '#ffffff88' : '#e8353e88');
+    rond(g, k.x, k.y, 11, k.ijs ? '#4fa9cf' : '#231a1c'); rond(g, k.x - 3, k.y - 4, 3, '#ffffffaa');
+  }
+  for (const p of s.spat) { g.globalAlpha = Math.min(1, p.t * 3); rond(g, p.x, p.y, p.r, p.kleur) }
+  for (const t of s.teksten) { g.globalAlpha = Math.min(1, t.t * 2); schrijf(t.tekst, t.x, t.y, 26) }
+  g.globalAlpha = 1;
+  for (const f of vlokken) rond(g, ((f.x * W + Math.sin(klok * .6 + f.f) * 26) % W + W) % W, (f.y + klok * f.v) % H, f.r, '#ffffffcc');
+  if (s.melding && stand === 'spel') {
+    g.globalAlpha = Math.min(1, s.melding * 2);
+    schrijf(s.golf % 4 ? 'Golf ' + s.golf : 'Sneeuwmonster!', W / 2, 400, Math.min(84, W / 7.5));
+    g.globalAlpha = 1;
+  }
+}
+
+/* ---------- lus ---------- */
+function maat() {
+  const b = innerWidth || 1, h = innerHeight || 1, d = Math.min(2, devicePixelRatio || 1), oud = W;
+  schaal = h / H; W = b / schaal;
+  cv.width = Math.round(b * d); cv.height = Math.round(h * d);
+  if (s) {                                          // alles schuift mee als het scherm draait
+    const f = W / oud;
+    s.x *= f;
+    for (const v of s.vijanden) { v.x0 *= f; v.uitslag *= Math.min(1, f) }
+    for (const l of [s.ballen, s.kolen, s.bonus]) for (const o of l) o.x *= f;
+  }
+  maakAchtergrond();
+}
+let vorig = 0, rest = 0, toonde = '';
+function lus(ms) {
+  requestAnimationFrame(lus);
+  rest += Math.min(.1, (ms - vorig) / 1000); vorig = ms;
+  for (; rest >= 1 / 120; rest -= 1 / 120) if (stand === 'spel') stap(1 / 120);
+  schets(ms / 1000);
+  const nu = [s.score, s.golf, record].join();
+  if (nu !== toonde) {
+    toonde = nu;
+    $('score').textContent = s.score; $('golf').textContent = 'Golf ' + s.golf;
+    $('record').textContent = record ? 'Record ' + record : '';
+  }
+}
+function start(d) {
+  maat(); s = nieuw();
+  if (d?.levens > 0) { s = nieuw(d.golf, d.score, d.levens); stand = 'pauze'; toonScherm('Pauze', 'Je gaat verder bij golf ' + d.golf + '.', 'Verder spelen') }
+  addEventListener('resize', maat);
+  requestAnimationFrame(t => { vorig = t; lus(t) });
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => stand === 'spel' || stand === 'pauze' ? { golf: s.golf, score: s.score, levens: s.levens } : {});
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
