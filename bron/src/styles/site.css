@@ -711,7 +711,7 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 .pfilter button[aria-pressed="true"] span { color: inherit; opacity: 0.7; }
 .plist { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; }
 .plist > li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: stretch; padding-block: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.plist > li:nth-child(even) .plist__fig { order: 2; }
+.plist > li[data-flip] .plist__fig { order: 2; }
 .plist__fig { display: block; }
 .plist__fig figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-3); }
 .plist__fig img { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; transition: transform var(--dur-long) var(--ease-out); }
@@ -731,11 +731,13 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 .plist__go { align-self: flex-start; margin-top: var(--space-md); }
 @media (max-width: 60rem) {
   .plist > li { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-xl); }
-  .plist > li:nth-child(even) .plist__fig { order: 0; }
+  .plist > li[data-flip] .plist__fig { order: 0; }
   .plist h2 { font-size: var(--text-xl); }
 }
 @media (prefers-reduced-motion: reduce) { .plist__fig img { transition: none; } }
-.plist > li:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-@media (max-width: 60rem) { .plist > li:nth-child(even) { grid-template-columns: minmax(0, 1fr); } }
+.plist > li[data-flip] { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+@media (max-width: 60rem) { .plist > li[data-flip] { grid-template-columns: minmax(0, 1fr); } }
 /* Projecten-index: breder kader zodat de liggende beelden volledig in beeld staan */
 .plist__fig figure { aspect-ratio: 1.8 / 1; }
+/* Filter: verborgen projecten echt verbergen (display:grid van de rij mag hidden niet overschrijven) */
+.plist > li[hidden] { display: none; }

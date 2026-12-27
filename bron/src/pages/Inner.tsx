@@ -86,7 +86,6 @@ function ProjectCards({list}: {list: Project[]}) {
 export function Architectuur() {
   const kinds = (['nieuwbouw', 'ier', 'renovatie'] as const).filter((k) => PROJECTS.some((p) => p.expertise === k));
   const [kind, setKind] = useState<'alle' | Project['expertise']>('alle');
-  const list = kind === 'alle' ? PROJECTS : PROJECTS.filter((p) => p.expertise === kind);
   const total = String(PROJECTS.length).padStart(2, '0');
   return (
     <>
@@ -104,10 +103,12 @@ export function Architectuur() {
             ))}
           </nav>
           <ol className="plist">
-            {list.map((p) => {
+            {PROJECTS.map((p) => {
+              const shown = PROJECTS.filter((x) => kind === 'alle' || x.expertise === kind);
+              const flip = shown.indexOf(p) % 2 === 1;
               const n = String(PROJECTS.indexOf(p) + 1).padStart(2, '0');
               return (
-                <li key={p.slug} data-reveal>
+                <li key={p.slug} data-flip={flip ? '' : undefined} data-reveal hidden={kind !== 'alle' && p.expertise !== kind}>
                   <a href={p.route} className="plist__fig" tabIndex={-1} aria-hidden="true">
                     <figure data-photo>
                       <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" loading="lazy" style={{objectPosition: p.cover.pos}} />
