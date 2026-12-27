@@ -737,3 +737,5 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 @media (prefers-reduced-motion: reduce) { .plist__fig img { transition: none; } }
 .plist > li:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 @media (max-width: 60rem) { .plist > li:nth-child(even) { grid-template-columns: minmax(0, 1fr); } }
+/* Projecten-index: breder kader zodat de liggende beelden volledig in beeld staan */
+.plist__fig figure { aspect-ratio: 1.8 / 1; }

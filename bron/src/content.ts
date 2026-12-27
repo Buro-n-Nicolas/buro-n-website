@@ -95,7 +95,7 @@ export const PROJECTS: Project[] = [
       'Een zonevreemde woning in landelijk gebied wordt gesloopt en herbouwd op een gewijzigde plaats, binnen het maximale bouwvolume van 1.000 m³.',
       'Keuken en eetruimte zijn dubbelhoog open tot in de nok, de leefruimte is een verdiepte zithoek. Een vrijstaand bijgebouw doet dienst als garage en tuinberging.',
     ],
-    cover: {src: '/img/project-4-hero.jpg', alt: 'Herbouwde ééngezinswoning met wit metselwerk en donker zadeldak, gezien vanuit de tuin', w: 1800, h: 1067},
+    cover: {src: '/img/project-4-hero.jpg', alt: 'Herbouwde ééngezinswoning met wit metselwerk en donker zadeldak, gezien vanuit de tuin', w: 1800, h: 1067, pos: '50% 35%'},
     photos: [
       {src: '/img/project-4-hero.jpg', alt: 'Herbouwde ééngezinswoning met wit metselwerk en donker zadeldak, gezien vanuit de tuin', w: 1800, h: 1067},
       {src: '/img/project-4-oprit.jpg', alt: 'Zijgevel met oprit in kasseien en tuinmuur naar het bijgebouw', w: 1800, h: 982},
@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
     intro: [
       'Een nieuw dakvolume aan de achterzijde maakt van de zolder een volwaardige verdieping met slaapkamer, dressing en badkamer.',
     ],
-    cover: {src: '/img/project-2-foto-1.jpg', alt: 'Gerealiseerde dakuitbouw met donkere gevelbekleding en grote glaspartij, rijwoning Kortrijk', w: 1600, h: 1800, pos: '50% 15%'},
+    cover: {src: '/img/project-2-foto-1.jpg', alt: 'Gerealiseerde dakuitbouw met donkere gevelbekleding en grote glaspartij, rijwoning Kortrijk', w: 1600, h: 1800, pos: '50% 4%'},
     photos: [
       {src: '/img/project-2-foto-1.jpg', alt: 'Gerealiseerde dakuitbouw met donkere gevelbekleding en grote glaspartij', w: 1600, h: 1800},
       {src: '/img/project-2-foto-2.jpg', alt: 'Achtergevel na de verbouwing: dakuitbouw boven de bestaande kroonlijst', w: 1440, h: 1933},
