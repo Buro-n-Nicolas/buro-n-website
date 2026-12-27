@@ -3,8 +3,9 @@ import {PROJECTS, SITE} from '../content';
 
 // Expertise als uitklapbare rijen, naar het voorbeeld van "Eén verhaal, drie lagen":
 // grote titel, één plus, en pas na openklikken een paar zinnen, links en een beeld.
-const A = PROJECTS[0];
-const K = PROJECTS[1];
+const A = PROJECTS.find((p) => p.slug === 'verbouwing-eengezinswoning')!;
+const K = PROJECTS.find((p) => p.slug === 'dakuitbouw-rijwoning')!;
+const N = PROJECTS.find((p) => p.slug === 'herbouw-zonevreemde-woning')!;
 type Item = {id: string; title: string; text: string; links: {label: string; href: string}[]; img?: {src: string; alt: string; w: number; h: number; plan?: boolean}};
 const ITEMS: Item[] = [
   {
@@ -12,6 +13,7 @@ const ITEMS: Item[] = [
     title: 'Nieuwbouw',
     text: 'Een nieuwe woning op maat, van uw perceel en uw wensen tot de oplevering. Ontwerp, vergunning en werfopvolging bij één architect.',
     links: [{label: 'Meer over nieuwbouw', href: '/expertise/nieuwbouw/'}, {label: 'Werkwijze', href: '/werkwijze/'}],
+    img: {src: N.cover.src, alt: N.cover.alt, w: N.cover.w, h: N.cover.h},
   },
   {
     id: 'ingrijpende-renovatie',

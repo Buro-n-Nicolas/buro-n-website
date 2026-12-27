@@ -14,7 +14,7 @@ const OPTS = [
 
 export function Doors() {
   const box = useRef<HTMLElement>(null);
-  const p1 = PROJECTS[0];
+  const p1 = PROJECTS.find((p) => p.slug === 'verbouwing-eengezinswoning')!;
 
   useEffect(() => {
     const el = box.current;

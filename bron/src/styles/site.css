@@ -695,3 +695,9 @@ button.nav__link[aria-expanded='true']::after { transform: rotate(225deg) transl
 .steps > li:hover .step__rest, .steps > li:focus-within .step__rest, .steps > li.is-open .step__rest { max-height: 20em; opacity: 1; grid-template-rows: none; }
 .steps > li { cursor: pointer; }
 @media (hover: none) { .step__rest { max-height: none; opacity: 1; } }
+
+/* Projectpagina: plannen op wit blad, volle breedte */
+.plansheets { grid-column: 1 / -1; display: grid; gap: var(--space-xl); }
+.plansheets figure { margin: 0; background: oklch(100% 0 0); border-radius: var(--radius-card); padding: var(--space-md); }
+.plansheets img { display: block; width: 100%; height: auto; }
+.plansheets figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }

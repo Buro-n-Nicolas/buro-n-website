@@ -22,6 +22,7 @@ export type Route =
   | '/werkwijze/'
   | '/expertise/renovatie-en-regularisatie/'
   | '/expertise/advies-bij-aankoop/'
+  | '/projecten/herbouw-zonevreemde-woning/'
   | '/projecten/verbouwing-eengezinswoning/'
   | '/projecten/dakuitbouw-rijwoning/'
   | '/projecten/regularisatie-woning/'
@@ -70,9 +71,41 @@ export type Project = {
   cover: Photo;
   photos: Photo[];
   slides: Slide[];
+  plans?: (Photo & {caption: string})[];
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'herbouw-zonevreemde-woning',
+    route: '/projecten/herbouw-zonevreemde-woning/',
+    expertise: 'nieuwbouw',
+    title: 'Herbouw zonevreemde ééngezinswoning',
+    short: 'Een landelijke woning onder één groot zadeldak',
+    place: 'Lauwe',
+    year: '2026',
+    type: 'Sloop en herbouw',
+    role: 'Architectuur',
+    status: 'Vergunningsaanvraag',
+    facts: [
+      {label: 'Bouwvolume', value: '991 m³ (max. 1.000 m³)'},
+      {label: 'Bijgebouw', value: 'Garage en tuinberging'},
+      {label: 'Status', value: 'Vergunningsaanvraag'},
+    ],
+    intro: [
+      'Een zonevreemde woning in landelijk gebied wordt gesloopt en herbouwd op een gewijzigde plaats, binnen het maximale bouwvolume van 1.000 m³.',
+      'Keuken en eetruimte zijn dubbelhoog open tot in de nok, de leefruimte is een verdiepte zithoek. Een vrijstaand bijgebouw doet dienst als garage en tuinberging.',
+    ],
+    cover: {src: '/img/project-4-hero.jpg', alt: 'Herbouwde ééngezinswoning met wit metselwerk en donker zadeldak, gezien vanuit de tuin', w: 1800, h: 1067},
+    photos: [
+      {src: '/img/project-4-hero.jpg', alt: 'Herbouwde ééngezinswoning met wit metselwerk en donker zadeldak, gezien vanuit de tuin', w: 1800, h: 1067},
+      {src: '/img/project-4-oprit.jpg', alt: 'Zijgevel met oprit in kasseien en tuinmuur naar het bijgebouw', w: 1800, h: 982},
+    ],
+    slides: [],
+    plans: [
+      {src: '/img/project-4-plan.png', alt: 'Grondplan gelijkvloers nieuwe toestand: inkom, keuken, eetkamer, leefruimte, speelkamer, bureau en ouderslaapkamer', w: 2573, h: 960, caption: 'Gelijkvloers, nieuwe toestand.'},
+      {src: '/img/project-4-gevel.png', alt: 'Achtergevel nieuwe toestand met doorlopend zadeldak en dakkapel', w: 3300, h: 760, caption: 'Achtergevel, nieuwe toestand.'},
+    ],
+  },
   {
     slug: 'verbouwing-eengezinswoning',
     route: '/projecten/verbouwing-eengezinswoning/',

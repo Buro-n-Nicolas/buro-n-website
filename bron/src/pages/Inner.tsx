@@ -277,6 +277,23 @@ export function ProjectPage({p}: {p: Project}) {
           </section>
         </section>
       ))}
+      {p.plans && p.plans.length > 0 && (
+        <section className="section" aria-labelledby="plannen-title">
+          <section className="container grid">
+            <header className="head" data-reveal>
+              <h2 id="plannen-title">Plannen</h2>
+            </header>
+            <section className="plansheets">
+              {p.plans.map((pl) => (
+                <figure key={pl.src}>
+                  <img src={pl.src} alt={pl.alt} width={pl.w} height={pl.h} loading="lazy" decoding="async" />
+                  <figcaption>{pl.caption}</figcaption>
+                </figure>
+              ))}
+            </section>
+          </section>
+        </section>
+      )}
       <section className="section" aria-label="Beelden en volgend project">
         <section className="container grid">
           {photos.length > 0 && (

@@ -171,7 +171,7 @@ export function Footer() {
 }
 
 export function Close({title = 'Samen bouwen aan uw project?'}: {title?: string}) {
-  const photo = PROJECTS[1].photos[0];
+  const photo = PROJECTS.find((p) => p.slug === 'dakuitbouw-rijwoning')!.photos[0];
   return (
     <section className="band band--close" aria-labelledby="close-title">
       <section className="container close close--photo">
