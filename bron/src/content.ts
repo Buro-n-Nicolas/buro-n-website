@@ -101,10 +101,6 @@ export const PROJECTS: Project[] = [
       {src: '/img/project-4-oprit.jpg', alt: 'Zijgevel met oprit in kasseien en tuinmuur naar het bijgebouw', w: 1800, h: 982},
     ],
     slides: [],
-    plans: [
-      {src: '/img/project-4-plan.png', alt: 'Grondplan gelijkvloers nieuwe toestand: inkom, keuken, eetkamer, leefruimte, speelkamer, bureau en ouderslaapkamer', w: 2573, h: 960, caption: 'Gelijkvloers, nieuwe toestand.'},
-      {src: '/img/project-4-gevel.png', alt: 'Achtergevel nieuwe toestand met doorlopend zadeldak en dakkapel', w: 3300, h: 760, caption: 'Achtergevel, nieuwe toestand.'},
-    ],
   },
   {
     slug: 'verbouwing-eengezinswoning',
