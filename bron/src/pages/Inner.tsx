@@ -1,6 +1,6 @@
 import {Afspraak} from '../components/Afspraak';
 import {Offerte} from '../components/Offerte';
-import {Fragment} from 'react';
+import {Fragment, useState} from 'react';
 import {AANKOOP, ARCHITECTEN, EPB_FAQ, EXPERTISE, KLEIN, OVER, WERKGEBIED, EPB_FIGURES, EPB_STEPS, EPB_TABLE, EPB_TIPS, FAQ, PROJECTS, SITE, STEPS, WERKWIJZE_EXTRA, type Project} from '../content';
 import {Close} from '../components/Chrome';
 import {KeyFacts} from '../components/KeyFacts';
@@ -82,13 +82,64 @@ function ProjectCards({list}: {list: Project[]}) {
   );
 }
 
+// Projecten als architectuurindex: filter per expertise, elk project een rij met beeld en een specificatietabel.
 export function Architectuur() {
+  const kinds = (['nieuwbouw', 'ier', 'renovatie'] as const).filter((k) => PROJECTS.some((p) => p.expertise === k));
+  const [kind, setKind] = useState<'alle' | Project['expertise']>('alle');
+  const list = kind === 'alle' ? PROJECTS : PROJECTS.filter((p) => p.expertise === kind);
+  const total = String(PROJECTS.length).padStart(2, '0');
   return (
     <>
       <PageHead title="Projecten." lead="Nieuwbouw, renovaties en regularisaties, van plan tot oplevering." />
       <section className="section--s" aria-label="Alle projecten">
         <section className="container grid">
-          <ProjectCards list={PROJECTS} />
+          <nav className="pfilter" aria-label="Filter op expertise">
+            <button type="button" aria-pressed={kind === 'alle'} onClick={() => setKind('alle')}>
+              Alle <span>{PROJECTS.length}</span>
+            </button>
+            {kinds.map((k) => (
+              <button type="button" key={k} aria-pressed={kind === k} onClick={() => setKind(k)}>
+                {EXP_LABEL[k].label} <span>{PROJECTS.filter((p) => p.expertise === k).length}</span>
+              </button>
+            ))}
+          </nav>
+          <ol className="plist">
+            {list.map((p) => {
+              const n = String(PROJECTS.indexOf(p) + 1).padStart(2, '0');
+              return (
+                <li key={p.slug} data-reveal>
+                  <a href={p.route} className="plist__fig" tabIndex={-1} aria-hidden="true">
+                    <figure data-photo>
+                      <img src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} decoding="async" loading="lazy" style={{objectPosition: p.cover.pos}} />
+                    </figure>
+                  </a>
+                  <section className="plist__text">
+                    <p className="plist__no">
+                      {n} <span>/ {total}</span>
+                    </p>
+                    <p className="plist__kind">{EXP_LABEL[p.expertise].label}</p>
+                    <h2>
+                      <a href={p.route}>{p.title}</a>
+                    </h2>
+                    <p className="plist__short">{p.short}.</p>
+                    <dl className="plist__spec">
+                      <dt>Locatie</dt>
+                      <dd>{p.place}</dd>
+                      <dt>Jaar</dt>
+                      <dd>{p.year}</dd>
+                      <dt>Type</dt>
+                      <dd>{p.type}</dd>
+                      <dt>Status</dt>
+                      <dd>{p.status}</dd>
+                    </dl>
+                    <a className="link plist__go" href={p.route}>
+                      Bekijk het project
+                    </a>
+                  </section>
+                </li>
+              );
+            })}
+          </ol>
         </section>
       </section>
       <Close />
